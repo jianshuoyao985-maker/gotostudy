@@ -402,8 +402,8 @@ const scene={"blocks":[{"x":863,"y":161,"w":56,"d":12,"h":14,"type":"hall","id":
 };
 const $=s=>document.querySelector(s)
 const surface=$('#surface'), svg=$('#surface svg'),nav=$('nav'),list=$('#list')
-const cloudURL='https://api.gotostudy.me'
-const alternateURL='https://gotostudy-fengxian.syrupymelon36.chatgpt.site'
+const cloudURL='https://admin.gotostudy.me'
+const alternateURL='https://gotostudy-campus-admin.pages.dev'
 const publishedKey='gotostudy.published.v1'
 let connectedAPI='',authAPI=''
 function readPublished(value){
@@ -455,31 +455,28 @@ async function getCurrent(){
 }
 async function api(path,options={}){
  if(path==='/api/login'){
-  if(!connectedAPI)throw Error('请先重新连接课表服务')
+  if(checkingAdmin)throw Error('正在登录，请稍候')
+  const button=$('#enter'), label=button.textContent
+  checkingAdmin=true
+  button.textContent='正在连接管理服务…'
+  try{
+   const fresh=await getCurrent().catch(()=>{throw Error('连接超时，请重试或直接打开 admin.gotostudy.me 登录。')})
+   if(!$('#login').open)throw Error('已取消登录')
+   if(fresh.rev<doc.rev)throw Error('课表正在同步，请稍后再试。')
+   doc=fresh;remember(doc)
+   if(fresh.data?.rows.length&&demo){demo=false;live=true;now();selected=-1}
+   render();draw()
+   $('#warning').textContent=''
+  }finally{button.textContent=label;checkingAdmin=false}
   authAPI=connectedAPI
  }
  if(!authAPI)throw Error('请先登录')
  return requestAPI(authAPI,path,options)
 }
 let checkingAdmin=false
-async function openOnlineManager(){
+function openOnlineManager(){
  if(checkingAdmin||readonly||!window.isSecureContext)return
- if(session)return openManager()
- checkingAdmin=true
- const btn=$('#manage'),label=btn.innerHTML
- btn.disabled=true;btn.textContent='连接中…'
- try{
-  const fresh=await getCurrent()
-  if(fresh.rev<doc.rev)throw Error('管理员服务正在同步，请稍后再试。')
-  doc=fresh;remember(doc)
-  if(fresh.data?.rows.length&&demo){demo=false;live=true;now();selected=-1}
-  render();draw()
-  $('#warning').textContent=''
-  btn.disabled=false
-  openManager()
- }catch{
-  $('#warning').textContent='当前网络无法连接管理服务。仍可查询本站已发布的课表。'
- }finally{btn.innerHTML=label;btn.disabled=false;checkingAdmin=false}
+ openManager()
 }
 async function init(){
  now()
