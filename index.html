@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><script>if(location.protocol==="http:"&&["gotostudy.me","www.gotostudy.me"].includes(location.hostname))location.replace("https://gotostudy-fengxian.syrupymelon36.chatgpt.site/")</script><link rel="canonical" href="https://gotostudy.me/">
+<html lang="zh-CN"><head><script>if(location.protocol==="http:"&&["gotostudy.me","www.gotostudy.me"].includes(location.hostname))location.replace("https://gotostudy.me/"+location.search+location.hash)</script><link rel="canonical" href="https://gotostudy.me/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>空闲 · 上海师范大学奉贤校区空闲教室查询 | GoToStudy</title>
 <meta name="description" content="在奉贤校区立体地图上查看空闲教室。按日期和自习时长筛选一教至五教，查看下一次上课时间。独立开发的非官方校园工具。">
@@ -152,7 +152,7 @@ nav{margin:7px 0 12px}nav button{padding:8px 0}.sidehead{margin-bottom:5px}
 @media(max-width:470px){header:has(#logout:not([hidden])) .campus{display:none}#logout{padding:7px;font-size:12px}}
 </style></head>
 <body data-mode="server"><noscript>请启用 JavaScript 以查看校园地图和课表。</noscript>
-<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openOnlineManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
 <main>
 <aside>
 <div id="warning" role="alert"></div><div id="notice" role="status"></div>
@@ -214,7 +214,7 @@ nav{margin:7px 0 12px}nav button{padding:8px 0}.sidehead{margin-bottom:5px}
 <div class="actions"><span id="feedback" role="status"></span><button id="preview" onclick="preview()">预览修改</button><button id="save" class="active" onclick="commit()" disabled>确认保存</button></div>
 </dialog>
 
-<script id="snapshot" type="application/json">null</script>
+<script id="publicData" type="application/json">{"rev":0,"data":null}</script><script id="snapshot" type="application/json">null</script>
 <script>
 /* Shared by the browser and the local timetable service. */
 function scheduleEngine(){
@@ -402,14 +402,121 @@ const scene={"blocks":[{"x":863,"y":161,"w":56,"d":12,"h":14,"type":"hall","id":
 };
 const $=s=>document.querySelector(s)
 const surface=$('#surface'), svg=$('#surface svg'),nav=$('nav'),list=$('#list')
-const cloudURL="https://gotostudy-fengxian.syrupymelon36.chatgpt.site"
-function api(path,options={}){
+const cloudURL='https://api.gotostudy.me'
+const alternateURL='https://gotostudy-fengxian.syrupymelon36.chatgpt.site'
+const publishedKey='gotostudy.published.v1'
+let connectedAPI='',authAPI=''
+function readPublished(value){
+ if(!Number.isSafeInteger(value?.rev)||value.rev<0)throw Error('无效课表版本')
+ if(!value.data&&value.rev!==0)throw Error('课表不完整')
+ return {rev:value.rev,updated:value.updated,data:value.data?E.validate(value.data):null}
+}
+function remember(value){
+ try{localStorage.setItem(publishedKey,JSON.stringify(value))}catch{}
+}
+function recent(){
+ try{return readPublished(JSON.parse(localStorage.getItem(publishedKey)))}catch{return null}
+}
+async function requestAPI(base,path,options={},timeout=16000){
  const headers=new Headers(options.headers)
  if(headers.has('Authorization')){
   headers.set('X-KX-Session',headers.get('Authorization').slice(7))
   headers.delete('Authorization')
  }
- return fetch(cloudURL+path,{...options,headers,cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(18000)})
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout)
+ try{
+  const r=await fetch(base+path,{...options,headers,cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal})
+  if(!r.headers.get('content-type')?.includes('application/json'))throw Error('课表服务暂不可用')
+  const result=await r.json()
+  return {status:r.status,ok:r.ok,json:async()=>result}
+ }finally{clearTimeout(timer)}
+}
+async function getCurrent(){
+ const load=async base=>{
+  const res=await requestAPI(base,'/api/timetable',{},9000)
+  if(!res.ok)throw Error('未连接')
+  const value=readPublished(await res.json())
+  return {base,value}
+ }
+ let timer
+ const first=load(cloudURL)
+ const second=new Promise((resolve,reject)=>{
+  let started=false
+  const run=()=>{if(!started){started=true;load(alternateURL).then(resolve,reject)}}
+  timer=setTimeout(run,2400)
+  first.catch(run)
+ })
+ try{
+  const {base,value}=await Promise.any([first,second])
+  connectedAPI=base
+
+  return value
+ }finally{clearTimeout(timer)}
+}
+async function api(path,options={}){
+ if(path==='/api/login'){
+  if(!connectedAPI)throw Error('请先重新连接课表服务')
+  authAPI=connectedAPI
+ }
+ if(!authAPI)throw Error('请先登录')
+ return requestAPI(authAPI,path,options)
+}
+let checkingAdmin=false
+async function openOnlineManager(){
+ if(checkingAdmin||readonly||!window.isSecureContext)return
+ if(session)return openManager()
+ checkingAdmin=true
+ const btn=$('#manage'),label=btn.innerHTML
+ btn.disabled=true;btn.textContent='连接中…'
+ try{
+  const fresh=await getCurrent()
+  if(fresh.rev<doc.rev)throw Error('管理员服务正在同步，请稍后再试。')
+  doc=fresh;remember(doc)
+  if(fresh.data?.rows.length&&demo){demo=false;live=true;now();selected=-1}
+  render();draw()
+  $('#warning').textContent=''
+  btn.disabled=false
+  openManager()
+ }catch{
+  $('#warning').textContent='当前网络无法连接管理服务。仍可查询本站已发布的课表。'
+ }finally{btn.innerHTML=label;btn.disabled=false;checkingAdmin=false}
+}
+async function init(){
+ now()
+ if(readonly){
+  doc=readPublished(JSON.parse($('#snapshot').textContent))
+ }else{
+  const saved=recent()
+  const embedded=readPublished(JSON.parse($('#publicData').textContent))
+  doc=(saved?.rev>embedded.rev)?saved:embedded
+  $('#manage').hidden=!window.isSecureContext
+  if(doc.rev>embedded.rev)$('#warning').textContent='正在显示本机最近获取的课表，请核对下方更新时间。'
+  let busy=false
+  async function refresh(){
+   if(busy||checkingAdmin||session||document.hidden||document.querySelector('dialog[open]'))return
+   busy=true
+   try{
+    const res=await requestAPI('','./timetable.json',{},12000)
+    if(!res.ok)throw Error()
+    const fresh=readPublished(await res.json())
+    if(session||checkingAdmin||document.querySelector('dialog[open]')||fresh.rev<doc.rev)return
+    if(fresh.rev>doc.rev){
+     doc=fresh;remember(doc)
+     if(demo&&fresh.data?.rows.length){demo=false;live=true;now();selected=-1}
+     render();draw()
+    }
+    $('#warning').textContent=''
+   }catch{
+    $('#warning').textContent='未能刷新，当前显示上次发布的课表。'
+   }finally{busy=false}
+  }
+  setInterval(refresh,120000)
+  document.addEventListener('visibilitychange',refresh)
+  window.addEventListener('online',refresh)
+ }
+ rebuild();fit(false)
+ new ResizeObserver(()=>fit(full)).observe(surface)
+ setInterval(()=>{if(live&&chinaNow().slice(11,16)!==$('#time').value)setNow()},12000)
 }
 const E=scheduleEngine(),names=E.halls
 const mode=document.body.dataset.mode,readonly=mode==='student'
@@ -483,51 +590,6 @@ function render(){
  document.querySelectorAll('.model').forEach(g=>g.classList.toggle('selected',+g.dataset.hall===selected+1))
 }
 function slotText(r){return r.slots.map(([a,b])=>E.clock(a)+'–'+E.clock(b)).join('、')||'无课程安排'}
-async function init(){
- now()
- if(mode==='server')$('#manage').hidden=!window.isSecureContext
- try{
-  let saved
-  if(readonly)saved=JSON.parse($('#snapshot').textContent)
-  else if(mode==='server'){
-   rebuild();fit(false)
-   $('#manage').disabled=true
-   $('#demo').hidden=true
-   $('#summary').textContent='正在读取课表…'
-   $('#status').textContent='连接中'
-   $('#hint').textContent='可先浏览地图，点击教学楼查看详情。'
-   const res=await api('/api/timetable')
-   E.check(res.ok,'云端服务暂不可用');saved=await res.json();$('#manage').disabled=false
-  }else saved=JSON.parse(localStorage.getItem(storageKey)||'null')
-  if(saved?.data)doc={...saved,data:E.validate(saved.data)}
- }catch(e){$('#warning').textContent='暂时无法获取课表，请刷新重试。';if(!readonly){$('#manage').disabled=true;$('#warning').append(document.createElement('br'));const retry=document.createElement('button');retry.textContent='重新连接';retry.onclick=()=>location.reload();$('#warning').append(retry)}}
- if(mode==='server'){render();draw()}else{rebuild();fit(false)}
- new ResizeObserver(()=>fit(full)).observe(surface)
- if(!readonly){
-   let checked=Date.now()
-   async function refresh(){
-    if(document.hidden||document.querySelector('dialog[open]')||session||Date.now()-checked<120000)return
-    checked=Date.now()
-    try{
-     const response=await api('/api/timetable')
-     if(!response.ok)throw Error()
-     const fresh=await response.json()
-     if(fresh.rev>doc.rev){
-      doc={...fresh,data:E.validate(fresh.data)}
-      if(demo){demo=false;live=true;now()}
-      render();draw()
-     }
-     $('#warning').textContent=''
-     $('#manage').disabled=false
-    }catch{$('#warning').textContent='暂时无法刷新，数据可能已过期。'}
-   }
-   setInterval(refresh,120000)
-   document.addEventListener('visibilitychange',refresh)
-  }
-  setInterval(()=>{if(live&&chinaNow().slice(11,16)!==$('#time').value)setNow()},12000)
-}
-
-
 let duration=0,selected=-1,x,y,k,full=false,angle=scene.angle,raised=true,map
 const clusters=['一至三教','四、五教'].map((name,i)=>{
  const p=document.createElement('button')
@@ -810,7 +872,7 @@ function backup(){
 function publish(){
  const parsed=new DOMParser().parseFromString(rawPage,'text/html')
  parsed.body.dataset.mode='student'
- for(const el of parsed.querySelectorAll('#admin,#manage,#editor,#login,#logout'))el.remove()
+ for(const el of parsed.querySelectorAll('#admin,#manage,#editor,#login,#logout,#publicData'))el.remove()
  parsed.querySelector('#snapshot').textContent=JSON.stringify(doc).replaceAll('<','\\u003c')
  download('空闲-学生版.html','<!doctype html>'+parsed.documentElement.outerHTML,'text/html;charset=utf-8')
 }
@@ -822,7 +884,7 @@ function showAdmin(){
  $('#count').value=cfg?.count||18
  $('#openTime').value=cfg?.open||'08:00'
  $('#closeTime').value=cfg?.close||'22:00'
- $('#storage').textContent=mode==='server'?'保存后所有访客可查询。只填写教室与占用时段，不要录入个人信息。':'保存到当前浏览器 · 建议定期导出备份'
+ $('#storage').textContent=mode==='server'?'保存后本站会定期同步。只填写教室与占用时段，不要录入个人信息。':'保存到当前浏览器 · 建议定期导出备份'
  $('#admin').showModal();$('.scroll').scrollTop=0;$('#hall').value=selected<0?'4':String(selected+1)
  tab('sheet')
 }
@@ -965,7 +1027,7 @@ async function commit(){
   if(res.status===401)return signOut('登录失效，请重新登录')
   const result=await res.json()
   E.check(res.ok,result.error||'服务保存失败')
-  doc=result;demo=false;live=true;now();selected=-1;duration=0
+  doc=result;remember(doc);demo=false;live=true;now();selected=-1;duration=0
   $('#admin').close();render();fit(false);$('aside').scrollTop=0
   $('#notice').textContent='已发布 '+doc.data.rows.length+' 条占用记录';setTimeout(()=>$('#notice').textContent='',4200)
  }catch(e){invalidate(e.message)}
