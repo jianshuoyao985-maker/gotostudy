@@ -1,0 +1,77 @@
+name: Publish campus timetable
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: campus-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    outputs:
+      changed: ${{ steps.snapshot.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: snapshot
+        name: Build the public site from the published timetable
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const assert = require('node:assert/strict')
+          const get = async url => {
+            const r = await fetch(url, { redirect:'error', signal:AbortSignal.timeout(15000), cache:'no-store' })
+            assert.equal(r.status,200)
+            const data = await r.json()
+            assert(Number.isSafeInteger(data.rev) && data.rev >= 0)
+            if(data.rev===0) assert.equal(data.data,null)
+            else assert(Array.isArray(data.data.rows) && data.data.rows.length <= 10000)
+            return data
+          }
+          ;(async()=>{
+            const previous = await get('https://gotostudy.me/timetable.json').catch(()=>null)
+            const data = await get('https://api.gotostudy.me/api/timetable')
+            if(previous)assert(data.rev>=previous.rev)
+            if(process.env.GITHUB_EVENT_NAME==='schedule' && data.rev===previous?.rev) {
+              fs.appendFileSync(process.env.GITHUB_OUTPUT,'changed=false\n')
+              return
+            }
+            const value=JSON.stringify({rev:data.rev,updated:data.updated,data:data.data}).replaceAll('<','\\u003c')
+            assert(Buffer.byteLength(value)<2000000)
+            const original=fs.readFileSync('index.html','utf8')
+            const marker='<script id="publicData" type="application/json">{"rev":0,"data":null}</script>'
+            assert(original.includes(marker))
+            fs.mkdirSync('site')
+            fs.writeFileSync('site/index.html',original.replace(marker,()=>marker.replace('{"rev":0,"data":null}',()=>value)))
+            fs.writeFileSync('site/timetable.json',value)
+            fs.writeFileSync('site/robots.txt','User-agent: *\nAllow: /\nSitemap: https://gotostudy.me/sitemap.xml\n')
+            fs.writeFileSync('site/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://gotostudy.me/</loc></url></urlset>')
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,'changed=true\n')
+            console.log('Published schedule revision',data.rev)
+          })().catch(e=>{console.error(e.message);process.exit(1)})
+          NODE
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.snapshot.outputs.changed == 'true'
+        with:
+          path: site
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
