@@ -37,7 +37,7 @@ jobs:
           }
           ;(async()=>{
             const previous = await get('https://gotostudy.me/timetable.json').catch(()=>null)
-            const data = await get('https://api.gotostudy.me/api/timetable')
+            const data = await get('https://gotostudy-campus-admin.pages.dev/api/timetable')
             if(previous)assert(data.rev>=previous.rev)
             if(process.env.GITHUB_EVENT_NAME==='schedule' && data.rev===previous?.rev) {
               fs.appendFileSync(process.env.GITHUB_OUTPUT,'changed=false\n')
