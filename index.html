@@ -150,7 +150,36 @@ nav{margin:7px 0 12px}nav button{padding:8px 0}.sidehead{margin-bottom:5px}
 #loginError{color:#963b20}
 #enter{width:100%}
 @media(max-width:470px){header:has(#logout:not([hidden])) .campus{display:none}#logout{padding:7px;font-size:12px}}
-</style></head>
+aside{width:365px;scrollbar-width:thin}
+#hint{line-height:1.55}
+.syncbar,.pick,.pickhead,.choices,.signalLine{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.syncbar{margin-top:7px;font-size:12px;color:#59776e}
+.syncbar button,.signalLine button{font-size:12px;color:#086552;background:#edf5f0;padding:6px 10px}
+.syncbar span:before{content:"";display:inline-block;margin-right:6px;border-radius:50%;background:#a0b5af;width:6px;height:6px;vertical-align:2px}
+.syncbar .ok:before{background:#1e9a64}
+.syncbar .old:before{background:#d88a20}
+#studyPicks:not(:empty){margin-top:14px;border:1px solid #d5e8de;border-radius:15px;padding:13px 14px 4px;background:linear-gradient(130deg,#eef8f3,#f9fcf7)}
+.pickhead{font-size:14px;color:#125947;padding-bottom:6px}
+.pickhead small{font-size:11px;font-weight:400}
+.pick{width:100%;border-radius:0;border-top:1px solid #dbeae2;background:transparent;padding:10px 1px;text-align:left}
+.pick b{flex:1;overflow-wrap:anywhere}.pick span{font-size:12px;color:#14644d;white-space:nowrap}
+.pick i{display:inline-grid;place-items:center;font:600 11px Arial;color:#286a56;background:#e0eee4;border-radius:7px;width:21px;height:21px}.pick:first-of-type i{background:#126451;color:white}
+.pick:after{content:"›";font-size:16px;color:#7a978d}
+#list .line{padding:13px 3px}.signalLine{margin-top:9px;flex-wrap:wrap}
+.flag{display:block;color:#935a0d;background:#fff3d8;border-radius:7px;padding:5px 7px;font-size:12px;margin:5px 0}
+.flag.confirmed{background:#fff0ea;color:#96412a}
+#signalDialog{width:min(410px,94vw)}#signalDialog .scroll{padding:19px 22px 22px}
+#signalDialog h2{font-size:17px;margin:0}
+#signalWhere{font-size:15px;color:#164e42;font-weight:600;margin:0 0 14px}
+.choices label{flex:1;border:1px solid #d8e4de;padding:12px 6px;border-radius:10px;font-size:14px;text-align:center;cursor:pointer}
+.choices label:has(:checked){background:#eef8f1;border-color:#168261}
+.choices input{vertical-align:middle;margin:0 6px 2px 0;accent-color:#106553}
+#signalError{color:#a1442e;margin-bottom:10px;font-size:13px}
+#signalSubmit{width:100%}#signalPrivacy{font-size:11px}
+#updated{overflow-wrap:anywhere}.room summary,.pick b{overflow-wrap:anywhere}
+nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
+@media(max-width:720px){aside{width:100%;height:52%;border-radius:17px 17px 0 0;box-shadow:0 -3px 14px #173d3712}#studyPicks:not(:empty){margin-top:9px;padding:10px 12px 1px}.pick{padding:8px 0}.dateRow{margin-bottom:9px}nav{margin:6px 0 10px}#hint{font-size:11px}.syncbar{margin-top:4px}.line{min-height:43px}}
+@media(max-height:620px) and (max-width:720px){aside{height:55%}}</style></head>
 <body data-mode="server"><noscript>请启用 JavaScript 以查看校园地图和课表。</noscript>
 <header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openOnlineManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
 <main>
@@ -159,7 +188,8 @@ nav{margin:7px 0 12px}nav button{padding:8px 0}.sidehead{margin-bottom:5px}
 <div class="sidehead"><b>查询时间</b><small id="week"></small></div>
 <div class="dateRow"><input id="date" aria-label="查询日期" type="date" onchange="manualTime()"><input id="time" aria-label="查询时刻" type="time" onchange="manualTime()"><button id="today" onclick="setNow()">现在</button></div>
 <b>想自习多久？</b><nav></nav>
-<h3 aria-live="polite" id="summary"></h3><div id="hint"></div><div id="list"></div><p id="updated"></p>
+<h3 aria-live="polite" id="summary"></h3><div id="hint"></div><div class="syncbar"><span id="freshness" role="status">正在核对课表</span><button id="syncNow" onclick="refreshStudy(true)">刷新</button></div>
+<div id="studyPicks"></div><div id="list"></div><p id="updated"></p>
 <details><summary>项目与地图来源</summary><p>「空闲」是独立开发的自习查询工具，与学校无隶属关系。校名仅用于说明所在校区。</p><p>参考<a href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">校区平面图</a>、<a href="https://jjghc.shnu.edu.cn/da/61/c33868a842337/page.htm" target="_blank" rel="noopener noreferrer">基建处竣工资料</a>和<a href="https://xxgk.shnu.edu.cn/25/d9/c18022a861657/page.htm" target="_blank" rel="noopener noreferrer">2026 年 11 月班车位置图</a>，并对照<a href="https://ditu.shnu.edu.cn/" target="_blank" rel="noopener noreferrer">校内地图</a>截图调整布局和视角。楼体、道路和植被由项目代码绘制，未经现场测量。</p></details>
 </aside>
 <section>
@@ -169,7 +199,16 @@ nav{margin:7px 0 12px}nav button{padding:8px 0}.sidehead{margin-bottom:5px}
 <footer><button onclick="zoom(1.3)" aria-label="放大">＋</button><button onclick="zoom(1/1.3)" aria-label="缩小">−</button></footer>
 <a class="maplink" href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">非官方示意图 · 校方原图 ↗</a>
 </section></main>
-<dialog id="login">
+<dialog id="signalDialog" aria-labelledby="signalTitle">
+<div class="bar"><h2 id="signalTitle">反馈当前情况</h2><button aria-label="关闭反馈" onclick="$('#signalDialog').close()">×</button></div>
+<form id="signalForm" class="scroll">
+<p id="signalWhere"></p>
+<div class="choices"><label><input type="radio" name="kind" value="busy" required>临时占用</label><label><input type="radio" name="kind" value="locked" required>教室锁门</label></div>
+<p id="signalInfo">仅反馈你在现场看到的情况。反馈保留 30 分钟，两个设备反馈一致后，教室暂时退出推荐。不会改动课程表。</p>
+<p id="signalPrivacy">无需登录。浏览器用随机标识防止重复提交，服务端只保存标识和网络地址的摘要，不公开个人信息。</p>
+<div id="signalError" role="alert"></div>
+<button class="active" id="signalSubmit">确认反馈</button>
+</form></dialog><dialog id="login">
 <form id="loginForm">
 <div class="bar"><h2>管理员登录</h2><button type="button" aria-label="关闭登录" onclick="$('#login').close()">×</button></div>
 <div class="scroll"><label>共用管理密码<input type="password" id="password" autocomplete="current-password" maxlength="128" required></label>
@@ -431,11 +470,11 @@ async function requestAPI(base,path,options={},timeout=16000){
   return {status:r.status,ok:r.ok,json:async()=>result}
  }finally{clearTimeout(timer)}
 }
-async function getCurrent(){
+async function raceRead(path,validate){
  const load=async base=>{
-  const res=await requestAPI(base,'/api/timetable',{},9000)
+  const res=await requestAPI(base,path,{},7200)
   if(!res.ok)throw Error('未连接')
-  const value=readPublished(await res.json())
+  const value=validate(await res.json())
   return {base,value}
  }
  let timer
@@ -443,15 +482,19 @@ async function getCurrent(){
  const second=new Promise((resolve,reject)=>{
   let started=false
   const run=()=>{if(!started){started=true;load(alternateURL).then(resolve,reject)}}
-  timer=setTimeout(run,2400)
+  timer=setTimeout(run,1400)
   first.catch(run)
  })
  try{
-  const {base,value}=await Promise.any([first,second])
-  connectedAPI=base
+  return await Promise.any([first,second])
 
-  return value
+
  }finally{clearTimeout(timer)}
+}
+async function getCurrent(){
+ const {base,value}=await raceRead('/api/timetable',readPublished)
+ connectedAPI=base
+ return value
 }
 async function api(path,options={}){
  if(path==='/api/login'){
@@ -463,7 +506,7 @@ async function api(path,options={}){
    const fresh=await getCurrent().catch(()=>{throw Error('连接超时，请重试或直接打开 admin.gotostudy.me 登录。')})
    if(!$('#login').open)throw Error('已取消登录')
    if(fresh.rev<doc.rev)throw Error('课表正在同步，请稍后再试。')
-   doc=fresh;remember(doc)
+   if(doc.rev!==fresh.rev)reports=[];doc=fresh;remember(doc)
    if(fresh.data?.rows.length&&demo){demo=false;live=true;now();selected=-1}
    render();draw()
    $('#warning').textContent=''
@@ -478,42 +521,188 @@ function openOnlineManager(){
  if(checkingAdmin||readonly||!window.isSecureContext)return
  openManager()
 }
+let reports=[], signalTarget=null, syncing=false, liveBase='', lastSync=0, skew=0, lastFlags='', justSaved=0
+const signalKey=(h,r)=>h+'/'+r
+const signalClock=()=>Date.now()+skew
+function atPresent(){
+ const now=chinaNow()
+ return $('#date').value===now.slice(0,10)&&$('#time').value===now.slice(11,16)
+}
+function currentFlags(){
+ if(readonly||(!demo&&(!atPresent()||Date.now()-lastSync>150000)))return new Map()
+ const a=demo?[{hall:1,room:'306',kind:'busy',count:1,expires:Infinity,until:Infinity}]:reports
+ const active=new Map()
+ for(const r of a){
+  if(r.expires<=signalClock())continue
+  const confirmed=r.count>=2&&r.until>signalClock()
+  const key=signalKey(r.hall,r.room)
+  if(!active.has(key)||confirmed)active.set(key,{...r,confirmed})
+ }
+ return active
+}
+function flagText(row){
+ const f=row.signal
+ if(!f)return ''
+ const kind=f.kind==='locked'?'锁门':'临时占用'
+ const time=demo?'示例':new Date((f.confirmed?f.until:f.expires)+28800000).toISOString().slice(11,16)+' 前有效'
+ return '<span class="flag'+(f.confirmed?' confirmed':'')+'">'+(f.confirmed?'多台设备反馈':'有反馈，待核实')+' · '+kind+' · '+time+'</span>'
+}
+function applyReports(groups){
+ const flags=currentFlags()
+ groups.forEach((g,i)=>g.forEach(row=>{
+  row.hall=i+1
+  row.fromSchedule=row.available
+  row.signal=flags.get(signalKey(i+1,row.room))
+  if(row.signal?.confirmed)row.available=false
+ }))
+}
+function ranking(groups){
+ const available=[], selectedRooms=[], halls=new Set()
+ for(const g of groups)for(const row of g.values())if(row.available&&!row.signal)available.push(row)
+ available.sort((a,b)=>b.end-a.end||a.hall-b.hall||a.room.localeCompare(b.room,'zh',{numeric:true}))
+ for(const r of available)if(!halls.has(r.hall)&&selectedRooms.length<3){halls.add(r.hall);selectedRooms.push(r)}
+ for(const r of available)if(selectedRooms.length<3&&!selectedRooms.includes(r))selectedRooms.push(r)
+ return selectedRooms
+}
+function studyPicks(groups,message){
+ const picks=selected<0&&!message?ranking(groups):[]
+ $('#studyPicks').innerHTML=picks.length?'<div class="pickhead"><b>推荐自习室</b><small>优先长时段 · 分散楼栋</small></div>'+picks.map((r,i)=>'<button class="pick" onclick="jumpRoom('+r.hall+',\''+r.room+'\')"><i>'+(i+1)+'</i><b>'+names[r.hall-1][1]+'教 '+r.room+'</b><span>预计至 '+E.clock(r.end)+'</span></button>').join(''):''
+}
+function jumpRoom(hall,room){
+ choose(hall-1)
+ const item=[...list.querySelectorAll('.room')].find(r=>r.dataset.room===room)
+ if(item){item.open=true;item.scrollIntoView({block:'nearest'});item.querySelector('summary').focus({preventScroll:true})}
+}
+function roomDetails(r){
+ const allow=!readonly&&(demo||atPresent())&&r.fromSchedule
+ const button=allow?'<button type="button" onclick="showSignal('+r.hall+',\''+r.room+'\')">'+(demo?'体验反馈':'反馈现场情况')+'</button>':''
+ return '<details class="room" data-room="'+r.room+'"><summary><b>'+r.room+' 教室</b><span>预计空闲至 '+E.clock(r.end)+'</span></summary>'+flagText(r)+'当天占用　'+slotText(r)+'<div class="signalLine"><small>依据课表推算</small>'+button+'</div></details>'
+}
+function showSignal(hall,room){
+ signalTarget={hall,room,rev:doc.rev,demo}
+ $('#signalForm').reset()
+ $('#signalError').textContent=''
+ $('#signalWhere').textContent=names[hall-1]+' · '+room+' 教室'+(demo?'（示例）':'')
+ $('#signalSubmit').textContent=demo?'体验提交 · 不会发布':'确认反馈'
+ $('#signalPrivacy').hidden=demo
+ $('#signalDialog').showModal()
+}
+function anonymousClient(){
+ let key=localStorage.getItem('study.device')
+ if(!key||!/^[a-f0-9]{32}$/.test(key)){
+  key=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+  localStorage.setItem('study.device',key)
+ }
+ return key
+}
+function setSync(label,cls=''){
+ const el=$('#freshness')
+ el.textContent=label;el.className=cls
+}
+function updateStudy(){
+ const opened=new Set([...list.querySelectorAll('details[open]')].map(e=>e.dataset.room||'_'))
+ render();draw()
+ for(const d of list.querySelectorAll('details'))if(opened.has(d.dataset.room||'_'))d.open=true
+}
+async function submitSignal(e){
+ e.preventDefault()
+ const target=signalTarget,btn=$('#signalSubmit')
+ if(btn.disabled||!target)return
+ btn.disabled=true
+ try{
+  if(!target.demo){
+   if(!atPresent()||target.rev!==doc.rev)throw Error('请切换到「现在」并重新选择教室')
+   if(!liveBase||Date.now()-lastSync>150000)throw Error('无法核对现场情况，请先刷新课表')
+   let client
+   try{client=anonymousClient()}catch{throw Error('请允许浏览器保存本站数据后再反馈')}
+   const {hall,room,rev}=target,kind=new FormData(e.currentTarget).get('kind')
+   const result=await requestAPI(liveBase,'/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hall,room,kind,rev,client})})
+   const data=await result.json()
+   if(!result.ok)throw Error(data.error||'反馈未成功，请稍后重试')
+  }
+  $('#signalDialog').close()
+  $('#notice').textContent=target.demo?'示例反馈已完成，未提交到服务器。':'已收到反馈，30 分钟后自动失效。'
+  setTimeout(()=>{$('#notice').textContent=''},5000)
+  if(!target.demo)await refreshStudy(true)
+ }catch(e){$('#signalError').textContent=e.name==='AbortError'||e instanceof TypeError?'网络不稳定，请先刷新查看反馈状态。':e.message}
+ finally{btn.disabled=false}
+}
+function reflectReports(){
+ const key=JSON.stringify([...currentFlags()].map(([k,f])=>[k,f.kind,f.confirmed,f.until,f.expires]))
+ if(lastFlags===key)return false
+ lastFlags=key;return true
+}
+async function refreshStudy(force=false){
+ if(readonly||syncing||checkingAdmin||document.hidden||document.querySelector('dialog[open]')||(!force&&Date.now()-lastSync<12000))return
+ syncing=true
+ const button=$('#syncNow')
+ button.disabled=true;button.textContent='核对中'
+ const canApply=()=>!checkingAdmin&&!document.querySelector('dialog[open]')&&!(typeof session!=='undefined'&&session)
+ try{
+  const requested=doc.rev
+  const {base,value}=await raceRead('/api/live?rev='+requested,resp=>{
+   if(!Number.isSafeInteger(resp.rev)||resp.rev<requested||!Array.isArray(resp.signals)||!Number.isFinite(resp.now))throw Error('版本错误')
+   if(resp.rev!==requested)readPublished(resp)
+   return resp
+  })
+  if(!canApply()||doc.rev!==requested)return
+  const changed=value.rev>doc.rev
+  if(changed){
+   doc=readPublished(value);remember(doc)
+   if(demo&&doc.data?.rows.length){demo=false;live=true;now();selected=-1}
+  }
+  lastSync=Date.now();skew=value.now-lastSync;liveBase=base;reports=value.signals
+  setSync('已核对 · '+chinaNow().slice(11,16),'ok')
+  if(reflectReports()||changed)updateStudy()
+ }catch{
+  if(!canApply())return
+  liveBase=''
+  setSync(doc.data?'暂时离线 · 正在显示已存课表':'暂未连上 · 请刷新重试','old')
+  if(location.hostname==='gotostudy.me'){
+   try{
+    const result=await requestAPI('','./timetable.json',{},5500)
+    if(!result.ok||!canApply())return
+    const fresh=readPublished(await result.json())
+    if(fresh.rev>doc.rev&&canApply()){
+     doc=fresh;remember(doc);reports=[]
+     if(demo&&doc.data?.rows.length){demo=false;live=true;now();selected=-1}
+     updateStudy();setSync('已载入备用课表 · 可能有延迟','old')
+    }
+   }catch{}
+  }
+ }finally{
+  button.disabled=false;button.textContent='刷新';syncing=false
+ }
+}
+function savedOnline(){
+ remember(doc);reports=[];lastSync=Date.now();liveBase=authAPI
+ setSync('已保存 · '+chinaNow().slice(11,16),'ok')
+}
 async function init(){
  now()
  if(readonly){
   doc=readPublished(JSON.parse($('#snapshot').textContent))
+  $('.syncbar').hidden=true
  }else{
-  const saved=recent()
-  const embedded=readPublished(JSON.parse($('#publicData').textContent))
-  doc=(saved?.rev>embedded.rev)?saved:embedded
+  const saved=recent(),embedded=readPublished(JSON.parse($('#publicData').textContent))
+  doc=saved?.rev>embedded.rev?saved:embedded
+  if(embedded.rev>0&&doc===embedded)remember(doc)
   $('#manage').hidden=!window.isSecureContext
-  if(doc.rev>embedded.rev)$('#warning').textContent='正在显示本机最近获取的课表，请核对下方更新时间。'
-  let busy=false
-  async function refresh(){
-   if(busy||checkingAdmin||session||document.hidden||document.querySelector('dialog[open]'))return
-   busy=true
-   try{
-    const res=await requestAPI('','./timetable.json',{},12000)
-    if(!res.ok)throw Error()
-    const fresh=readPublished(await res.json())
-    if(session||checkingAdmin||document.querySelector('dialog[open]')||fresh.rev<doc.rev)return
-    if(fresh.rev>doc.rev){
-     doc=fresh;remember(doc)
-     if(demo&&fresh.data?.rows.length){demo=false;live=true;now();selected=-1}
-     render();draw()
-    }
-    $('#warning').textContent=''
-   }catch{
-    $('#warning').textContent='未能刷新，当前显示上次发布的课表。'
-   }finally{busy=false}
-  }
-  setInterval(refresh,120000)
-  document.addEventListener('visibilitychange',refresh)
-  window.addEventListener('online',refresh)
+  $('#signalForm').onsubmit=submitSignal
+  if(doc.data)setSync('正在核对已存课表')
+  setInterval(()=>refreshStudy(),60000)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(live)setNow();refreshStudy(true)}})
+  window.addEventListener('online',()=>refreshStudy(true))
+  window.addEventListener('offline',()=>setSync('已离线 · 数据可能过期','old'))
  }
  rebuild();fit(false)
  new ResizeObserver(()=>fit(full)).observe(surface)
- setInterval(()=>{if(live&&chinaNow().slice(11,16)!==$('#time').value)setNow()},12000)
+ setInterval(()=>{
+  if(document.hidden)return
+  if(live&&chinaNow().slice(11,16)!==$('#time').value){now();updateStudy()}
+  else if(reflectReports())updateStudy()
+ },10000)
+ if(!readonly)setTimeout(()=>refreshStudy(true),0)
 }
 const E=scheduleEngine(),names=E.halls
 const mode=document.body.dataset.mode,readonly=mode==='student'
@@ -550,7 +739,8 @@ function render(){
  const date=$('#date').value,time=$('#time').value
  if(!date||!time)return
  const data=primary()
- const {groups,week,message}=E.query(data,date,time,duration)
+ const {groups,week,message}=E.query(data,date,time,duration===-1&&data?Math.max(0,E.minute(data.close)-E.minute(time)):duration)
+ applyReports(groups)
  const total=groups.reduce((n,g)=>n+g.size,0)
  const status=demo?'示例课表':!total?'等待录入':(readonly?'课表快照':'已录入 '+total+' 间')
  $('#status').textContent=status
@@ -559,7 +749,7 @@ function render(){
  $('#demo').hidden=readonly||!!doc.data?.rows.length
  $('#today').className=live?'active':''
  $('#week').textContent=E.days[(E.iso(date)+3)%7]+(data&&week>=1&&week<=data.count?' · 第 '+week+' 周':'')
- nav.innerHTML=[0,30,60,120,180].map(d=>'<button class="'+(duration===d?'active':'')+'" onclick="duration='+d+';render();draw()">'+(!d?'不限':d===30?'30分':d/60+'小时')+'</button>').join('')
+ nav.innerHTML=[0,30,60,120,180,-1].map(d=>'<button class="'+(duration===d?'active':'')+'" onclick="duration='+d+';render();draw()">'+(d===-1?'到闭楼':!d?'不限':d===30?'30分':d/60+'小时')+'</button>').join('')
  let rows='',count=0
  pins.forEach(({p},i)=>{
   const all=[...groups[i].values()]
@@ -574,15 +764,16 @@ function render(){
    rows='<button class="back" onclick="choose(-1)">‹ 全部教学楼</button><h3>'+names[i]+(all.length&&!message?' · '+n+' 间':'')+'</h3>'
    if(!all.length)rows+='<p>这栋楼还没有录入课表。</p>'
    else if(!message){
-    rows+=available.map(r=>'<details class="room"><summary><b>'+r.room+' 教室</b><span>预计空闲至 '+E.clock(r.end)+'</span></summary>当天占用　'+slotText(r)+'</details>').join('')||'<p>暂无满足时长的教室</p>'
-    const rest=all.filter(r=>!r.available)
-    if(rest.length)rows+='<details><summary>其他教室的当天安排（'+rest.length+'）</summary>'+rest.map(r=>'<p>'+r.room+'　'+slotText(r)+'</p>').join('')+'</details>'
+    rows+=available.map(roomDetails).join('')||'<p>暂无满足时长的教室</p>'
+    const rest=all.filter(r=>!r.available);rows+=rest.filter(r=>r.signal?.confirmed).map(r=>'<div class="signalLine"><b>'+r.room+'</b>'+flagText(r)+'</div>').join('')
+    if(rest.length)rows+='<details><summary>其他教室的当天安排（'+rest.length+'）</summary>'+rest.map(r=>'<p>'+r.room+'　'+slotText(r)+flagText(r)+'</p>').join('')+'</details>'
    }
   }
  })
  $('#summary').textContent=!total?'尚未录入课程表':message||('预计可用 '+count+' 间')
- $('#hint').textContent=!total?'暂未发布正式课表。点击右上角「体验示例」可试用查询。':demo?'演示数据，仅供体验。':'按已录入课表推算，实际开放和占用以现场为准。'
+ $('#hint').textContent=!total?'暂未发布正式课表。点击右上角「体验示例」可试用查询。':demo?'演示数据，仅供体验。':'按课程表推算。展开教室可反馈当前占用。'
  $('#updated').textContent=demo||!doc.updated?'':'更新于 '+new Date(doc.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+ studyPicks(groups,message)
  list.innerHTML=rows
  document.querySelectorAll('.model').forEach(g=>g.classList.toggle('selected',+g.dataset.hall===selected+1))
 }
@@ -881,7 +1072,7 @@ function showAdmin(){
  $('#count').value=cfg?.count||18
  $('#openTime').value=cfg?.open||'08:00'
  $('#closeTime').value=cfg?.close||'22:00'
- $('#storage').textContent=mode==='server'?'保存后本站会定期同步。只填写教室与占用时段，不要录入个人信息。':'保存到当前浏览器 · 建议定期导出备份'
+ $('#storage').textContent=mode==='server'?'保存后访客可刷新查看。只填写教室与占用时段，不要录入个人信息。':'保存到当前浏览器 · 建议定期导出备份'
  $('#admin').showModal();$('.scroll').scrollTop=0;$('#hall').value=selected<0?'4':String(selected+1)
  tab('sheet')
 }
@@ -1024,7 +1215,7 @@ async function commit(){
   if(res.status===401)return signOut('登录失效，请重新登录')
   const result=await res.json()
   E.check(res.ok,result.error||'服务保存失败')
-  doc=result;remember(doc);demo=false;live=true;now();selected=-1;duration=0
+  doc=result;savedOnline();demo=false;live=true;now();selected=-1;duration=0
   $('#admin').close();render();fit(false);$('aside').scrollTop=0
   $('#notice').textContent='已发布 '+doc.data.rows.length+' 条占用记录';setTimeout(()=>$('#notice').textContent='',4200)
  }catch(e){invalidate(e.message)}
