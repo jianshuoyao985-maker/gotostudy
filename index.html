@@ -154,6 +154,10 @@ aside{width:365px;scrollbar-width:thin}
 #hint{line-height:1.55}
 .syncbar,.pick,.pickhead,.choices,.signalLine{display:flex;align-items:center;justify-content:space-between;gap:7px}
 .syncbar{margin-top:7px;font-size:12px;color:#59776e}
+.syncbar #freshness{flex:1;min-width:0;line-height:1.6}
+.syncbar a,.syncbar button{flex:none;white-space:nowrap}
+.syncbar a,#networkTip a{color:#126852;text-decoration:underline;text-underline-offset:3px}
+.syncbar a{padding:7px 3px}#networkTip{font-size:12px;color:#705320;background:#fff7e3;padding:8px 10px;border-radius:8px;line-height:1.6;margin-top:6px}
 .syncbar button,.signalLine button{font-size:12px;color:#086552;background:#edf5f0;padding:6px 10px}
 .syncbar span:before{content:"";display:inline-block;margin-right:6px;border-radius:50%;background:#a0b5af;width:6px;height:6px;vertical-align:2px}
 .syncbar .ok:before{background:#1e9a64}
@@ -197,7 +201,8 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 <div class="sidehead"><b>查询时间</b><small id="week"></small></div>
 <div class="dateRow"><input id="date" aria-label="查询日期" type="date" onchange="manualTime()"><input id="time" aria-label="查询时刻" type="time" onchange="manualTime()"><button id="today" onclick="setNow()">现在</button></div>
 <b>想自习多久？</b><nav></nav>
-<h3 aria-live="polite" id="summary"></h3><div id="hint"></div><div class="syncbar"><span id="freshness" role="status">正在核对课表</span><button id="syncNow" onclick="refreshStudy(true)">刷新</button></div>
+<h3 aria-live="polite" id="summary"></h3><div id="hint"></div><div class="syncbar"><span id="freshness" role="status">正在核对课表</span><a id="guideLink" href="https://admin.gotostudy.me/guide.pdf" target="_blank" rel="noopener noreferrer" aria-label="使用说明（PDF，新窗口打开）">使用说明</a><button id="syncNow" onclick="refreshStudy(true)">刷新</button></div>
+<div id="networkTip" hidden>如果连接较慢，可试试<a id="otherSite" href="https://gotostudy-campus-admin.pages.dev/" target="_blank" rel="noopener noreferrer">备用查询页</a>。</div>
 <div id="studyPicks"></div><div id="list"></div><p id="updated"></p>
 <details><summary>项目与地图来源</summary><p>「空闲」是独立开发的自习查询工具，与学校无隶属关系。校名仅用于说明所在校区。</p><p>参考<a href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">校区平面图</a>、<a href="https://jjghc.shnu.edu.cn/da/61/c33868a842337/page.htm" target="_blank" rel="noopener noreferrer">基建处竣工资料</a>和<a href="https://xxgk.shnu.edu.cn/25/d9/c18022a861657/page.htm" target="_blank" rel="noopener noreferrer">2026 年 11 月班车位置图</a>，并对照<a href="https://ditu.shnu.edu.cn/" target="_blank" rel="noopener noreferrer">校内地图</a>截图调整布局和视角。默认示意图由项目代码绘制。三维校园使用 SHNU camp 工程，部分楼高、外观和标记位置为估算，尤其是一至三教。请以校内路牌为准。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>。</p></details>
 </aside>
@@ -609,6 +614,7 @@ function anonymousClient(){
 function setSync(label,cls=''){
  const el=$('#freshness')
  el.textContent=label;el.className=cls
+ $('#networkTip').hidden=readonly||cls!=='old'
 }
 function updateStudy(){
  const opened=new Set([...list.querySelectorAll('details[open]')].map(e=>e.dataset.room||'_'))
@@ -695,6 +701,10 @@ async function init(){
   $('#walk').hidden=true;doc=readPublished(JSON.parse($('#snapshot').textContent))
   $('.syncbar').hidden=true
  }else{
+  if(location.origin===alternateURL){
+   $('#guideLink').href=alternateURL+'/guide.pdf'
+   $('#otherSite').href=cloudURL+'/'
+  }
   const saved=recent(),embedded=readPublished(JSON.parse($('#publicData').textContent))
   doc=saved?.rev>embedded.rev?saved:embedded
   if(embedded.rev>0&&doc===embedded)remember(doc)
