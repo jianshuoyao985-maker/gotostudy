@@ -51,7 +51,33 @@ jobs:
             fs.mkdirSync('site')
             fs.writeFileSync('site/index.html',original.replace(marker,()=>marker.replace('{"rev":0,"data":null}',()=>value)))
             fs.writeFileSync('site/timetable.json',value)
-            fs.writeFileSync('site/robots.txt','User-agent: *\nAllow: /\nSitemap: https://gotostudy.me/sitemap.xml\n')
+            function offlinePage(){
+           const cacheName='gotostudy-public-html-v1'
+           const home=new URL('/',self.location.origin).href
+           async function update(){
+            const res=await fetch(home,{cache:'no-store',redirect:'error'})
+            if(!res.ok||!res.headers.get('content-type')?.includes('text/html'))throw Error('unavailable')
+            const text=await res.clone().text()
+            if(!text.includes('id="studyPicks"')||!text.includes('id="publicData"'))throw Error('unexpected page')
+            try{await (await caches.open(cacheName)).put(home,res.clone())}catch{}
+            return res
+           }
+           self.addEventListener('install',e=>e.waitUntil(update().then(()=>self.skipWaiting())))
+           self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+           self.addEventListener('fetch',e=>{
+            const u=new URL(e.request.url)
+            if(e.request.method!=='GET'||e.request.mode!=='navigate'||u.origin!==self.location.origin||u.pathname!=='/'||u.search)return
+            const fresh=update()
+            e.waitUntil(fresh.then(()=>{},()=>{}))
+            e.respondWith((async()=>{
+             const cached=await caches.match(home,{cacheName}).catch(()=>null)
+             if(!cached)return fresh
+             return Promise.race([fresh.catch(()=>cached),new Promise(resolve=>setTimeout(()=>resolve(cached),2200))])
+            })())
+           })
+          }
+          fs.writeFileSync('site/sw.js','('+offlinePage.toString()+')()')
+          fs.writeFileSync('site/robots.txt','User-agent: *\nAllow: /\nSitemap: https://gotostudy.me/sitemap.xml\n')
             fs.writeFileSync('site/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://gotostudy.me/</loc></url></urlset>')
             fs.appendFileSync(process.env.GITHUB_OUTPUT,'changed=true\n')
             console.log('Published schedule revision',data.rev)
