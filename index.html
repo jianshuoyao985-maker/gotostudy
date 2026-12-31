@@ -192,16 +192,172 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 .campusWait{display:grid;place-items:center;line-height:1.85;text-align:center;padding:30px;color:#205749}
 #closeCampus{top:14px;min-height:42px}
 @media(max-width:720px){#walk,#closeCampus{left:8px;padding:8px 10px;font-size:12px;border-radius:9px}#walk{bottom:34px}#walk svg{width:15px;height:15px}#closeCampus{top:8px;min-height:37px}}
-@media(max-width:380px){.tools button,.view button{padding:6px 7px}.view button{font-size:12px}.tools button.mode{font-size:12px}}</style></head>
-<body data-mode="server"><noscript>请启用 JavaScript 以查看校园地图和课表。</noscript>
-<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openOnlineManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
+@media(max-width:380px){.tools button,.view button{padding:6px 7px}.view button{font-size:12px}.tools button.mode{font-size:12px}}/* GoToStudy 2 · shared map and query system */
+:root{--ink:#143a34;--green:#106654;--line:#dbe7e1;--muted:#526e65;--paper:#f4f7f3;--soft:#e5f2eb;--bar:#16765f;--touch:44px;color-scheme:light}
+body{font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
+button{touch-action:manipulation;transition:background-color .15s,box-shadow .15s}
+button:active:not(:disabled){filter:brightness(.92)}
+button:focus-visible,summary:focus-visible,a:focus-visible,.fileButton:focus-within{outline:3px solid #dd8838;outline-offset:2px}
+header{padding:10px 24px;gap:12px;background:#fff;z-index:3;min-height:64px}
+.brand{gap:8px;align-items:center;white-space:nowrap}.brand strong{letter-spacing:1px;color:#0b473e}.edition{background:#e4f1e9;font:700 11px Arial;color:#286952;padding:3px 5px;border-radius:5px;align-self:center}
+.logo{border-radius:11px;background:#105947}
+.campus{color:#44655b;font-weight:500;font-size:14px}
+#manage,#logout,#demo,.syncbar button,.syncbar a{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+#manage{background:#105947;border-radius:11px}#demo{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+aside{width:clamp(378px,32vw,444px);padding:20px 22px 28px;min-width:0;scrollbar-gutter:stable;scrollbar-width:thin;background:var(--paper);border-right:1px solid var(--line)}
+aside p,aside small,#updated,#hint,.syncbar,#week{color:var(--muted)}
+.filterCard{border:1px solid var(--line);background:#fff;padding:12px 16px 16px;border-radius:19px;box-shadow:0 3px 9px #1b4d3810}
+.sidehead{display:flex;gap:8px;margin:0 0 8px;justify-content:flex-start}
+.sidehead h2,.durationTitle{font-size:15px;font-weight:650;letter-spacing:.25px}
+.sidehead #week{font-size:12px}
+.dayShortcuts{display:flex;gap:2px;margin-left:auto}
+.dayShortcuts button{background:none;font-size:13px;color:#226c54;padding:6px 8px;min-height:36px}
+.dayShortcuts button[aria-pressed=true]{background:var(--soft);font-weight:bold}
+.dateRow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(54px,.59fr);gap:7px;margin-bottom:17px}
+.dateRow input,.dateRow button{min-width:0;width:100%;height:44px;padding:6px 8px;font-size:14px;border-radius:10px}
+.dateRow input{background:#fbfcfa;border-color:#cfded6}
+.dateRow button.active,nav button.active{background:#106654;color:#fff}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0 0}
+nav button{height:38px;background:#f0f4f0;font-size:13px;font-weight:500;border-radius:9px;padding:6px 1px}
+#summaryBox{display:flex;align-items:center;justify-content:space-between;padding:19px 2px 0}
+#summaryBox.empty{margin:16px 0 0;padding:19px 16px 16px;border:1px solid #c8e4d6;border-radius:18px;background:linear-gradient(116deg,#e5f4ec,#eff7ee)}
+#summaryBox:not(.empty) .emptyMark{display:none}
+#summary{font-size:20px;margin:0 0 4px;font-weight:700;color:#103f35;line-height:1.4}
+#hint{font-size:13px;line-height:1.65}
+.emptyMark{flex:0 0 82px;align-self:center}
+#tryExample{background:#116853;color:white;display:inline-flex;align-items:center;gap:10px;font-weight:550;padding:9px 13px;border-radius:10px;margin-top:12px;min-height:42px}
+#tryExample span{font-size:17px}
+.syncbar{gap:12px;padding:0 2px;margin:6px 0 3px}.syncbar a{font-size:13px;text-decoration:none}.syncbar button{background:transparent;font-size:13px;font-weight:600;padding:8px 6px}
+#studyPicks:not(:empty){margin:7px 0 16px;padding:15px 15px 5px;background:linear-gradient(117deg,#124d43,#116752);color:white;border:none;box-shadow:0 4px 10px #12583d17}
+.pickhead{padding-bottom:10px;color:#fff;font-size:15px}.pickhead small{color:#cfebdf;font-size:12px}
+.pick{border-color:#ffffff28;min-height:52px;color:#fff;gap:10px}.pick span{font-size:13px;color:#e1f5e6}.pick i,.pick:first-of-type i{background:#ffffff24;color:white;width:24px;height:24px;font-size:12px}.pick:first-of-type i{color:#134b3b;background:#d6efa6}
+.pick:after{color:#e4f4ee}.pick b{font-weight:550}
+#list{background:#fff;border:1px solid var(--line);border-radius:17px;margin:5px 0 15px;padding:2px 15px}
+#list .line{min-height:59px;padding:11px 0;gap:11px;border-color:#e9efea}
+#list .line:last-child,.room:last-child{border:0}
+.line .hallNo{font:600 13px Arial;display:grid;place-items:center;width:33px;height:33px;border-radius:10px;background:#eff4ef;color:#507366}
+.line b{font-size:15px;font-weight:550}
+.line svg{width:17px;height:17px;fill:none;stroke:#77958c;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.line .noneNum{color:#62766f;font-size:13px}.line .availableNum{background:#e4f4e9;border-radius:8px;font-size:14px;padding:5px 9px;font-weight:bold}
+.hallHeading,.versionTitle,.versionRow,.backupTools,.scanActions,.dayKey,.dayTicks,.dayFree,.gridSettings,#rowTimes>div{display:flex;align-items:center;gap:8px}
+.hallHeading,.versionTitle,.versionRow,.dayTicks{justify-content:space-between}.hallHeading h3{margin:0;font-size:15px}
+.back{min-height:46px}.roomSearch input{width:100%;font-size:15px;margin:2px 0 6px;background:#f8faf7;border-radius:11px;min-height:43px}
+#nothingFound{padding:13px;color:var(--muted)}
+.room{color:var(--ink);padding:0;border-bottom:1px solid #e5eee7}
+.room summary{display:flex;align-items:center;gap:6px;min-height:56px;list-style:none;font-size:15px}
+.room summary::-webkit-details-marker{display:none}
+.room summary b{font-size:15px;overflow-wrap:anywhere;min-width:0;flex:1}
+.room summary:after{content:'';width:7px;height:7px;transform:rotate(45deg);border:solid #618276;border-width:0 1.8px 1.8px 0;flex:none;margin:0 6px 4px}
+.room[open] summary:after{transform:rotate(225deg);margin-top:7px}
+.room summary span{font-size:13px;font-weight:550;margin-left:auto}
+.room summary .freeTag{color:#087253}.room summary .busyTag{color:#895025}
+.timeline{background:#f4f8f4;border:1px solid #e3ece5;border-radius:13px;padding:12px 12px 10px}
+.dayKey{font-size:12px;color:#475f57}.dayKey b{margin-right:auto;font-size:13px;color:#194e42}
+.dayKey i{width:10px;height:10px;border-radius:3px;background:var(--bar);margin-right:5px;display:inline-block}
+.dayKey span:last-child i,.dayBar .tBusy{background:repeating-linear-gradient(120deg,#f4c59b,#f4c59b 3px,#bd7641 3px,#bd7641 5px)}
+.dayBar{position:relative;height:15px;margin:14px 0 6px;border-radius:5px;background:var(--bar)}
+.dayBar i{position:absolute;height:100%;top:0}
+.dayBar i:first-child{border-radius:5px 0 0 5px}
+.dayBar .nowLine{width:2px;background:#153830;height:25px;top:-5px;box-shadow:0 0 0 1.5px white;border-radius:4px}
+.dayTicks{font:12px Arial;color:#47655c}
+.dayFree{margin-top:10px;gap:6px;flex-wrap:wrap}.dayFree button{font-size:13px;padding:6px 9px;background:#fff;border:1px solid #cfe0d6;color:#145d4e;min-height:37px}
+.timeline p{margin:8px 0 0;font-size:12px;line-height:1.6}.signalLine{margin:6px 0 12px}
+.signalLine button{min-height:40px}
+aside>details summary{padding:12px 0;font-size:13px}
+#mobileTabs,#mapInfo{display:none}
+#history,#photo{font-size:14px}
+#admin .scroll{scrollbar-width:thin}#admin .scroll p{font-size:13px;line-height:1.65;color:#526861}
+#admin .switches{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#admin .switches button{min-width:0;min-height:42px;white-space:normal;font-size:14px}
+.backupCard,.photoIntro,#ocrCandidates{background:#f1f6f2;border:1px solid var(--line);border-radius:14px;padding:16px}
+.backupCard h3{margin:0}.backupTools,.scanActions{flex-wrap:wrap}.backupTools button,.fileButton{background:#fff;min-height:44px;display:inline-flex;padding:10px 14px;border:1px solid #c8dacf;font-size:14px;align-items:center;justify-content:center;border-radius:10px}
+.fileButton{position:relative;cursor:pointer;overflow:hidden}.fileButton input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.versionTitle{margin:12px 0 0;font-size:15px}
+.versionRow{min-height:66px;border-top:1px solid var(--line);gap:7px}.versionRow small{display:block;font-size:12px;margin-top:4px;color:#49675c}
+#versions{color:#345b50;font-size:14px;line-height:1.6}
+#admin #picture>div{max-height:none;overflow:visible}#admin #picture .imageBox{max-height:35dvh;overflow:auto;border-radius:10px;border:1px solid var(--line)}
+#picture label{font-size:14px}.scanActions{padding:6px 0}.scanActions button{min-height:40px}
+#ocrProgress{width:100%;accent-color:var(--green)}#ocrEdit{font-size:14px;margin-bottom:8px}#ocrEdit summary{padding:8px 0;color:#13604b}#ocrText{width:100%;margin:8px 0}
+#ocrCandidates .versionTitle{margin:0}
+.candidate{border-top:1px solid #d7e2d9;padding:9px 0 13px}
+.candidate label{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;min-height:38px}.candidate input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
+.candidate>div,#gridEdges{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:6px}
+.candidate input,.candidate select,#gridEdges input{font-size:14px;min-width:0;width:100%;padding:8px}
+#gridCrop{display:block;touch-action:none;max-height:70dvh;width:auto;max-width:100%;height:auto;cursor:crosshair;margin:14px auto}
+#gridEdges{grid-template-columns:repeat(4,1fr);margin:10px 0}#rowTimes>div{margin:6px 0}#rowTimes>div input{flex:1;min-width:0}
+.gridSettings{align-items:end}.gridSettings label{flex:1}
+#review .replace{font-weight:bold;min-height:44px}#review .replace input{width:18px;height:18px;flex:none}
+@media(max-width:780px){
+ header{padding:6px 14px;gap:5px;min-height:60px;padding-top:max(6px,env(safe-area-inset-top))}
+ .brand{margin:0;padding:0 7px 0 0;gap:6px}.brand strong{font-size:19px}.logo{width:28px;height:28px;border-radius:9px}
+ .campus{font-size:13px;white-space:nowrap}.campus span,.edition,#manage svg{display:none}
+ #status{font-size:12px;white-space:nowrap;padding:5px 7px}
+ #manage,#logout,#demo{font-size:13px;min-height:44px;white-space:nowrap;padding:7px 9px}
+ main{position:relative;display:block;overflow:hidden}
+ main>aside,main>section{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+ main>aside{padding:15px clamp(14px,4vw,24px) 25px;scrollbar-gutter:auto}
+ main>section{visibility:hidden;pointer-events:none;z-index:0}
+ .mapMode main>section{visibility:visible;pointer-events:auto}
+ .mapMode main>aside{visibility:hidden;pointer-events:none}
+ #mobileTabs{display:grid;grid-template-columns:1fr 1fr;padding:6px 12px max(7px,env(safe-area-inset-bottom));gap:8px;border-top:1px solid #dae6df;background:white;flex:none;z-index:5}
+ #mobileTabs button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;color:#57736a;min-height:47px;background:#fff;border-radius:13px}
+ #mobileTabs button[aria-pressed=true]{color:#095d49;background:#e1f3e9}
+ #mobileTabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .mapMode #mapInfo{display:block;position:absolute;z-index:10;left:50%;bottom:calc(153px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#0e5647;box-shadow:0 5px 18px #193c3038;border:1px solid #d3e6dd;padding:12px 17px;min-height:45px;border-radius:14px;white-space:nowrap;font-size:15px;font-weight:650}
+ .filterCard{padding:9px 13px 14px;border-radius:17px}.dayShortcuts button{min-height:42px}
+ .dateRow label input{font-size:15px}.dateRow{margin-bottom:14px}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}nav button{height:42px;font-size:14px}
+ .emptyMark{flex-basis:74px;max-width:26%}
+ #summaryBox.empty{padding:15px}.syncbar button,.syncbar a,.dayFree button{min-height:44px}
+ #studyPicks:not(:empty){padding:15px 13px 5px;margin-top:5px}
+ .pick{min-height:52px}.pick b{font-size:14px}.pick span{font-size:12px}
+ #list .line{min-height:56px;padding:10px 0}.room summary{min-height:55px}
+ .dayFree button{font-size:13px}
+ #admin{width:100%;max-width:100%;max-height:97dvh;height:97dvh;border-radius:18px 18px 0 0;margin:auto 0 0}
+ #admin .scroll{padding:12px 15px}.actions{padding:11px 15px max(11px,env(safe-area-inset-bottom))}
+ #admin input:not([type=checkbox]):not([type=file]),#admin select,#admin textarea,#login input{font-size:16px;min-height:44px}
+ #admin button,#login button,#signalDialog button{min-height:44px}
+ #admin .switches{grid-template-columns:repeat(2,1fr);gap:4px;margin:12px 0}
+ .candidate>div{grid-template-columns:1fr 1fr}.candidate>div input,.candidate>div select{min-width:0}
+ #gridEdges{grid-template-columns:1fr 1fr}.gridSettings{flex-wrap:wrap}.gridSettings label{min-width:90px}
+ #rowTimes>div{gap:5px;font-size:12px}#rowTimes input{padding:4px}
+ #picture .scanActions{gap:5px}#picture .scanActions button{font-size:13px}
+ .versionRow button{flex-shrink:0}.backupTools{display:grid;grid-template-columns:1fr 1fr}
+ .fileButton,.backupTools button{font-size:13px;padding:8px 5px}
+ #admin .entry{display:grid;grid-template-columns:1fr 1fr}
+ #admin .entry button{grid-column:1/-1}
+ .slot{grid-template-columns:1fr 1fr 42px}
+ .slot button{grid-column:3;grid-row:2}
+}
+@media(max-width:420px){header{padding-inline:10px}.campus{display:none}.brand{border:0}.sidehead{gap:5px}.dayShortcuts button{padding-inline:5px}.dateRow{grid-template-columns:minmax(0,1.34fr) minmax(0,1fr) 52px;gap:5px}.dateRow input{padding:4px}}
+@media(max-width:359px){#status{display:none}#demo{margin-left:auto}#manage{margin-left:auto}#demo:not([hidden])+#manage{margin-left:0}.emptyMark{display:none}.sidehead #week{font-size:11px}.dateRow label input{font-size:13px}#admin .scroll{padding-inline:10px}.filterCard{padding-inline:10px}}
+@media(max-height:480px) and (max-width:780px){header{min-height:47px;padding-block:2px}#mobileTabs{padding-block:2px}#mobileTabs button{min-height:41px}.mapMode #mapInfo{bottom:85px}}
+@media(max-width:780px){
+ .slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+ .slot label:nth-child(1){grid-column:1;grid-row:1}.slot label:nth-child(2){grid-column:2/4;grid-row:1}
+ .slot label:nth-child(3){grid-column:1;grid-row:2}.slot label:nth-child(4){grid-column:2/4;grid-row:2}
+ .slot label:nth-child(5){grid-column:1/3;grid-row:3}.slot button{grid-column:3;grid-row:3}
+ .settings{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .dayShortcuts button,nav button{min-height:44px}.dayShortcuts button{min-width:44px}
+ .versionRow small{overflow-wrap:anywhere}.record,.exports{flex-wrap:wrap}
+}
+@media(max-width:359px){.sidehead{flex-wrap:wrap}.dayShortcuts{margin-left:auto}.dayShortcuts button{min-width:40px}.sidehead #week{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body data-mode="server" data-release="2.0"><noscript>请启用 JavaScript 以查看校园地图和课表。</noscript>
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong><small class="edition">2.0</small></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openOnlineManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
 <main>
 <aside>
 <div id="warning" role="alert"></div><div id="notice" role="status"></div>
-<div class="sidehead"><b>查询时间</b><small id="week"></small></div>
-<div class="dateRow"><input id="date" aria-label="查询日期" type="date" onchange="manualTime()"><input id="time" aria-label="查询时刻" type="time" onchange="manualTime()"><button id="today" onclick="setNow()">现在</button></div>
-<b>想自习多久？</b><nav></nav>
-<h3 aria-live="polite" id="summary"></h3><div id="hint"></div><div class="syncbar"><span id="freshness" role="status">正在核对课表</span><a id="guideLink" href="https://admin.gotostudy.me/guide.pdf" target="_blank" rel="noopener noreferrer" aria-label="使用说明（PDF，新窗口打开）">使用说明</a><button id="syncNow" onclick="refreshStudy(true)">刷新</button></div>
+<div class="filterCard">
+<div class="sidehead"><h2>查询时间</h2><small id="week"></small><div class="dayShortcuts"><button id="thisday" onclick="pickDate(0)">今天</button><button id="tomorrow" onclick="pickDate(1)">明天</button></div></div>
+<div class="dateRow"><label><span class="sr">查询日期</span><input id="date" aria-label="查询日期" type="date" onchange="manualTime()"></label><label><span class="sr">查询时刻</span><input id="time" aria-label="查询时刻" type="time" onchange="manualTime()"></label><button id="today" onclick="setNow()">现在</button></div>
+<div class="durationTitle"><b>想自习多久？</b></div><nav aria-label="自习时长"></nav>
+</div>
+<div id="summaryBox"><div><h3 aria-live="polite" id="summary"></h3><div id="hint"></div><button hidden id="tryExample" onclick="changeDemo()">看看示例课表 <span>→</span></button></div>
+<svg class="emptyMark" width="86" height="78" viewBox="0 0 86 78" fill="none" aria-hidden="true"><circle cx="45" cy="42" r="34" fill="#dbede2"/><path d="M12 53 39 38 74 51 46 69Z" fill="#a4c7b7"/><path d="m12 46 28-15 35 12-29 17-34-12z" fill="#13735d"/><path d="m13 43 26-15 35 13-28 16-33-12z" fill="#fff" stroke="#33917a" stroke-width="1.3"/><path d="M12 39 39 23l35 13-28 16z" fill="#fafffa" stroke="#217760" stroke-width="1.4"/><path d="M29 29.5 61 43M36 27l31 12M20 38l20 7M25 35l20 7" stroke="#a1c5ae" stroke-width="1.5" stroke-linecap="round"/><path d="M58 36c0 0 13-12 13-20a13 13 0 0 0-26 0c0 8 13 20 13 20z" fill="#e89c36" stroke="#fff" stroke-width="2"/><circle cx="58" cy="16" r="5" fill="#fff"/></svg>
+</div><div class="syncbar"><span id="freshness" role="status">正在核对课表</span><a id="guideLink" href="https://admin.gotostudy.me/guide.pdf" target="_blank" rel="noopener noreferrer" aria-label="使用说明（PDF，新窗口打开）">使用说明</a><button id="syncNow" onclick="refreshStudy(true)">刷新</button></div>
 <div id="networkTip" hidden>如果连接较慢，可试试<a id="otherSite" href="https://gotostudy-campus-admin.pages.dev/" target="_blank" rel="noopener noreferrer">备用查询页</a>。</div>
 <div id="studyPicks"></div><div id="list"></div><p id="updated"></p>
 <details><summary>项目与地图来源</summary><p>「空闲」是独立开发的自习查询工具，与学校无隶属关系。校名仅用于说明所在校区。</p><p>参考<a href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">校区平面图</a>、<a href="https://jjghc.shnu.edu.cn/da/61/c33868a842337/page.htm" target="_blank" rel="noopener noreferrer">基建处竣工资料</a>和<a href="https://xxgk.shnu.edu.cn/25/d9/c18022a861657/page.htm" target="_blank" rel="noopener noreferrer">2026 年 11 月班车位置图</a>，并对照<a href="https://ditu.shnu.edu.cn/" target="_blank" rel="noopener noreferrer">校内地图</a>截图调整布局和视角。默认示意图由项目代码绘制。三维校园使用 SHNU camp 工程，部分楼高、外观和标记位置为估算，尤其是一至三教。请以校内路牌为准。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>。</p></details>
@@ -214,7 +370,10 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 <a class="maplink" href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">非官方示意图 · 校方原图 ↗</a>
 <button id="walk" type="button" onclick="openCampus()" aria-label="校园模型" aria-controls="campusLayer" aria-expanded="false" title="按需加载约 1.4 MB 的 SHNU camp 三维校园">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2.7 7.3v9.4L12 22l9.3-5.3V7.3zM2.7 7.3l9.3 5.4 9.3-5.4M12 12.7V22M7.3 4.7l9.3 5.4"/></svg>校园模型</button>
-<div id="campusLayer" hidden><div class="campusWait" role="status">正在载入 SHNU camp 校园模型…</div><button id="closeCampus" type="button" onclick="closeCampus()">‹　返回地图</button></div></section></main>
+<div id="campusLayer" hidden><div class="campusWait" role="status">正在载入 SHNU camp 校园模型…</div><button id="closeCampus" type="button" onclick="closeCampus()">‹　返回地图</button></div></section></main><button type="button" id="mapInfo" hidden onclick="mobileView(false)"></button>
+<div id="mobileTabs" role="group" aria-label="切换主视图">
+<button id="goList" aria-pressed="true" onclick="mobileView(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7 14h3m4 0h3M7 17h3"/></svg>找教室</button>
+<button id="goMap" aria-pressed="false" onclick="mobileView(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>校园地图</button></div>
 <dialog id="signalDialog" aria-labelledby="signalTitle">
 <div class="bar"><h2 id="signalTitle">反馈当前情况</h2><button aria-label="关闭反馈" onclick="$('#signalDialog').close()">×</button></div>
 <form id="signalForm" class="scroll">
@@ -242,7 +401,7 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 <label>查询结束<input type="time" id="closeTime" value="22:00"></label>
 </div>
 <p>以上时间为每日查询范围，请按校历和实际开放情况填写。修改设置会影响所有已录入教室。</p>
-<div class="switches"><button id="sheetTab" onclick="tab('sheet')">批量导入</button><button id="photoTab" onclick="tab('photo')">拍照 / 手动录入</button><button id="savedTab" onclick="tab('saved')">已存课表</button></div>
+<div class="switches"><button id="sheetTab" onclick="tab('sheet')">批量导入</button><button id="photoTab" onclick="tab('photo')">照片识别</button><button id="savedTab" onclick="tab('saved')">已存课表</button><button id="historyTab" onclick="tab('history')">备份恢复</button></div>
 <div id="sheet">
 <div class="drop"><b>选择 Excel 或 CSV 课表</b><p>使用 .xlsx 的第一张表或 UTF-8 CSV，文件不超过 5 MB。每行填写一段占用时间。</p>
 <input id="file" type="file" accept=".xlsx,.csv" onchange="readSheet(this)">
@@ -253,9 +412,26 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 <p>默认只更新文件中出现的教室。每个教室请一次导入完整的学期课表，其他教室将保留。</p>
 </div>
 <div id="photo" hidden>
-<p>选择照片对照录入，或直接填写。照片仅在本页预览，不自动识别，也不会上传到服务器。</p>
-<input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp" onchange="readPhoto(this)">
-<div id="picture" hidden><button onclick="enlarge()">放大 / 还原</button><div><img alt="本地课表预览" id="photoPreview"></div></div>
+<div class="photoIntro"><b>拍摄或选择一张单教室课表</b><p>照片只在本机处理。请拍清星期、时段和周次，尽量正对纸面，裁去无关信息。</p>
+<input type="file" id="imageFile" aria-label="选择课表照片" accept="image/jpeg,image/png,image/webp" onchange="readPhoto(this)"></div>
+<div id="picture" hidden>
+<div class="scanActions"><button type="button" onclick="enlarge()">放大 / 还原</button><button type="button" onclick="rotatePhoto()">向右旋转</button><button type="button" onclick="clearPhoto()">重新选图</button></div>
+<div class="imageBox"><img alt="本地课表预览" id="photoPreview"></div>
+<div id="scanOptions"><label>课表排版<select id="photoMode" onchange="switchPhotoMode()"><option value="lines">逐行文字 · 星期、起止时间、周次</option><option value="grid">网格表 · 一列一天，每行一组节次</option></select></label>
+<div id="gridOptions" hidden>
+<p>在下图框选等宽、等高的课程区，去掉表头、节次列和午休行。只判断格子是否有字，请逐格核对并填写周次。</p>
+<div class="gridSettings"><label>星期列<select id="gridDays" onchange="paintGrid()"><option value="5">周一至周五</option><option value="7">周一至周日</option></select></label><label>时间行<select id="gridRows" onchange="paintGrid()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><button type="button" onclick="resetGrid()">全图</button></div>
+<canvas id="gridCrop" aria-label="拖动框选课表课程区域"></canvas>
+<div id="gridEdges"></div><div id="rowTimes"></div>
+</div>
+<p id="ocrHint">适用于“周一 08:00–09:30 第1–16周”这类逐行文字。首次需下载本地识别组件，识别后可修改原文。</p>
+<div class="scanActions"><button type="button" class="active" id="readPhotoBtn" onclick="scanPhoto()">识别照片</button><button type="button" id="stopScan" hidden onclick="stopRecognition()">取消识别</button></div>
+<progress hidden id="ocrProgress" aria-label="识别进度" max="100"></progress><p role="status" id="ocrStatus"></p>
+<details id="ocrEdit" hidden><summary>检查或修改识别原文</summary><textarea id="ocrText" rows="5" aria-label="识别原文" maxlength="15000"></textarea><button type="button" onclick="parsePhoto()">重新解析文字</button></details>
+<div id="ocrCandidates" hidden><div class="versionTitle"><b>候选时段</b><button type="button" class="link" onclick="toggleCandidates()">全选 / 取消</button></div>
+<p>只勾选与原图相符的行。周次缺失时必须补全。若表内已有该教室，请先读取已存记录。</p>
+<div id="candidateRows"></div><button type="button" class="active" onclick="applyCandidates()">添加勾选时段到下方</button></div>
+</div></div>
 <div class="entry">
 <label>教学楼<select id="hall"></select></label>
 <label>教室号<input id="room" placeholder="例如 A102" maxlength="20"></label>
@@ -263,7 +439,17 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 <p>下方填写这间教室的全部占用时段，保存后会替换该教室的旧记录。常用时段参考<a href="https://jwc.shnu.edu.cn/17016/list.htm" target="_blank" rel="noopener noreferrer">教务处作息安排</a>，其他时段可直接修改时间。</p>
 <div id="entries"></div><button onclick="addEntry()">＋ 添加占用时段</button>
 </div>
-<div id="saved" hidden></div>
+<div id="saved" hidden></div><div id="history" hidden>
+<div class="backupCard">
+<h3>整份课表备份</h3>
+<p>包含教学周、查询时间和所有教室。备份文件没有登录信息、照片或现场反馈。</p>
+<div class="backupTools"><button id="exportBackup" type="button" onclick="exportAll()">下载完整备份</button>
+<label class="fileButton">从文件恢复<input id="restoreInput" aria-label="选择 JSON 备份" type="file" accept=".json,application/json" onchange="readBackup(this)"></label></div>
+</div>
+<div class="versionTitle"><b>历史版本</b><button type="button" class="link" onclick="listHistory()">刷新列表</button></div>
+<p>每次发布自动保留上一个版本，最多保存 20 份。恢复会生成新版本，当前版本也会保留。</p>
+<div id="versions" aria-live="polite"></div>
+</div>
 <div id="review" hidden></div>
 </div>
 <div class="actions"><span id="feedback" role="status"></span><button id="preview" onclick="preview()">预览修改</button><button id="save" class="active" onclick="commit()" disabled>确认保存</button></div>
@@ -479,33 +665,42 @@ async function requestAPI(base,path,options={},timeout=16000){
   headers.delete('Authorization')
  }
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout)
+ const outer=options.signal,stop=()=>controller.abort()
+ if(outer?.aborted)stop()
+ else outer?.addEventListener('abort',stop,{once:true})
  try{
   const r=await fetch(base+path,{...options,headers,cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal})
   if(!r.headers.get('content-type')?.includes('application/json'))throw Error('课表服务暂不可用')
   const result=await r.json()
   return {status:r.status,ok:r.ok,json:async()=>result}
- }finally{clearTimeout(timer)}
+ }finally{clearTimeout(timer);outer?.removeEventListener('abort',stop)}
 }
 async function raceRead(path,validate){
+ const cancel=new AbortController()
+ let preferred=location.origin===alternateURL?alternateURL:cloudURL
+ try{
+  const saved=sessionStorage.getItem('gotostudy.readHost')
+  if(saved===cloudURL||saved===alternateURL)preferred=saved
+ }catch{}
  const load=async base=>{
-  const res=await requestAPI(base,path,{},14000)
+  const res=await requestAPI(base,path,{signal:cancel.signal},14000)
   if(!res.ok)throw Error('未连接')
   const value=validate(await res.json())
   return {base,value}
  }
  let timer
- const first=load(cloudURL)
+ const first=load(preferred)
  const second=new Promise((resolve,reject)=>{
   let started=false
-  const run=()=>{if(!started){started=true;load(alternateURL).then(resolve,reject)}}
-  timer=setTimeout(run,1400)
+  const run=()=>{if(!started&&!cancel.signal.aborted){started=true;load(preferred===cloudURL?alternateURL:cloudURL).then(resolve,reject)}}
+  timer=setTimeout(run,850)
   first.catch(run)
  })
  try{
-  return await Promise.any([first,second])
-
-
- }finally{clearTimeout(timer)}
+  const winner=await Promise.any([first,second])
+  try{sessionStorage.setItem('gotostudy.readHost',winner.base)}catch{}
+  return winner
+ }finally{clearTimeout(timer);cancel.abort()}
 }
 async function getCurrent(){
  const {base,value}=await raceRead('/api/timetable',readPublished)
@@ -585,6 +780,7 @@ function studyPicks(groups,message){
  $('#studyPicks').innerHTML=picks.length?'<div class="pickhead"><b>推荐自习室</b><small>优先长时段 · 分散楼栋</small></div>'+picks.map((r,i)=>'<button class="pick" onclick="jumpRoom('+r.hall+',\''+r.room+'\')"><i>'+(i+1)+'</i><b>'+names[r.hall-1][1]+'教 '+r.room+(r.signal?' · 待核实':'')+'</b><span>预计至 '+E.clock(r.end)+'</span></button>').join(''):''
 }
 function jumpRoom(hall,room){
+ lastSearch=''
  choose(hall-1)
  const item=[...list.querySelectorAll('.room')].find(r=>r.dataset.room===room)
  if(item){item.open=true;item.scrollIntoView({block:'nearest'});item.querySelector('summary').focus({preventScroll:true})}
@@ -617,9 +813,12 @@ function setSync(label,cls=''){
  $('#networkTip').hidden=readonly||cls!=='old'
 }
 function updateStudy(){
+ const search=document.activeElement?.id==='roomFilter'
+ const cursor=search?document.activeElement.selectionStart:0
  const opened=new Set([...list.querySelectorAll('details[open]')].map(e=>e.dataset.room||'_'))
  render();draw()
  for(const d of list.querySelectorAll('details'))if(opened.has(d.dataset.room||'_'))d.open=true
+ if(search&&$('#roomFilter')){$('#roomFilter').focus({preventScroll:true});$('#roomFilter').setSelectionRange(cursor,cursor)}
 }
 async function submitSignal(e){
  e.preventDefault()
@@ -724,7 +923,7 @@ async function init(){
   else if(reflectReports())updateStudy()
  },10000)
  if(!readonly)setTimeout(()=>refreshStudy(true),0)
- if(!readonly&&location.hostname==='gotostudy.me'&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
+ if(!readonly&&['https://gotostudy.me',cloudURL,alternateURL].includes(location.origin)&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 }
 let campusFrame=null,campusReady=false,frameTimer=null,campusAttempt=0,fromModel=false
 function switchMapInput(open){
@@ -824,12 +1023,109 @@ function makeDemo(){
 const example=makeDemo()
 const primary=()=>demo?example:doc.data
 function changeDemo(){
- demo=!demo;selected=-1;duration=0;live=!demo;now()
+ lastSearch="";demo=!demo;selected=-1;duration=0;live=!demo;now()
  if(demo)$('#time').value='14:00'
  render();fit(false)
 }
 function manualTime(){if($('#date').value&&$('#time').value){live=false;render();draw()}}
 function setNow(){live=true;now();render();draw()}
+// Half-open timetable ranges, in campus-local minutes.
+function buildDay(slots,open,close){
+ const occupied=slots.map(([a,b])=>[Math.max(open,a),Math.min(close,b)]).filter(([a,b])=>a<b).sort((a,b)=>a[0]-b[0])
+ const blocks=[]
+ let t=open
+ for(const [a,b] of occupied){
+  if(b<=t)continue
+  if(a>t)blocks.push({start:t,end:a,free:true})
+  const last=blocks.at(-1)
+  if(last&&!last.free&&a<=last.end)last.end=b
+  else blocks.push({start:Math.max(a,t),end:b,free:false})
+  t=b
+ }
+ if(t<close)blocks.push({start:t,end:close,free:true})
+ return blocks
+}
+function parseTimetableLines(text,count,periods){
+ const days='一二三四五六日'
+ const results=[],skipped=[]
+ const clocks=n=>String(n).padStart(2,'0')
+ const clean=text.normalize('NFKC').replace(/[\u2010-\u2015~～至−→]/g,'-').replace(/星期|礼拜/g,'周').replace(/週/g,'周')
+ for(const original of clean.split(/\r?\n/).slice(0,250)){
+  const line=original.replace(/\s+/g,'').replace(/周天/g,'周日').replace(/[∶﹕]/g,':').replace(/[，、]/g,',')
+  if(!line)continue
+  const d=line.match(/周([一二三四五六日1-7])/)||line.match(/^([一二三四五六日1-7])(?=\D)/)
+  const day=d?Number(d[1])||days.indexOf(d[1])+1:0
+  const time=line.match(/([0-2]?\d)[:.]([0-5]\d)(?:-|到|\/|,|;)?([0-2]?\d)[:.]([0-5]\d)/)
+  const period=line.match(/(?:第)?(\d{1,2})[-、,](\d{1,2})节/)
+  let start='',end=''
+  if(time){start=clocks(time[1])+':'+time[2];end=clocks(time[3])+':'+time[4]}
+  else if(period){const hit=periods.find(p=>p[0]===period[1]+'–'+period[2]);if(hit)[,start,end]=hit}
+  if(!day||!start||start>=end||end>'23:59'){skipped.push(original);continue}
+  const remaining=line.replace(d[0],'').replace((time||period)[0],'')
+  const weeksMatch=remaining.match(/(?:^|[^\d-])(?:第)?(\d{1,2}(?:-\d{1,2})?(?:,\d{1,2}(?:-\d{1,2})?)*)(?:周(?:次)?)?(?:[(]?([单双])周?[)]?)?(?:$|周)/)
+  let weeks=''
+  if(weeksMatch){
+   const [,nums,parity]=weeksMatch
+   const valid=nums.split(',').every(part=>{let [a,b=a]=part.split('-').map(Number);return a>=1&&a<=b&&b<=count})
+   if(valid)weeks=nums+(parity||'')
+  }else if(/每周|全学期/.test(remaining))weeks='1-'+count
+  results.push({day,start,end,weeks,source:original.slice(0,160)})
+ }
+ return {results,skipped}
+}
+if(typeof module!=='undefined')module.exports={buildDay,parseTimetableLines}
+const mobileScreen=matchMedia('(max-width:780px)')
+let mapMode=false, lastSearch=''
+function mobileView(next){
+ mapMode=next
+ document.body.classList.toggle('mapMode',next)
+ $('#goMap').setAttribute('aria-pressed',String(next))
+ $('#goList').setAttribute('aria-pressed',String(!next))
+ if(campusReady)sendCampus({type:!mobileScreen.matches||next?'resume':'pause'})
+ if(next)requestAnimationFrame(()=>{fit(full);if(campusReady)syncCampus(selected>=0)})
+}
+mobileScreen.addEventListener('change',()=>mobileView(false))
+function pickDate(offset){
+ const today=chinaNow().slice(0,10)
+ $('#date').value=new Date((E.iso(today)+offset)*86400000).toISOString().slice(0,10)
+ manualTime()
+}
+function selectHour(value){
+ $('#time').value=value;live=false;updateStudy()
+}
+function focusBuilding(i){
+ choose(i)
+ if(mobileScreen.matches&&mapMode)mobileView(false)
+}
+function findRooms(){
+ const q=$('#roomFilter').value.trim().toUpperCase()
+ let matches=0
+ for(const row of list.querySelectorAll('details.room')){
+  row.hidden=!row.dataset.room.includes(q)
+  if(!row.hidden)matches++
+ }
+ $('#nothingFound').hidden=!!matches||!q
+ lastSearch=q
+}
+function roomTimeline(r){
+ const data=primary(),a=E.minute(data.open),b=E.minute(data.close)
+ const t=E.minute($('#time').value),pos=v=>((v-a)*100/(b-a)).toFixed(3)+'%'
+ const blocks=buildDay(r.slots,a,b)
+ const parts=blocks.map(v=>'<i class="'+(v.free?'tFree':'tBusy')+'" style="left:'+pos(v.start)+';width:'+pos(a+v.end-v.start)+'"></i>').join('')
+ const desc=blocks.map(v=>(v.free?'空闲 ':'上课 ')+E.clock(v.start)+' 至 '+E.clock(v.end)).join('，')
+ const free=blocks.filter(v=>v.free)
+ const chosen=t>=a&&t<b
+ const label=chosen?'<i class="nowLine" style="left:'+pos(t)+'"></i>':''
+ const ticks=[a,Math.round(a+(b-a)/2),b].map(n=>'<span>'+E.clock(n)+'</span>').join('')
+ const periods=free.map(v=>'<button type="button" title="查询此时段的开始时间" onclick="selectHour(\''+E.clock(v.start)+'\')">'+E.clock(v.start)+'–'+E.clock(v.end)+'</button>').join('')
+ return '<div class="timeline"><div class="dayKey"><b>全天安排</b><span><i></i>空闲</span><span><i></i>上课</span></div><div class="dayBar" role="img" aria-label="'+desc+'">'+parts+label+'</div><div class="dayTicks">'+ticks+'</div><div class="dayFree">'+(periods||'查询范围内没有空闲时段')+'</div><p>上课时段　'+slotText(r)+'</p></div>'
+}
+function dayRoom(r){
+ const allow=!readonly&&(demo||atPresent())&&r.fromSchedule&&!r.signal?.confirmed
+ const button=allow?'<button type="button" onclick="showSignal('+r.hall+',\''+r.room+'\')">'+(demo?'体验反馈':'反馈现场情况')+'</button>':''
+ const summary=r.outside?'查看全天':r.signal?.confirmed?'现场反馈占用':r.busy?'正在上课':r.available?'空闲至 '+E.clock(r.end):'不足所选时长'
+ return '<details class="room" data-room="'+r.room+'"><summary><b>'+r.room+' 教室</b><span class="'+(r.available?'freeTag':'busyTag')+'">'+summary+'</span></summary>'+flagText(r)+roomTimeline(r)+'<div class="signalLine"><small>点击空闲时段可切换查询时间</small>'+button+'</div></details>'
+}
 function render(){
  const date=$('#date').value,time=$('#time').value
  if(!date||!time)return
@@ -837,39 +1133,57 @@ function render(){
  const {groups,week,message}=E.query(data,date,time,duration===-1&&data?Math.max(0,E.minute(data.close)-E.minute(time)):duration)
  applyReports(groups)
  const total=groups.reduce((n,g)=>n+g.size,0)
- const status=demo?'示例课表':!total?'等待录入':(readonly?'课表快照':'已录入 '+total+' 间')
- $('#status').textContent=status
+ const today=chinaNow().slice(0,10),diff=E.iso(date)-E.iso(today)
+ $('#status').textContent=demo?'示例课表':!total?'等待录入':readonly?'课表快照':'已录入 '+total+' 间'
  $('#status').className=demo?'example':''
  $('#demo').textContent=demo?'退出示例':'体验示例'
  $('#demo').hidden=readonly||!!doc.data?.rows.length
  $('#today').className=live?'active':''
+ $('#today').setAttribute('aria-pressed',String(live))
+ $('#tomorrow').setAttribute('aria-pressed',String(diff===1))
+ $('#thisday').setAttribute('aria-pressed',String(!diff&&!live))
  $('#week').textContent=E.days[(E.iso(date)+3)%7]+(data&&week>=1&&week<=data.count?' · 第 '+week+' 周':'')
- nav.innerHTML=[0,30,60,120,180,-1].map(d=>'<button class="'+(duration===d?'active':'')+'" onclick="duration='+d+';render();draw()">'+(d===-1?'到闭楼':!d?'不限':d===30?'30分':d/60+'小时')+'</button>').join('')
- let rows='',count=0
+ nav.innerHTML=[0,30,60,120,180,-1].map(d=>'<button aria-pressed="'+(duration===d)+'" class="'+(duration===d?'active':'')+'" onclick="duration='+d+';render();draw()">'+(d===-1?'到闭楼':!d?'不限':d===30?'30分':d/60+'小时')+'</button>').join('')
+ let rows='',count=0,selectedLabel='',filter=false
+ const inTerm=data&&week>=1&&week<=data.count
  pins.forEach(({p},i)=>{
   const all=[...groups[i].values()]
-  const available=all.filter(r=>r.available).sort((a,b)=>b.end-a.end||a.room.localeCompare(b.room))
-  let n=available.length
+  const available=all.filter(r=>r.available).sort((a,b)=>b.end-a.end||a.room.localeCompare(b.room,'zh',{numeric:true}))
+  const n=available.length
   count+=n
   const label=!all.length?'未录入':message?'—':n+' 间'
   p.innerHTML=names[i][1]+'教<i>'+label+'</i>';p.className='pin'+(n?'':' zero')+(selected===i?' sel':'')
   p.setAttribute('aria-label',names[i]+' '+label)
-  if(selected<0)rows+='<button class="line" onclick="choose('+i+')"><b>'+names[i]+'</b><span>'+label+'　›</span></button>'
-  else if(selected===i){
-   rows='<button class="back" onclick="choose(-1)">‹ 全部教学楼</button><h3>'+names[i]+(all.length&&!message?' · '+n+' 间':'')+'</h3>'
+  if(selected<0){
+   rows+='<button class="line" onclick="choose('+i+')"><i class="hallNo">0'+(i+1)+'</i><b>'+names[i]+'</b><span class="'+(n?'availableNum':'noneNum')+'">'+label+'</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>'
+  }else if(selected===i){
+   selectedLabel=names[i]+' · '+label
+   rows='<div class="hallHeading"><button class="back" onclick="choose(-1)">‹ 全部教学楼</button><h3>'+names[i]+'</h3></div>'
    if(!all.length)rows+='<p>这栋楼还没有录入课表。</p>'
-   else if(!message){
-    rows+=available.map(roomDetails).join('')||'<p>暂无满足时长的教室</p>'
-    const rest=all.filter(r=>!r.available);rows+=rest.filter(r=>r.signal?.confirmed).map(r=>'<div class="signalLine"><b>'+r.room+'</b>'+flagText(r)+'</div>').join('')
-    if(rest.length)rows+='<details><summary>其他教室的当天安排（'+rest.length+'）</summary>'+rest.map(r=>'<p>'+r.room+'　'+slotText(r)+flagText(r)+'</p>').join('')+'</details>'
+   else if(inTerm){
+    filter=true
+    const ordered=available.concat(all.filter(r=>!r.available).sort((a,b)=>a.room.localeCompare(b.room,'zh',{numeric:true})))
+    rows+='<div class="roomSearch"><input type="search" id="roomFilter" placeholder="搜索本楼教室号" aria-label="搜索本楼教室号" oninput="findRooms()" maxlength="20"></div><div id="nothingFound" hidden>本楼没有匹配的教室。</div>'
+    if(!available.length&&!message)rows+='<p>暂无满足时长的教室，可展开查看其他时段。</p>'
+    if(message){
+     const day=E.query(data,date,data.open,0).groups[i]
+     for(const r of ordered){r.slots=day.get(r.room).slots;r.outside=true}
+    }
+    rows+=ordered.map(dayRoom).join('')
    }
   }
  })
- $('#summary').textContent=!total?'尚未录入课程表':message||('预计可用 '+count+' 间')
- $('#hint').textContent=!total?'暂未发布正式课表。点击右上角「体验示例」可试用查询。':demo?'演示数据，仅供体验。':'按课程表推算。展开教室可反馈当前占用。'
- $('#updated').textContent=demo||!doc.updated?'':'更新于 '+new Date(doc.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+ $('#summary').textContent=!total?'尚未录入课程表':message||(selected<0?'预计可用 '+count+' 间':selectedLabel.replace(' · ',' · 可用 '))
+ $('#hint').textContent=!total?'课表发布后，这里将显示可用教室。':demo?'示例仅供体验，不代表实际空闲情况。':message?'可更改日期或时刻，查看其他时段。':'按课表推算，临时占用和开放情况以现场为准。'
+ $('#tryExample').hidden=!!total||readonly||demo
+ $('#summaryBox').classList.toggle('empty',!total)
+ $('#mapInfo').textContent=(selected<0?(total&&!message?'全校 · 可用 '+count+' 间':'查看教室列表'):selectedLabel)+'　›'
+ $('#mapInfo').hidden=selected<0
+ $('#updated').textContent=demo||!doc.updated?'':'课表更新于 '+new Date(doc.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
  studyPicks(groups,message)
- list.innerHTML=rows;syncCampus()
+ list.innerHTML=rows
+ if(filter&&lastSearch){$('#roomFilter').value=lastSearch;findRooms()}
+ syncCampus()
  document.querySelectorAll('.model').forEach(g=>g.classList.toggle('selected',+g.dataset.hall===selected+1))
 }
 function slotText(r){return r.slots.map(([a,b])=>E.clock(a)+'–'+E.clock(b)).join('、')||'无课程安排'}
@@ -886,7 +1200,7 @@ const pins=names.map((name,i)=>{
  p.onclick=()=>choose(i);return {p,lead}
 })
 function choose(i){
- selected=i;render();if(!fromModel&&i>=0)syncCampus(true)
+ if(selected!==i)lastSearch="";selected=i;render();if(!fromModel&&i>=0)syncCampus(true)
  if(i>=0){
   const [a,b]=map.anchors[i]
   if(full||Math.abs(a-x)*k>surface.clientWidth*.42||Math.abs(b-y)*k>surface.clientHeight*.36){
@@ -1168,7 +1482,7 @@ function showAdmin(){
  $('#openTime').value=cfg?.open||'08:00'
  $('#closeTime').value=cfg?.close||'22:00'
  $('#storage').textContent=mode==='server'?'保存后访客可刷新查看。只填写教室与占用时段，不要录入个人信息。':'保存到当前浏览器 · 建议定期导出备份'
- $('#admin').showModal();$('.scroll').scrollTop=0;$('#hall').value=selected<0?'4':String(selected+1)
+ $('#admin').showModal();$('#admin .scroll').scrollTop=0;$('#hall').value=selected<0?'4':String(selected+1)
  tab('sheet')
 }
 function closeAdmin(){
@@ -1176,6 +1490,7 @@ function closeAdmin(){
  $('#admin').close()
 }
 $('#admin').onclose=()=>{
+ historyTicket++;clearPhoto();invalidate();$('#versions').replaceChildren()
  uploadSeq++
  if(photoURL)URL.revokeObjectURL(photoURL)
  photoURL=null;$('#photoPreview').removeAttribute('src');$('#picture').hidden=true
@@ -1185,17 +1500,21 @@ $('#admin').onclose=()=>{
 $('#admin').oncancel=e=>{if(saving)e.preventDefault()}
 $('#admin').oninput=()=>invalidate()
 function invalidate(msg=''){
+ resetRestore()
  pending=null;$('#save').disabled=true;$('#review').hidden=true;$('#feedback').textContent=msg
 }
 function tab(name){
- uploadSeq++;tabName=name
+ if(saving)return
+ historyTicket++;stopRecognition('');uploadSeq++;tabName=name
  invalidate()
- for(let id of ['photo','sheet','saved']){
+ for(let id of ['photo','sheet','saved','history']){
   $('#'+id).hidden=id!==name
   $('#'+id+'Tab').classList.toggle('active',name===id)
  }
+ $('#preview').hidden=name==='history'
+ if(name==='history')listHistory()
  if(name==='saved')showSaved()
- if(name==='photo'&&!$('#entries').children.length)addEntry()
+ if(name==='photo'&&!$('#entries').children.length){addEntry();$('#entries').firstElementChild.dataset.empty='1'}
  $('#preview').textContent=name==='saved'?'预览设置':'预览修改'
  $('#preview').disabled=name==='saved'&&!doc.data
 }
@@ -1237,15 +1556,323 @@ async function readSheet(input){
  }catch(e){if(seq===uploadSeq)invalidate(e.message)}
  finally{if(seq===uploadSeq)$('#preview').disabled=false;input.value=''}
 }
+// Density is evaluated inside the cell away from its border. It is a suggestion, never an automatic save.
+function findMarkedCells({data,width,height},bounds,columns,rows){
+ const [x0,y0,x1,y1]=bounds
+ const hits=[]
+ for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+  const gray=[],stepX=(x1-x0)*width/columns,stepY=(y1-y0)*height/rows
+  const left=Math.floor(x0*width+(x+.09)*stepX),top=Math.floor(y0*height+(y+.1)*stepY)
+  const right=Math.floor(x0*width+(x+.91)*stepX),bottom=Math.floor(y0*height+(y+.90)*stepY)
+  const stride=Math.max(1,Math.floor(Math.min(stepX,stepY)/170))
+  for(let j=top;j<bottom;j+=stride)for(let i=left;i<right;i+=stride){
+   const k=4*(j*width+i)
+   gray.push((data[k]*30+data[k+1]*59+data[k+2]*11)/100)
+  }
+  if(!gray.length)continue
+  const mean=gray.reduce((a,b)=>a+b,0)/gray.length
+  const density=gray.filter(v=>v<mean-47).length/gray.length
+  if(density>=.006&&density<.57)hits.push({row:y,day:x+1,density})
+ }
+ return hits
+}
+if(typeof module!=='undefined')module.exports=findMarkedCells
+let historyTicket=0,restoreRev=null
+function exportAll(){
+ if(!session||!doc.data)return
+ const file={format:'gotostudy.backup',schema:1,exported:new Date().toISOString(),rev:doc.rev,data:doc.data}
+ download('空闲-完整课表-v'+doc.rev+'-'+chinaNow().slice(0,10)+'.json',JSON.stringify(file),'application/json;charset=utf-8')
+}
+function resetRestore(){
+ restoreRev=null
+ $('#save').textContent='确认保存'
+}
+function backupData(text){
+ const value=JSON.parse(text.replace(/^\uFEFF/,''))
+ E.check(value?.format==='gotostudy.backup'&&value.schema===1&&Number.isSafeInteger(value.rev)&&value.rev>0,'请选用本站导出的完整 JSON 备份。CSV 文件请到批量导入中处理。')
+ return E.validate(value.data)
+}
+function restorePreview(data,label){
+ const before=doc.data, rows=before?.rows||[]
+ const a=new Set(rows.map(r=>JSON.stringify(r))), b=new Set(data.rows.map(r=>JSON.stringify(r)))
+ const added=[...b].filter(s=>!a.has(s)).length,removed=[...a].filter(s=>!b.has(s)).length
+ const settings=d=>d?d.monday+' 起 · '+d.count+' 周 · '+d.open+'–'+d.close:'暂无课表'
+ if(!added&&!removed&&before&&settings(data)===settings(before))return invalidate('这份备份与当前课表相同，无需恢复。')
+ review(data,data.rows.slice(0,100),label+' · 全量恢复')
+ restoreRev=doc.rev
+ const el=$('#review')
+ const summary=document.createElement('p')
+ summary.textContent='当前版本 v'+restoreRev+'　'+settings(before)+'。恢复后　'+settings(data)+'。新增 '+added+' 条，移除 '+removed+' 条。'+(data.rows.length>100?'预览仅列出前 100 条。':'')+(data.rows.length===0?'注意，这将清空当前所有时段。':'')
+ el.prepend(summary)
+ const check=document.createElement('label')
+ check.className='replace'
+ check.innerHTML='<input type="checkbox" id="allowRestore">我已核对，确认替换当前学期设置和所有课表'
+ check.querySelector('input').oninput=e=>{e.stopPropagation();$('#save').disabled=!e.target.checked}
+ el.append(check)
+ $('#save').disabled=true
+ $('#save').textContent='确认恢复'
+ $('#feedback').textContent='恢复前请备份并核对差异'
+ el.scrollIntoView({block:'nearest'})
+}
+async function readBackup(input){
+ const file=input.files[0]
+ if(!file||!session)return
+ const seq=++historyTicket
+ input.value=''
+ invalidate('正在核验备份…')
+ try{
+  E.check(file.size>0&&file.size<=2500000,'请上传小于 2.5 MB 的本站 JSON 备份')
+  const data=backupData(await file.text())
+  if(seq===historyTicket&&session&&tabName==='history')restorePreview(data,'本地备份')
+ }catch(e){if(seq===historyTicket)invalidate(e instanceof SyntaxError?'无法识别此文件，请选择完整 JSON 备份':e.message)}
+}
+async function listHistory(rev){
+ if(!session||tabName!=='history')return
+ const seq=++historyTicket,box=$('#versions')
+ invalidate()
+ $('#exportBackup').disabled=!doc.data
+ if(!rev)box.textContent='正在读取历史版本…'
+ else $('#feedback').textContent='正在生成恢复预览…'
+ try{
+  const res=await api('/api/history'+(rev?'?rev='+rev:''),{headers:{Authorization:'Bearer '+session}})
+  const data=await res.json()
+  if(seq!==historyTicket||!session||tabName!=='history')return
+  if(res.status===401)return signOut('登录已过期，请重新登录')
+  E.check(res.ok,data.error||'暂时无法读取历史版本')
+  if(rev){E.check(data.rev===rev,'版本不一致，请刷新列表');return restorePreview(E.validate(data.data),'历史版本 v'+rev)}
+  box.replaceChildren()
+  if(!data.versions.length)box.textContent='还没有旧版本。下一次更新课表时，会自动备份当前版本。'
+  for(const item of data.versions){
+   const line=document.createElement('div'),info=document.createElement('div'),title=document.createElement('b'),note=document.createElement('small'),btn=document.createElement('button')
+   line.className='versionRow'
+   title.textContent='v'+item.rev+'　'+item.count+' 条占用'
+   note.textContent=new Date(item.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+' 保存'
+   info.append(title,note)
+   btn.type='button';btn.textContent='预览恢复'
+   btn.onclick=()=>listHistory(item.rev)
+   line.append(info,btn);box.append(line)
+  }
+ }catch(e){if(seq===historyTicket){invalidate('历史读取失败，请稍后重试。');if(!rev)box.textContent='可先从本地完整备份恢复。'}}
+}
+let scanEpoch=0,photoAngle=0,scanWorker=null,crop=[0,0,1,1],photoCanvas=null,scanAbort=null
+function stopRecognition(message='识别已取消。'){
+ scanEpoch++
+ if(scanWorker){scanWorker.terminate();scanWorker=null}
+ if(scanAbort){scanAbort();scanAbort=null}
+ $('#ocrProgress').hidden=true;$('#stopScan').hidden=true;$('#readPhotoBtn').disabled=false
+ $('#ocrStatus').textContent=message
+}
+function clearDraft(){
+ $('#ocrText').value=''
+ $('#ocrEdit').hidden=$('#ocrCandidates').hidden=true
+ $('#candidateRows').replaceChildren()
+}
+function clearPhoto(){
+ stopRecognition('');clearDraft()
+ if(photoURL)URL.revokeObjectURL(photoURL)
+ photoURL=null;photoAngle=0;photoCanvas=null
+ $('#imageFile').value=''
+ $('#photoPreview').removeAttribute('src')
+ $('#photoPreview').classList.remove('large')
+ $('#picture').hidden=true
+ $('#gridCrop').width=1;$('#gridCrop').height=1
+}
 function readPhoto(input){
  const file=input.files[0]
- if(!file)return
- if(photoURL)URL.revokeObjectURL(photoURL)
- $('#picture').hidden=true
+ if(!file||!session)return
+ clearPhoto()
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20000000)return invalidate('请选择 20 MB 以内的 JPG、PNG 或 WebP')
- photoURL=URL.createObjectURL(file)
- $('#photoPreview').onerror=()=>{invalidate('无法打开这张图片');$('#picture').hidden=true}
- $('#photoPreview').src=photoURL;$('#picture').hidden=false
+ const source=photoURL=URL.createObjectURL(file),img=new Image()
+ img.onerror=()=>{if(photoURL===source){clearPhoto();invalidate('无法打开此图，请另存为 JPG 或 PNG。')}}
+ img.onload=()=>{
+  if(photoURL!==source||!session)return
+  if(!img.naturalWidth||img.naturalWidth*img.naturalHeight>65000000)return img.onerror()
+  const c=document.createElement('canvas'),s=Math.min(1,2350/Math.max(img.naturalWidth,img.naturalHeight))
+  c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s))
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
+  photoCanvas=c
+  $('#photoPreview').src=source;$('#picture').hidden=false;switchPhotoMode()
+ }
+ img.src=source
+}
+function rotatePhoto(){
+ if(!photoCanvas)return
+ stopRecognition('');clearDraft()
+ const c=document.createElement('canvas')
+ c.width=photoCanvas.height;c.height=photoCanvas.width
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.translate(c.width,0);ctx.rotate(Math.PI/2);ctx.drawImage(photoCanvas,0,0)
+ photoCanvas=c;$('#photoPreview').src=c.toDataURL('image/jpeg',.92);resetGrid()
+}
+function switchPhotoMode(){
+ stopRecognition('');clearDraft()
+ const grid=$('#photoMode').value==='grid'
+ $('.imageBox').hidden=grid;$('#gridOptions').hidden=!grid
+ $('#ocrHint').hidden=grid
+ $('#readPhotoBtn').textContent=grid?'检测网格占用':'识别照片'
+ if(grid)resetGrid()
+}
+function resetGrid(){
+ crop=[0,0,1,1]
+ $('#gridEdges').innerHTML=['左边','上边','右边','下边'].map((label,i)=>'<label>'+label+' %<input type="number" min="0" max="100" step="0.1" value="'+crop[i]*100+'" onchange="edgeValue('+i+',this)"></label>').join('')
+ paintGrid()
+}
+function edgeValue(i,input){
+ const v=Math.max(0,Math.min(1,Number(input.value)/100))
+ if(i<2?v<crop[i+2]-.05:v>crop[i-2]+.05)crop[i]=v
+ paintGrid()
+}
+function paintGrid(){
+ if(!photoCanvas)return
+ clearDraft();$('#ocrStatus').textContent=''
+ const c=$('#gridCrop'),w=c.width=Math.max(1,Math.min(940,Math.round(1700*photoCanvas.width/photoCanvas.height))),h=c.height=Math.max(1,Math.min(1700,Math.round(w*photoCanvas.height/photoCanvas.width))),ctx=c.getContext('2d')
+ const cols=+$('#gridDays').value,rows=+$('#gridRows').value
+ ctx.drawImage(photoCanvas,0,0,w,h);ctx.fillStyle='rgba(14,46,38,.41)';ctx.fillRect(0,0,w,h)
+ const [x,y,r,b]=crop,left=x*w,top=y*h,width=(r-x)*w,height=(b-y)*h
+ ctx.drawImage(photoCanvas,x*photoCanvas.width,y*photoCanvas.height,(r-x)*photoCanvas.width,(b-y)*photoCanvas.height,left,top,width,height)
+ ctx.strokeStyle='#009578';ctx.lineWidth=2.6;ctx.beginPath()
+ for(let i=0;i<=cols;i++){const a=left+width*i/cols;ctx.moveTo(a,top);ctx.lineTo(a,top+height)}
+ for(let i=0;i<=rows;i++){const a=top+height*i/rows;ctx.moveTo(left,a);ctx.lineTo(left+width,a)}
+ ctx.stroke()
+ $('#gridEdges').querySelectorAll('input').forEach((n,i)=>n.value=Math.round(crop[i]*1000)/10)
+ const table=$('#rowTimes')
+ if(table.childElementCount!==rows)table.innerHTML=periods.slice(0,rows).map(([n,a,b],i)=>'<div><b>第 '+(i+1)+' 行</b><input aria-label="第 '+(i+1)+' 行开始" type="time" value="'+a+'"><span>至</span><input aria-label="第 '+(i+1)+' 行结束" type="time" value="'+b+'"></div>').join('')
+}
+let startCrop=null
+function cropPoint(e){
+ const a=$('#gridCrop').getBoundingClientRect()
+ return [Math.min(1,Math.max(0,(e.clientX-a.x)/a.width)),Math.min(1,Math.max(0,(e.clientY-a.y)/a.height))]
+}
+$('#gridCrop').onpointerdown=e=>{startCrop=cropPoint(e);e.currentTarget.setPointerCapture(e.pointerId)}
+$('#gridCrop').onpointermove=e=>{
+ if(!startCrop)return
+ const [x,y]=startCrop,[r,b]=cropPoint(e)
+ if(Math.abs(x-r)>.05&&Math.abs(y-b)>.05){crop=[Math.min(x,r),Math.min(y,b),Math.max(x,r),Math.max(y,b)];paintGrid()}
+}
+$('#gridCrop').onpointerup=$('#gridCrop').onpointercancel=()=>{startCrop=null}
+$('#rowTimes').oninput=()=>{clearDraft();$('#ocrStatus').textContent='行时间已改，请重新检测。'}
+function progressScan(message,progress){
+ $('#ocrStatus').textContent=message
+ $('#ocrProgress').hidden=false;$('#ocrProgress').value=progress
+}
+function loadRecognizer(base){
+ if(window.Tesseract)return Promise.resolve()
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  let timer
+  const end=ok=>{clearTimeout(timer);script.remove();ok?resolve():reject(Error('识别组件未加载'))}
+  script.src=base+'/ocr/tesseract.min.js'
+  script.crossOrigin='anonymous';script.integrity='sha384-r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED'
+  script.onload=()=>end(!!window.Tesseract)
+  script.onerror=()=>end(false)
+  timer=setTimeout(()=>end(false),15000);document.head.append(script)
+ })
+}
+async function runTextOCR(base,epoch){
+ await loadRecognizer(base)
+ if(scanEpoch!==epoch)throw Error('已取消')
+ const dir=base+'/ocr'
+ let rejectJob,timer,worker,stopped=false
+ const failed=new Promise((resolve,reject)=>{rejectJob=reject})
+ const stop=scanAbort=()=>{stopped=true;rejectJob(Error('已取消'))}
+ const task=(async()=>{
+  worker=await window.Tesseract.createWorker(['chi_sim','eng'],1,{
+   workerPath:dir+'/worker.min.js',langPath:dir,corePath:dir,workerBlobURL:true,gzip:true,
+   errorHandler:()=>rejectJob(Error('识别组件加载失败')),
+   logger:info=>{
+    if(epoch!==scanEpoch||stopped)return
+    const p=Math.round(info.progress*100)||0
+    if(info.status==='recognizing text')progressScan('正在识别文字 · '+p+'%',40+.59*p)
+    else progressScan('正在准备本地识别组件…',Math.min(38,5+p*.3))
+   }
+  })
+  if(stopped||epoch!==scanEpoch){worker.terminate();return ''}
+  scanWorker=worker
+  await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})
+  const result=await worker.recognize(photoCanvas)
+  return result.data.text
+ })()
+ try{
+  timer=setTimeout(()=>rejectJob(Error('识别超时')),85000)
+  return await Promise.race([task,failed])
+ }finally{
+  stopped=true;clearTimeout(timer)
+  if(scanAbort===stop)scanAbort=null
+  if(worker){if(scanWorker===worker)scanWorker=null;worker.terminate()}
+ }
+}
+async function scanPhoto(){
+ if(!session||!photoCanvas||$('#readPhotoBtn').disabled)return
+ const epoch=++scanEpoch
+ clearDraft();invalidate()
+ $('#readPhotoBtn').disabled=true;$('#stopScan').hidden=false
+ try{
+  if($('#photoMode').value==='grid'){
+   const times=[...$('#rowTimes').children].map(line=>[...line.querySelectorAll('input')].map(n=>n.value))
+   if(times.some(([a,b])=>!a||!b||a>=b))return $('#ocrStatus').textContent='请检查每行的开始和结束时间。'
+   const data=photoCanvas.getContext('2d').getImageData(0,0,photoCanvas.width,photoCanvas.height)
+   const hits=findMarkedCells(data,crop,+$('#gridDays').value,times.length)
+   return candidates(hits.map(({row,day})=>({day,start:times[row][0],end:times[row][1],weeks:'',source:'第 '+(row+1)+' 行 · 第 '+day+' 列'})),0,true)
+  }
+  const primary=authAPI||cloudURL
+  let text
+  try{progressScan('首次加载识别组件，请稍候…',2);text=await runTextOCR(primary,epoch)}
+  catch(e){
+   if(epoch!==scanEpoch)return
+   progressScan('正在尝试备用识别线路…',3)
+   text=await runTextOCR(primary===cloudURL?alternateURL:cloudURL,epoch)
+  }
+  if(epoch!==scanEpoch||!session)return
+  $('#ocrText').value=text.slice(0,15000);$('#ocrEdit').hidden=false
+  parsePhoto()
+ }catch{
+  if(epoch===scanEpoch){
+   $('#ocrStatus').textContent='识别组件暂时不可用。可重试、改用网格检测或粘贴手机识别的文字。'
+   $('#ocrEdit').hidden=false;$('#ocrEdit').open=true
+  }
+ }finally{
+  if(epoch===scanEpoch){$('#ocrProgress').hidden=true;$('#stopScan').hidden=true;$('#readPhotoBtn').disabled=false}
+ }
+}
+function parsePhoto(){
+ const {results,skipped}=parseTimetableLines($('#ocrText').value,Number($('#count').value),periods)
+ candidates(results,skipped.length,false)
+ $('#ocrEdit').open=!results.length||skipped.length>0
+}
+function candidates(rows,skip,grid){
+ const box=$('#candidateRows')
+ box.replaceChildren();$('#ocrCandidates').hidden=!rows.length
+ $('#ocrStatus').textContent=rows.length?'找到 '+rows.length+' 个候选时段。'+(grid?'网格检测只判断是否有字，请补全周次。':skip?'另有 '+skip+' 行未匹配，请检查原文。':'请对照图片核实。'):'未找到明确时段，请检查图片、排版和文字，或直接手动填写。'
+ for(const row of rows){
+  const el=document.createElement('div')
+  el.className='candidate'
+  el.innerHTML='<label><input type="checkbox"> <span></span></label><div><select aria-label="候选星期">'+E.days.map((name,i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('')+'</select><input aria-label="候选开始" type="time"><input aria-label="候选结束" type="time"><input aria-label="候选周次" maxlength="100" placeholder="必填周次"></div>'
+  el.querySelector('span').textContent=row.source
+  const [day,start,end,weeks]=el.querySelectorAll('select,input:not([type=checkbox])')
+  day.value=row.day;start.value=row.start;end.value=row.end;weeks.value=row.weeks
+  box.append(el)
+ }
+}
+function toggleCandidates(){
+ const checks=[...$('#candidateRows').querySelectorAll('input[type=checkbox]')],next=checks.some(c=>!c.checked)
+ checks.forEach(c=>c.checked=next)
+ invalidate()
+}
+function applyCandidates(){
+ try{
+  const chosen=[...$('#candidateRows').children].filter(el=>el.querySelector('input').checked)
+  E.check(chosen.length,'请先勾选已核对的候选时段')
+  const rows=chosen.map(el=>{
+   const [day,start,end,weeks]=el.querySelectorAll('select,input:not([type=checkbox])')
+   E.check(weeks.value.trim(),'请补全已勾选时段的周次')
+   return E.normalize({day:day.value,start:start.value,end:end.value,weeks:weeks.value,hall:$('#hall').value,room:$('#room').value||'待定'},Number($('#count').value))
+  })
+  const first=$('#entries').firstElementChild
+  if(first?.dataset.empty==='1')first.remove()
+  rows.forEach(r=>addEntry(r));chosen.forEach(el=>el.remove())
+  if(!$('#candidateRows').children.length)$('#ocrCandidates').hidden=true
+  $('#ocrStatus').textContent='已添加 '+rows.length+' 条到草稿。请核对教室、时段和周次，再预览保存。'
+  $('#room').focus()
+ }catch(e){invalidate(e.message);$('#ocrStatus').textContent=e.message}
 }
 function enlarge(){$('#photoPreview').classList.toggle('large')}
 $('#hall').innerHTML=names.map((n,i)=>'<option value="'+(i+1)+'">'+n+'</option>').join('')
@@ -1261,6 +1888,7 @@ function addEntry(r={}){
  sync();start.oninput=end.oninput=sync
  period.onchange=()=>{if(period.value!==''){start.value=periods[period.value][1];end.value=periods[period.value][2]}}
  el.querySelector('button').onclick=()=>{el.remove();invalidate()}
+ el.addEventListener('input',()=>delete el.dataset.empty)
  $('#entries').append(el)
 }
 function editRoom(h,r){
@@ -1269,7 +1897,7 @@ function editRoom(h,r){
 function loadRoom(){
  const rows=doc.data?.rows.filter(r=>r.hall===+$('#hall').value&&r.room===$('#room').value.trim().toUpperCase())
  if(!rows?.length)return invalidate('没有找到该教室的记录')
- $('#entries').innerHTML='';rows.forEach(addEntry)
+ invalidate();$('#entries').innerHTML='';rows.forEach(addEntry)
 }
 function removeRoom(h,r){
  try{
@@ -1283,7 +1911,8 @@ function preview(){
   const cfg=configInputs()
   const old=doc.data?.rows||[]
   if(tabName==='saved')return review(E.validate({...cfg,rows:old}),[],'仅更新学期和查询时间设置')
-  const input=tabName==='sheet'?parseRows(parseText($('#paste').value)):[...document.querySelectorAll('.slot')].map(el=>{
+  if(tabName==='photo'&&photoURL){E.check(!$('#readPhotoBtn').disabled,'请等待识别结束，或先取消识别');E.check(!$('#candidateRows input:checked'),'所选候选尚未加入草稿，请先添加或取消勾选');E.check(!$('#entries [data-empty]')||$('#entries').children.length>1,'请先加入识别结果或手动修改默认时段')}
+  const input=tabName==='sheet'?parseRows(parseText($('#paste').value)):[...document.querySelectorAll('.slot')].filter(el=>!photoURL||!el.dataset.empty).map(el=>{
    const [day,period,start,end,weeks]=el.querySelectorAll('select,input')
    return {hall:$('#hall').value,room:$('#room').value,day:day.value,start:start.value,end:end.value,weeks:weeks.value}
   })
@@ -1303,7 +1932,8 @@ function review(data,rows,msg){
 }
 async function commit(){
  if(!pending||saving)return
- saving=true;$('#save').disabled=true
+ if(tabName==='history'&&(restoreRev!==doc.rev||!$('#allowRestore')?.checked))return invalidate('请重新预览并确认要恢复的版本')
+ saving=true;$('#save').disabled=true;$('#admin .scroll').inert=true;$('#preview').disabled=true
  try{
   if(!session||mode!=='server')throw Error('请先登录管理员')
   const res=await api('/api/timetable',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session},body:JSON.stringify({rev:doc.rev,data:pending})})
@@ -1314,7 +1944,7 @@ async function commit(){
   $('#admin').close();render();fit(false);$('aside').scrollTop=0
   $('#notice').textContent='已发布 '+doc.data.rows.length+' 条占用记录';setTimeout(()=>$('#notice').textContent='',4200)
  }catch(e){invalidate(e.message)}
- finally{saving=false}
+ finally{saving=false;$('#admin .scroll').inert=false;$('#preview').disabled=false}
 }
 </script></body></html>
 
