@@ -179,7 +179,16 @@ aside{width:365px;scrollbar-width:thin}
 #updated{overflow-wrap:anywhere}.room summary,.pick b{overflow-wrap:anywhere}
 nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 @media(max-width:720px){aside{width:100%;height:52%;border-radius:17px 17px 0 0;box-shadow:0 -3px 14px #173d3712}#studyPicks:not(:empty){margin-top:9px;padding:10px 12px 1px}.pick{padding:8px 0}.dateRow{margin-bottom:9px}nav{margin:6px 0 10px}#hint{font-size:11px}.syncbar{margin-top:4px}.line{min-height:43px}}
-@media(max-height:620px) and (max-width:720px){aside{height:55%}}</style></head>
+@media(max-height:620px) and (max-width:720px){aside{height:55%}}
+#walk,#closeCampus{position:absolute;left:16px;z-index:4;border-radius:12px;box-shadow:0 3px 10px #213d3430;display:flex;align-items:center;gap:7px;background:#fff;padding:11px 14px;color:#185345;font-size:13px;font-weight:600}
+#walk{bottom:39px;background:#104d43;color:#fff;border:1px solid #ffffffb0}
+#walk svg{width:18px;height:18px;color:#daefae}
+#campusLayer{position:absolute;inset:0;background:#f0f5ed;z-index:8}
+#campusFrame,.campusWait{position:absolute;inset:0;border:0;width:100%;height:100%;background:#e8f0e7}
+.campusWait{display:grid;place-items:center;line-height:1.85;text-align:center;padding:30px;color:#205749}
+#closeCampus{top:14px;min-height:42px}
+@media(max-width:720px){#walk,#closeCampus{left:8px;padding:8px 10px;font-size:12px;border-radius:9px}#walk{bottom:34px}#walk svg{width:15px;height:15px}#closeCampus{top:8px;min-height:37px}}
+@media(max-width:380px){.tools button,.view button{padding:6px 7px}.view button{font-size:12px}.tools button.mode{font-size:12px}}</style></head>
 <body data-mode="server"><noscript>请启用 JavaScript 以查看校园地图和课表。</noscript>
 <header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openOnlineManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
 <main>
@@ -190,7 +199,7 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 <b>想自习多久？</b><nav></nav>
 <h3 aria-live="polite" id="summary"></h3><div id="hint"></div><div class="syncbar"><span id="freshness" role="status">正在核对课表</span><button id="syncNow" onclick="refreshStudy(true)">刷新</button></div>
 <div id="studyPicks"></div><div id="list"></div><p id="updated"></p>
-<details><summary>项目与地图来源</summary><p>「空闲」是独立开发的自习查询工具，与学校无隶属关系。校名仅用于说明所在校区。</p><p>参考<a href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">校区平面图</a>、<a href="https://jjghc.shnu.edu.cn/da/61/c33868a842337/page.htm" target="_blank" rel="noopener noreferrer">基建处竣工资料</a>和<a href="https://xxgk.shnu.edu.cn/25/d9/c18022a861657/page.htm" target="_blank" rel="noopener noreferrer">2026 年 11 月班车位置图</a>，并对照<a href="https://ditu.shnu.edu.cn/" target="_blank" rel="noopener noreferrer">校内地图</a>截图调整布局和视角。楼体、道路和植被由项目代码绘制，未经现场测量。</p></details>
+<details><summary>项目与地图来源</summary><p>「空闲」是独立开发的自习查询工具，与学校无隶属关系。校名仅用于说明所在校区。</p><p>参考<a href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">校区平面图</a>、<a href="https://jjghc.shnu.edu.cn/da/61/c33868a842337/page.htm" target="_blank" rel="noopener noreferrer">基建处竣工资料</a>和<a href="https://xxgk.shnu.edu.cn/25/d9/c18022a861657/page.htm" target="_blank" rel="noopener noreferrer">2026 年 11 月班车位置图</a>，并对照<a href="https://ditu.shnu.edu.cn/" target="_blank" rel="noopener noreferrer">校内地图</a>截图调整布局和视角。默认示意图由项目代码绘制。三维校园使用 SHNU camp 工程，部分楼高、外观和标记位置为估算，尤其是一至三教。请以校内路牌为准。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>。</p></details>
 </aside>
 <section>
 <div id="surface"><svg xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" text-anchor="middle" fill="#49645f" aria-label="奉贤校区示意图"><g id="terrain"><g id="ground"><path d="M281 40L1017 24L1130 867L103 850L-7 440L282 449Z" fill="#adce89"/><path d="M1066 391L1328 395L1345 541L1287 541L1295 590L1355 594L1375 777L1234 772L1222 625L1094 625Z" fill="#c7dca6"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#90a981" stroke-width="17.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#81898d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#edda9a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 43L446 846" fill="none" stroke="#659ea6" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 43L446 846" fill="none" stroke="#5fb6dd" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M507 81L515 95L1020 65M582 92Q595 93 595 117L607 174" fill="none" stroke="#659ea6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M507 81L515 95L1020 65M582 92Q595 93 595 117L607 174" fill="none" stroke="#5fb6dd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M624 330L1054 357" fill="none" stroke="#659ea6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M624 330L1054 357" fill="none" stroke="#5fb6dd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M1093 500L1108 616" fill="none" stroke="#659ea6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M1093 500L1108 616" fill="none" stroke="#5fb6dd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M661 465Q639 514 667 543C699 572 757 564 750 612Q746 662 736 696" fill="none" stroke="#659ea6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M661 465Q639 514 667 543C699 572 757 564 750 612Q746 662 736 696" fill="none" stroke="#5fb6dd" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M729 661C725 693 663 708 670 764C674 819 714 831 778 822C829 813 846 772 802 760C768 751 741 749 749 714L751 667Z" fill="#5fb6dd"/><path d="M526 285Q527 250 550 259Q562 271 571 269Q600 246 614 275L612 304Q569 307 534 297Z" fill="#5fb6dd"/><path d="M91 602C82 644 103 680 129 656C153 633 135 616 168 614C188 612 178 590 190 587Q217 571 211 604L198 626L212 647Q249 592 212 561Q168 540 166 591L122 609Q98 590 91 602Z" fill="#5fb6dd"/><path d="M285 444L481 441L644 446Q659 453 682 454L1047 483L1080 483M477 637L639 637Q658 641 675 644L815 660M964 654L1091 656M894 743L866 855M1073 480L1108 806Q1110 830 1083 832L921 835L867 843M646 844L642 649L641 493Q641 467 659 455M644 828L491 822Q470 822 473 797L497 450" fill="none" stroke="#90a981" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 444L481 441L644 446Q659 453 682 454L1047 483L1080 483M477 637L639 637Q658 641 675 644L815 660M964 654L1091 656M894 743L866 855M1073 480L1108 806Q1110 830 1083 832L921 835L867 843M646 844L642 649L641 493Q641 467 659 455M644 828L491 822Q470 822 473 797L497 450" fill="none" stroke="#fcfaef" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M503 70L491 187L471 409M520 111L499 426M634 105L617 314L653 447M665 320L801 325L1042 341M818 108L815 337L822 466M931 102L930 340M980 116L973 316M812 153L1014 154M816 204L1029 207M819 263L1037 268M685 345L680 444M749 347L750 456M947 352L954 475M798 459L830 568M959 474L927 568M678 456Q671 540 706 554L792 571L820 632M794 463L810 578M1052 482L1069 651M813 660L760 669Q763 725 804 738L875 758M828 710L875 758M644 807Q735 872 814 820L861 790M632 691L485 691M513 502H628L636 637M586 503L597 633" fill="none" stroke="#90a981" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M503 70L491 187L471 409M520 111L499 426M634 105L617 314L653 447M665 320L801 325L1042 341M818 108L815 337L822 466M931 102L930 340M980 116L973 316M812 153L1014 154M816 204L1029 207M819 263L1037 268M685 345L680 444M749 347L750 456M947 352L954 475M798 459L830 568M959 474L927 568M678 456Q671 540 706 554L792 571L820 632M794 463L810 578M1052 482L1069 651M813 660L760 669Q763 725 804 738L875 758M828 710L875 758M644 807Q735 872 814 820L861 790M632 691L485 691M513 502H628L636 637M586 503L597 633" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M289 76L284 444M339 55L330 441M397 51L394 242L423 320L414 436M296 209L470 205M287 250L484 247M285 306H422M283 356H486M282 413L474 411M300 450L302 560L321 783M278 476L84 479L88 742L99 824L439 833M307 544L247 549L252 813M184 542L237 546L301 517M121 540L171 545L161 608L162 817M90 695L288 696L413 714M217 478L216 542M304 560L462 556M375 715L387 827M286 734L438 735M1080 483L1308 471M1101 562H1300M1166 414L1186 616M1240 484L1259 752M1300 622H1350" fill="none" stroke="#90a981" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M289 76L284 444M339 55L330 441M397 51L394 242L423 320L414 436M296 209L470 205M287 250L484 247M285 306H422M283 356H486M282 413L474 411M300 450L302 560L321 783M278 476L84 479L88 742L99 824L439 833M307 544L247 549L252 813M184 542L237 546L301 517M121 540L171 545L161 608L162 817M90 695L288 696L413 714M217 478L216 542M304 560L462 556M375 715L387 827M286 734L438 735M1080 483L1308 471M1101 562H1300M1166 414L1186 616M1240 484L1259 752M1300 622H1350" fill="none" stroke="#f8f4ea" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M557 173L565 235M518 233L616 237M596 107H621M633 208H725M719 108V307M631 278H706M872 106V151M816 222H848M1042 305H975M680 488H787M738 458V546M690 530H792M821 489H939M945 497H1053M931 598L1059 599M982 543L993 646M944 700L961 794L1052 790M680 564L701 622L694 646M861 790Q938 774 985 804T1108 806M925 833Q973 761 1001 776L1057 826M674 406H817M856 420L865 458M830 403L947 407M279 571L265 702M233 732H296M425 465L420 550" fill="none" stroke="#90a981" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M557 173L565 235M518 233L616 237M596 107H621M633 208H725M719 108V307M631 278H706M872 106V151M816 222H848M1042 305H975M680 488H787M738 458V546M690 530H792M821 489H939M945 497H1053M931 598L1059 599M982 543L993 646M944 700L961 794L1052 790M680 564L701 622L694 646M861 790Q938 774 985 804T1108 806M925 833Q973 761 1001 776L1057 826M674 406H817M856 420L865 458M830 403L947 407M279 571L265 702M233 732H296M425 465L420 550" fill="none" stroke="#f8f4ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="486" y="165" width="28" height="10" rx="0" fill="#a89a86"/><rect x="486" y="166" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="479" y="238" width="28" height="10" rx="0" fill="#a89a86"/><rect x="479" y="239" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="475" y="302" width="28" height="10" rx="0" fill="#a89a86"/><rect x="475" y="303" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="471" y="354" width="28" height="10" rx="0" fill="#a89a86"/><rect x="471" y="355" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="465" y="437" width="28" height="10" rx="0" fill="#a89a86"/><rect x="465" y="438" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="442" y="730" width="28" height="10" rx="0" fill="#a89a86"/><rect x="442" y="731" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="728" y="648" width="28" height="10" rx="0" fill="#a89a86"/><rect x="728" y="649" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="811" y="328" width="10" height="28" rx="0" fill="#a89a86"/><rect x="812" y="328" width="8" height="28" rx="0" fill="#fff8e6"/><rect x="942" y="337" width="10" height="28" rx="0" fill="#a89a86"/><rect x="943" y="337" width="8" height="28" rx="0" fill="#fff8e6"/><g transform="translate(884 653) matrix(1 0 0.32 1 0 0)"><ellipse cx="0" cy="0" rx="74" ry="97" fill="#97c676" stroke="#78925d" stroke-width="12"/><ellipse cx="0" cy="0" rx="74" ry="97" fill="#9bc978" stroke="#f8f4ea" stroke-width="10"/></g><ellipse cx="644" cy="637" rx="10" ry="10" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="1062" cy="483" rx="13" ry="13" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="876" cy="759" rx="9" ry="9" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="222" cy="547" rx="12" ry="12" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="166" cy="762" rx="8" ry="8" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><g transform="translate(865 540) matrix(1 0 0.1 1 0 0)"><rect x="-35" y="-52" width="70" height="57" rx="2" fill="#e6dec7"/><path d="M-19 1a19 19 0 1 1 38 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16 1a16 16 0 1 1 32 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 1a13 13 0 1 1 26 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-4" rx="7" ry="6" fill="#75a153" stroke="#fff" stroke-width="1.5"/></g><g transform="translate(776 181) matrix(1 0 0.015 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g><g transform="translate(548 593) matrix(1 0 0.085 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g><g transform="translate(1319 743) scale(.68 .42) translate(-1319 -743)"><g transform="translate(1319 743) matrix(1 0 0.12 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g></g><rect x="753" y="391" width="60" height="33" rx="2" fill="#ce7968"/><rect x="755" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M756 394h11v26h-11zM755 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M761.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="769" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M770 394h11v26h-11zM769 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M775.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="783" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M784 394h11v26h-11zM783 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M789.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="797" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M798 394h11v26h-11zM797 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M803.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="729" y="264" width="74" height="33" rx="2" fill="#ce7968"/><rect x="731" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M732 267h11v26h-11zM731 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="737.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="745" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M746 267h11v26h-11zM745 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="751.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="759" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M760 267h11v26h-11zM759 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="765.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="773" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M774 267h11v26h-11zM773 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="779.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="787" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M788 267h11v26h-11zM787 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="793.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="597" y="521" width="32" height="91" rx="2" fill="#ce7968"/><rect x="599" y="523" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 524h11v26h-11zM599 537h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="537" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="599" y="552" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 553h11v26h-11zM599 566h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="566" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="599" y="581" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 582h11v26h-11zM599 595h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="595" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="523" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 524h11v26h-11zM613 537h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="537" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="552" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 553h11v26h-11zM613 566h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="566" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="581" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 582h11v26h-11zM613 595h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="595" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="202" y="709" width="46" height="33" rx="2" fill="#ce7968"/><rect x="204" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M205 712h11v26h-11zM204 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M210.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="218" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M219 712h11v26h-11zM218 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M224.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M233 712h11v26h-11zM232 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M238.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="1272" y="650" width="46" height="33" rx="2" fill="#ce7968"/><rect x="1274" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1275 653h11v26h-11zM1274 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1280.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="1288" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1289 653h11v26h-11zM1288 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1294.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="1302" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1303 653h11v26h-11zM1302 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1308.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="354" y="565" width="91" height="140" rx="2" fill="#799f5f"/><path d="M363 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M372 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M381 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M399 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M408 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M417 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M426 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M435 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="500" y="761" width="47" height="41" rx="2" fill="#6abbdd"/><path d="M502 766h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 771h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 776h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 781h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 786h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 791h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 796h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="models"></g></svg></div>
@@ -198,13 +207,15 @@ nav button{font-size:12px;padding:9px 0}nav button:last-child{flex:1.18}
 <div class="tools"><button class="mode" id="toggle" onclick="toggleView()">立体</button><button aria-label="向左旋转" onclick="turn(-15)">↶</button><button id="north" aria-label="正北朝上" onclick="changeCamera(-scene.north,raised)"><span style="display:inline-block;font-size:15px;color:#ba4935">▲</span><small>北</small></button><button aria-label="向右旋转" onclick="turn(15)">↷</button></div>
 <footer><button onclick="zoom(1.3)" aria-label="放大">＋</button><button onclick="zoom(1/1.3)" aria-label="缩小">−</button></footer>
 <a class="maplink" href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">非官方示意图 · 校方原图 ↗</a>
-</section></main>
+<button id="walk" type="button" onclick="openCampus()" aria-label="校园模型" aria-controls="campusLayer" aria-expanded="false" title="按需加载约 1.4 MB 的 SHNU camp 三维校园">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2.7 7.3v9.4L12 22l9.3-5.3V7.3zM2.7 7.3l9.3 5.4 9.3-5.4M12 12.7V22M7.3 4.7l9.3 5.4"/></svg>校园模型</button>
+<div id="campusLayer" hidden><div class="campusWait" role="status">正在载入 SHNU camp 校园模型…</div><button id="closeCampus" type="button" onclick="closeCampus()">‹　返回地图</button></div></section></main>
 <dialog id="signalDialog" aria-labelledby="signalTitle">
 <div class="bar"><h2 id="signalTitle">反馈当前情况</h2><button aria-label="关闭反馈" onclick="$('#signalDialog').close()">×</button></div>
 <form id="signalForm" class="scroll">
 <p id="signalWhere"></p>
 <div class="choices"><label><input type="radio" name="kind" value="busy" required>临时占用</label><label><input type="radio" name="kind" value="locked" required>教室锁门</label></div>
-<p id="signalInfo">仅反馈你在现场看到的情况。反馈保留 30 分钟，两个设备反馈一致后，教室暂时退出推荐。不会改动课程表。</p>
+<p id="signalInfo">请只反馈现场看到的情况。每条反馈 30 分钟内有效，两个不同浏览器的反馈一致后，这间教室会暂时退出推荐。课程表不受影响。</p>
 <p id="signalPrivacy">无需登录。浏览器用随机标识防止重复提交，服务端只保存标识和网络地址的摘要，不公开个人信息。</p>
 <div id="signalError" role="alert"></div>
 <button class="active" id="signalSubmit">确认反馈</button>
@@ -472,7 +483,7 @@ async function requestAPI(base,path,options={},timeout=16000){
 }
 async function raceRead(path,validate){
  const load=async base=>{
-  const res=await requestAPI(base,path,{},7200)
+  const res=await requestAPI(base,path,{},14000)
   if(!res.ok)throw Error('未连接')
   const value=validate(await res.json())
   return {base,value}
@@ -521,7 +532,7 @@ function openOnlineManager(){
  if(checkingAdmin||readonly||!window.isSecureContext)return
  openManager()
 }
-let reports=[], signalTarget=null, syncing=false, liveBase='', lastSync=0, skew=0, lastFlags='', justSaved=0
+let reports=[], signalTarget=null, syncing=false, liveBase='', lastSync=0, skew=0, lastFlags=''
 const signalKey=(h,r)=>h+'/'+r
 const signalClock=()=>Date.now()+skew
 function atPresent(){
@@ -545,7 +556,7 @@ function flagText(row){
  if(!f)return ''
  const kind=f.kind==='locked'?'锁门':'临时占用'
  const time=demo?'示例':new Date((f.confirmed?f.until:f.expires)+28800000).toISOString().slice(11,16)+' 前有效'
- return '<span class="flag'+(f.confirmed?' confirmed':'')+'">'+(f.confirmed?'多台设备反馈':'有反馈，待核实')+' · '+kind+' · '+time+'</span>'
+ return '<span class="flag'+(f.confirmed?' confirmed':'')+'">'+(f.confirmed?'多条反馈一致':'有反馈，待核实')+' · '+kind+' · '+time+'</span>'
 }
 function applyReports(groups){
  const flags=currentFlags()
@@ -558,7 +569,7 @@ function applyReports(groups){
 }
 function ranking(groups){
  const available=[], selectedRooms=[], halls=new Set()
- for(const g of groups)for(const row of g.values())if(row.available&&!row.signal)available.push(row)
+ for(const g of groups)for(const row of g.values())if(row.available)available.push(row)
  available.sort((a,b)=>b.end-a.end||a.hall-b.hall||a.room.localeCompare(b.room,'zh',{numeric:true}))
  for(const r of available)if(!halls.has(r.hall)&&selectedRooms.length<3){halls.add(r.hall);selectedRooms.push(r)}
  for(const r of available)if(selectedRooms.length<3&&!selectedRooms.includes(r))selectedRooms.push(r)
@@ -566,7 +577,7 @@ function ranking(groups){
 }
 function studyPicks(groups,message){
  const picks=selected<0&&!message?ranking(groups):[]
- $('#studyPicks').innerHTML=picks.length?'<div class="pickhead"><b>推荐自习室</b><small>优先长时段 · 分散楼栋</small></div>'+picks.map((r,i)=>'<button class="pick" onclick="jumpRoom('+r.hall+',\''+r.room+'\')"><i>'+(i+1)+'</i><b>'+names[r.hall-1][1]+'教 '+r.room+'</b><span>预计至 '+E.clock(r.end)+'</span></button>').join(''):''
+ $('#studyPicks').innerHTML=picks.length?'<div class="pickhead"><b>推荐自习室</b><small>优先长时段 · 分散楼栋</small></div>'+picks.map((r,i)=>'<button class="pick" onclick="jumpRoom('+r.hall+',\''+r.room+'\')"><i>'+(i+1)+'</i><b>'+names[r.hall-1][1]+'教 '+r.room+(r.signal?' · 待核实':'')+'</b><span>预计至 '+E.clock(r.end)+'</span></button>').join(''):''
 }
 function jumpRoom(hall,room){
  choose(hall-1)
@@ -637,7 +648,7 @@ async function refreshStudy(force=false){
  syncing=true
  const button=$('#syncNow')
  button.disabled=true;button.textContent='核对中'
- const canApply=()=>!checkingAdmin&&!document.querySelector('dialog[open]')&&!(typeof session!=='undefined'&&session)
+ const canApply=()=>!checkingAdmin&&!document.querySelector('dialog[open]')
  try{
   const requested=doc.rev
   const {base,value}=await raceRead('/api/live?rev='+requested,resp=>{
@@ -681,7 +692,7 @@ function savedOnline(){
 async function init(){
  now()
  if(readonly){
-  doc=readPublished(JSON.parse($('#snapshot').textContent))
+  $('#walk').hidden=true;doc=readPublished(JSON.parse($('#snapshot').textContent))
   $('.syncbar').hidden=true
  }else{
   const saved=recent(),embedded=readPublished(JSON.parse($('#publicData').textContent))
@@ -703,7 +714,81 @@ async function init(){
   else if(reflectReports())updateStudy()
  },10000)
  if(!readonly)setTimeout(()=>refreshStudy(true),0)
+ if(!readonly&&location.hostname==='gotostudy.me'&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 }
+let campusFrame=null,campusReady=false,frameTimer=null,campusAttempt=0,fromModel=false
+function switchMapInput(open){
+ const box=$('#campusLayer')
+ for(const child of box.parentElement.children)if(child!==box)child.inert=open
+ $('#walk').setAttribute('aria-expanded',String(open))
+}
+function sendCampus(message){
+ if(campusFrame?.contentWindow)campusFrame.contentWindow.postMessage({from:'gotostudy',...message},'*')
+}
+function syncCampus(focus=false){
+ if(!campusReady||$('#campusLayer').hidden)return
+ sendCampus({type:'sync',selected:selected+1,labels:pins.map(({p})=>p.querySelector('i')?.textContent||''),focus})
+}
+function closeCampus(){
+ clearTimeout(frameTimer)
+ $('#campusLayer').hidden=true
+ switchMapInput(false)
+ sendCampus({type:'pause'})
+ if(!campusReady){campusFrame?.remove();campusFrame=null}
+ $('#walk').focus({preventScroll:true})
+}
+function loadCampusSource(attempt){
+ campusAttempt=attempt;campusReady=false
+ campusFrame?.remove()
+ const base=attempt?alternateURL:cloudURL
+ const frame=document.createElement('iframe')
+ campusFrame=frame
+ frame.id='campusFrame';frame.title='SHNU camp 三维校园'
+ frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox')
+ frame.referrerPolicy='no-referrer'
+ frame.src=base+'/campus/?v=4'
+ $('#campusLayer').prepend(frame)
+ clearTimeout(frameTimer)
+ frameTimer=setTimeout(()=>{
+  if(campusReady||frame!==campusFrame)return
+  if(!attempt)retryCampus()
+  else{frame.remove();$('.campusWait').hidden=false;$('.campusWait').textContent='模型服务连接较慢，请返回地图继续查询。'}
+ },18000)
+}
+function retryCampus(){
+ $('.campusWait').hidden=false
+ $('.campusWait').textContent='正在切换模型加载地址…'
+ loadCampusSource(1)
+}
+function openCampus(){
+ const box=$('#campusLayer')
+ box.hidden=false
+ switchMapInput(true)
+ if(campusReady&&campusFrame){
+  sendCampus({type:'resume'});syncCampus(selected>=0)
+ }else{
+  $('.campusWait').hidden=false
+  $('.campusWait').textContent='正在载入 SHNU camp 校园模型…'
+  loadCampusSource(0)
+ }
+ $('#closeCampus').focus({preventScroll:true})
+}
+window.addEventListener('message',e=>{
+ if(!campusFrame||e.source!==campusFrame.contentWindow||e.data?.from!=='shnu-campus')return
+ const {type,value}=e.data
+ if(type==='close'){closeCampus();return}
+ if(type==='network'&&!campusAttempt&&!$('#campusLayer').hidden){retryCampus();return}
+ if(['connecting','ready','failed','network'].includes(type)){
+  clearTimeout(frameTimer)
+  $('.campusWait').hidden=true
+  if(type==='ready'){campusReady=true;syncCampus(selected>=0)}
+  else campusReady=false
+ }
+ if(type==='select'&&Number.isInteger(value)&&value>=1&&value<=5&&!$('#campusLayer').hidden){
+  fromModel=true;choose(value-1);fromModel=false
+ }
+})
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#campusLayer').hidden&&!document.querySelector('dialog[open]'))closeCampus()})
 const E=scheduleEngine(),names=E.halls
 const mode=document.body.dataset.mode,readonly=mode==='student'
 const storageKey='kongxian.schedule.v1'
@@ -774,7 +859,7 @@ function render(){
  $('#hint').textContent=!total?'暂未发布正式课表。点击右上角「体验示例」可试用查询。':demo?'演示数据，仅供体验。':'按课程表推算。展开教室可反馈当前占用。'
  $('#updated').textContent=demo||!doc.updated?'':'更新于 '+new Date(doc.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
  studyPicks(groups,message)
- list.innerHTML=rows
+ list.innerHTML=rows;syncCampus()
  document.querySelectorAll('.model').forEach(g=>g.classList.toggle('selected',+g.dataset.hall===selected+1))
 }
 function slotText(r){return r.slots.map(([a,b])=>E.clock(a)+'–'+E.clock(b)).join('、')||'无课程安排'}
@@ -791,7 +876,7 @@ const pins=names.map((name,i)=>{
  p.onclick=()=>choose(i);return {p,lead}
 })
 function choose(i){
- selected=i;render()
+ selected=i;render();if(!fromModel&&i>=0)syncCampus(true)
  if(i>=0){
   const [a,b]=map.anchors[i]
   if(full||Math.abs(a-x)*k>surface.clientWidth*.42||Math.abs(b-y)*k>surface.clientHeight*.36){
