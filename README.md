@@ -1,6 +1,6 @@
 # 空闲 · 上师大奉贤校区
 
-[打开查询页](https://gotostudy.me/)　[管理及备用查询入口](https://admin.gotostudy.me/)
+[打开查询页](https://gotostudy.me/)　[备用查询页](https://gotostudy-campus-admin.pages.dev/)　[管理入口](https://admin.gotostudy.me/)　[使用说明与二维码（PDF）](https://admin.gotostudy.me/guide.pdf)
 
 这是独立开发的非官方教室查询工具。学生可以直接查看一教到五教的预计空闲时段，不需要注册或登录。
 
