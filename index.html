@@ -344,9 +344,163 @@ aside>details summary{padding:12px 0;font-size:13px}
 }
 @media(max-width:359px){.sidehead{flex-wrap:wrap}.dayShortcuts{margin-left:auto}.dayShortcuts button{min-width:40px}.sidehead #week{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* V3 · Keep the query path light, even with a full semester loaded. */
+#studyOptions{margin:10px 0 0}
+.quickPrefs,.prefChecks,.prefFoot,.roomActions,.trust,.favTitle,.facilities,.buttonRow,.dataLine,.shortFill,.checkTag,.walkLine,.aliasField,.usageChart{display:flex;align-items:center;gap:8px}
+.quickPrefs>button,.walkLine{display:flex;align-items:center;gap:7px;border:1px solid #d8e5dc;background:#fff;font-size:13px;min-height:44px;padding:9px 12px;color:#185745;font-weight:600;border-radius:13px}
+.quickPrefs svg,.walkLine svg{flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#prefsButton{flex:1;min-width:0}#prefText{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caret{margin-left:auto;font-family:Arial;font-size:18px;line-height:1;padding-bottom:5px}
+#prefsButton[aria-expanded=true] .caret{transform:rotate(180deg)}
+#favoritesOnly[aria-pressed=true],#prefsButton[aria-expanded=true]{background:#e0f3e7;color:#075640;border-color:#a1c7b6}
+#favoritesOnly[aria-pressed=true] svg{fill:currentColor}
+#preferences{background:#fff;border-radius:16px;border:1px solid var(--line);margin-top:8px;padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#preferences select,#walkPlan select{font-size:14px;width:100%;min-height:43px}
+#preferences .prefChecks,#preferences p,.prefFoot{grid-column:1/-1}
+.prefChecks>label,.checkTag,.replace{display:flex;gap:7px;align-items:center;cursor:pointer;min-height:40px}
+.prefChecks>label{flex:1;background:#f4f7f4;padding:7px 9px;border-radius:10px}
+.prefFoot{justify-content:flex-end}.prefFoot button{padding:9px 13px}
+input[type=checkbox],input[type=radio],.choices input{width:17px!important;height:17px!important;min-width:17px;accent-color:#146951;margin:0;flex:none}
+#preferences p,#favMatches p,.manageCard p,#statsStatus{line-height:1.65;margin:0;font-size:12px}
+#ruleNotice,#draftNote,.auditWarnings,.restoreTip,.roomWarn,.checkTip{background:#fff5df;color:#754810!important;border:1px solid #eddab1;border-radius:12px;padding:10px 12px;margin:10px 0 3px;font-size:13px;line-height:1.6}
+#favMatches{background:#fff;padding:12px 14px;border-radius:14px;border:1px solid var(--line);margin:10px 0}
+#favMatches>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#favMatches button{min-height:40px}#favMatches>div:not(.favTitle) button:first-child{flex:1;display:flex;justify-content:space-between;gap:8px;background:#fff;border-bottom:1px solid var(--line);text-align:left}
+#favMatches b{overflow-wrap:anywhere}#favMatches small{font-size:12px}
+#list .line b small,.pick small,.dataLine small{display:block;font-size:12px;font-weight:400;margin-top:4px;line-height:1.35}
+#studyPicks .pick{min-height:64px;align-items:center;gap:8px;text-align:left}
+#studyPicks .pick b{flex:1;min-width:0}#studyPicks .pick span{flex-shrink:0;text-align:right;line-height:1.3}
+#studyPicks .pick small{color:#d7ebdf}#studyPicks .pick i{flex:none}
+.hallHeading h3{white-space:nowrap}
+.walkLine{width:100%;justify-content:flex-start;border-radius:11px;color:#1a5d59;background:#f1f7f4;text-align:left}
+.walkLine span{margin-left:auto;font-size:17px}.levelBar,.facilities,.roomActions,.buttonRow{flex-wrap:wrap}
+.levelBar{display:flex;align-items:center;gap:6px;margin-top:12px}
+.levelBar button{min-height:38px;padding:8px 10px;font-size:13px}.levelBar button[aria-pressed=true]{color:white;background:#15654f}
+.levelBar b{font-size:12px;font-variant-numeric:tabular-nums}.levelHint{display:block;font-size:12px;line-height:1.5;margin:8px 0}
+.trust{justify-content:space-between;font-size:12px;margin:0 0 7px;flex-wrap:wrap}
+.trust b{display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:3px 8px;background:#eaf2fb;color:#25527c}
+.trust b::before,#mapKey i{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.trust.off b{background:#fae9e3;color:#923f2c}.trust.good b{background:#e6f6e7;color:#156044}.trust.warn b{background:#fff3cf;color:#845113}.trust.unknown b{background:#f0f2f2;color:#52666a}
+.trust small,.facilities small{font-size:12px}.facilities{gap:5px 11px;margin:0 0 10px}.room .roomWarn{margin:6px 0 10px}
+.roomActions{margin:10px 0 13px;gap:6px}.roomActions button{min-height:41px;font-size:12px;padding:8px;flex:1 0 auto;font-weight:600;color:#175e50}
+.roomActions button[aria-pressed=true]{color:#754915;background:#fff1d5}
+#walkPlan{max-width:420px}#confirmOrigin{width:100%;min-height:44px}.choices label{display:flex;align-items:center;justify-content:center;font-size:13px;min-height:46px;gap:6px}
+.choices{gap:6px}.choices label:has(:checked){color:#135a49}
+#liteMode,#mapKey,#roadInfo{position:absolute;z-index:4;box-shadow:0 3px 12px #142c2430;background:#fffffff5;border-radius:12px;color:#195646}
+#liteMode{right:16px;bottom:113px;min-width:44px;min-height:44px;padding:7px;font-size:12px;font-weight:650}
+#liteMode[aria-pressed=true]{background:#165a4b;color:white}
+.lightMap #models circle,.lightMap #models ellipse,.lightMap #models use,.lightMap #models path[stroke="#ffdbb8"]{display:none}
+#mapKey{display:flex;align-items:center;gap:12px;padding:10px 14px;font-size:12px;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#mapKey i{margin-right:5px;color:#08735b}#mapKey span:nth-child(2) i{color:#ac650f}#mapKey span:nth-child(3) i{color:#9c4736}
+.pin[data-tone=many]{background:#096657}.pin[data-tone=few]{background:#985510}.pin[data-tone=none]{background:#974836}.pin[data-tone=unknown]{background:#526965}
+.pin[data-tone=few] i,.pin[data-tone=none] i,.pin[data-tone=unknown] i{color:#fff}
+.model[data-tone=many]>polygon{fill:#379b74}.model[data-tone=few]>polygon{fill:#d88c32}.model[data-tone=none]>polygon{fill:#a45443}
+#roadInfo{bottom:33px;left:50%;transform:translateX(-50%);padding:12px 15px;width:min(calc(100% - 310px),430px);min-width:245px;display:grid;grid-template-columns:1fr 38px;gap:3px}
+#roadInfo b,#roadInfo span{display:block;font-size:14px;line-height:1.5}#roadInfo span{color:#1859aa;font-weight:600;font-size:13px}
+#roadInfo button{width:38px;height:38px;font-size:20px;padding:0}
+#roadInfo p,#roadInfo small{grid-column:1/-1;font-size:12px;line-height:1.55;margin:0;color:#52665f}
+#roadInfo p{max-height:3.1em;overflow:auto}
+#admin{width:min(910px,96vw)}#adminTitle{font-size:19px}#admin .bar{padding-block:12px}
+#admin .scroll{padding:15px 23px 20px}#admin p{margin:9px 0}
+#admin h3{font-size:16px;margin:15px 0 8px}#admin .versionTitle h3{margin:0}#admin .versionTitle{margin:14px 0 8px;gap:7px}
+#admin #configDetails{margin:10px 0 12px;background:#f2f7f2;border-radius:12px;padding:0 13px;color:#284e43}
+#configDetails summary,.subBox summary,.manageCard summary{font-weight:600;font-size:14px;padding:10px 0;color:#215b4b}
+#configDetails[open]{padding-bottom:4px!important}
+#configDetails input{min-height:40px}.aliasField{display:grid;gap:6px;margin:12px 0}
+#alias,#password{width:100%}
+#managerNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:9px 0 15px;padding:5px}
+#managerNav button{font-size:14px;min-height:41px;padding:8px 3px;border-radius:9px}
+#managerNav button.active{color:#fff;background:#145946;box-shadow:0 2px 6px #1d503313}
+#remainingCount{font-size:11px}
+#statsStatus{color:#4a675f;margin:14px 0 7px}
+.metricGrid,.formGrid,.usageChart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metricGrid>div{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:13px;border:1px solid #deebe3;background:#f7faf7}
+.metricGrid>div:first-child{background:#e7f5e9;border-color:#cce6d5}
+.metricGrid b{font-size:21px;color:#104e41;line-height:1.3}.metricGrid small,.dataLine small,#dash small{font-size:12px;color:#4d685e;line-height:1.5}
+.metricGrid.threeStats,.formGrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.usageChart{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:end;padding:15px 8px 8px}
+.usageChart>div{display:grid;gap:4px;text-align:center;justify-items:center}.usageChart i{background:#5c9d87;border-radius:5px 5px 1px 1px;width:58%;min-width:7px}
+.usageChart>div:last-child i{background:#135e4c}
+.coverageLine{display:grid;align-items:center;grid-template-columns:90px minmax(0,1fr) 86px 100px;gap:10px;min-height:42px;border-bottom:1px solid #edf0ec;font-size:13px}
+.coverageLine span,.coverageLine small{text-align:right}.coverageLine progress,#queueProgress{accent-color:#147258;width:100%;height:12px}
+.manageCard,.reviewCard{background:#fbfcfa;border:1px solid #d9e6dd;padding:15px;border-radius:14px;margin:11px 0}
+.manageCard .versionTitle:first-child{margin-top:0}.buttonRow{margin:10px 0 2px}.buttonRow button,.buttonRow .fileButton,.manageCard>button,.shortFill button{font-size:13px;min-height:41px}
+.dataLine{padding:11px 1px;border-bottom:1px solid #e0e8e3;font-size:13px;min-height:54px;overflow-wrap:anywhere}
+.dataLine>div:first-child,.dataLine>b:first-child{flex:1;min-width:0}.dataLine button{flex:none;font-size:13px;min-height:40px}
+.formGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 14px}
+.formGrid input,.formGrid select{width:100%;min-width:0;font-size:14px;min-height:42px}.buttonRow input[type=search]{flex:1}
+#findInventory{min-width:114px}.subBox{margin:9px 0 0}.subBox textarea,.manageCard textarea{display:block;margin:7px 0;width:100%}
+#review .summaryChanges{overflow:visible;max-height:none}.summaryChanges p{color:#285746!important}
+#review .auditWarnings{max-height:164px;overflow:auto}#admin .auditWarnings p{margin:3px 0;font-size:12px;color:#72470d}
+#queueSummary,#batchStatus,.cardIssues{color:#245547;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.reviewCard{background:#fff;padding:0 13px;color:var(--ink)}
+.reviewCard>summary{padding:13px 0;overflow-wrap:anywhere;font-size:14px}.reviewCard .itemFlag{font-weight:600;color:#8a5411;background:#f9efd7;padding:4px 8px;border-radius:8px;margin-right:9px;font-size:12px}
+.reviewCard.ready .itemFlag{color:#186345;background:#dff4e6}.cardInside{padding:0 0 14px}
+.batchImage{overflow:auto;background:#f1f4ee;border-radius:9px;max-height:40dvh;text-align:center}.batchImage img{display:block;max-height:38dvh;max-width:100%;margin:auto}
+.batchImage.big img{height:auto;width:160%;max-height:none;max-width:none}
+.shortFill{margin:12px 0}.shortFill input{flex:1;min-width:0}.shortFill button{flex:none}
+.batchRow{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1.4fr 44px;gap:7px;align-items:center;margin:9px 0}
+.batchRow small{grid-column:1/-1;overflow-wrap:anywhere;font-size:12px;color:#45655c}
+.batchRow input,.batchRow select{font-size:14px;min-height:42px;width:100%}.batchRow button{height:42px;font-size:18px;padding:4px}
+.cardIssues:not(:empty){padding:6px 8px;border-radius:9px;background:#fff4db;color:#844716}
+#admin .replace{line-height:1.55;font-size:13px}.cardInside>.replace{margin-top:10px;color:#184e41}
+#batchAdd{background:#e1f0e6;color:#155b46;min-height:44px}#batchOptions select{width:100%}
+@media(max-width:1030px){
+ #mapKey{bottom:89px}#roadInfo{bottom:90px;width:min(78%,430px)}
+}
+@media(max-width:780px){
+ #admin{width:100%;max-width:100%}#admin .scroll{padding:12px 15px}#admin .bar{padding:8px 14px}
+ #admin .actions{padding:10px 14px max(10px,env(safe-area-inset-bottom))}#feedback{font-size:12px;line-height:1.5}
+ #managerNav button{font-size:13px;white-space:normal;line-height:1.4}#managerNav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .manageCard{padding:12px}.metricGrid{gap:7px}.metricGrid>div{padding:10px 9px}.metricGrid b{font-size:17px}
+ #studyOptions button,.roomActions button,.levelBar button,.dayFree button,.prefChecks label{min-height:44px}
+ #preferences select{font-size:16px}
+ #mapKey{bottom:39px;left:calc(50% + 19px);font-size:11px;gap:6px;padding:9px}#mapKey i{margin-right:3px}
+ #liteMode{right:9px;bottom:103px}.mapMode:has(#mapInfo:not([hidden])) #mapKey{display:none}
+ #roadInfo{left:8px;right:8px;transform:none;width:auto;min-width:0;bottom:12px}
+ .routing #mapInfo,.routing .maplink,.routing #walk,.routing #mapKey{display:none!important}
+ .routing footer{bottom:156px}.routing #liteMode{bottom:248px}
+ .quickPrefs button{min-width:0}.quickPrefs #favoritesOnly{flex:none}
+ .coverageLine{grid-template-columns:81px minmax(0,1fr) 68px 85px;gap:6px}
+ .dataLine{gap:5px}.dataLine button{padding:7px 10px}
+ .choices{flex-wrap:wrap}.choices label{min-width:88px}
+}
+@media(max-width:590px){
+ .metricGrid:not(.threeStats),.formGrid.three{grid-template-columns:1fr 1fr}
+ .metricGrid.threeStats>div{padding:9px}.metricGrid.threeStats b{font-size:15px}#admin .metricGrid.threeStats small{font-size:11px}
+ .formGrid{gap:9px}.usageChart{padding-inline:0;gap:2px}
+ #admin .formGrid select,#admin .formGrid input{padding:8px 6px}
+ .coverageLine{grid-template-columns:80px minmax(0,1fr) 82px}.coverageLine small{display:none}
+ .batchRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 43px;gap:6px}
+ .batchRow select{grid-column:1}.batchRow input:nth-child(3){grid-column:1;grid-row:3}.batchRow input:nth-child(4){grid-column:2/4;grid-row:3}
+ .batchRow input:nth-child(5){grid-column:2/4;grid-row:2}.batchRow button{grid-column:1/-1;grid-row:4;color:#903a22}
+ .batchRow button:before{content:'删除此行　';font-size:13px}
+ .formGrid select{overflow:hidden}.cardInside>.buttonRow{display:grid;grid-template-columns:1fr 1fr}
+ #mapKey{bottom:89px;left:50%}#admin #queueSummary{font-size:12px}
+ #managerNav{gap:3px;padding:4px}#managerNav button{font-size:12px;letter-spacing:0}
+}
+@media(max-width:375px){
+ #managerNav button{font-size:12px}#managerNav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #admin .scroll{padding-inline:10px}.quickPrefs>button{padding:8px}.levelBar button{padding:7px}
+ #signalDialog .scroll{padding:14px}#preferences{grid-template-columns:1fr}
+ .line .hallNo{width:29px;height:29px}#list .line{gap:7px}.room summary b{font-size:14px}
+ #admin .formGrid.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .metricGrid.threeStats>div{padding:8px 6px}
+}
+@media(max-height:510px){
+ #roadInfo{bottom:10px;left:7px;right:60px;transform:none;width:auto;min-width:0;padding:8px 11px}
+ #roadInfo p{display:none}#roadInfo small{line-height:1.2}
+ #mapKey{display:none!important}.routing #walk,.routing #liteMode,.routing .maplink{display:none!important}.routing footer{bottom:11px}
+}
+
+#roadInfo{grid-template-columns:minmax(0,1fr) auto 36px;align-items:center}
+#roadInfo .route3d{width:auto;font-size:12px;padding:0 9px;font-weight:600;color:white;background:#155746;border:0;border-radius:9px}
+#roadInfo .route3d:hover{background:#0f4939}
+#roadInfo button:last-of-type{grid-column:3}
+@media(max-width:375px){#roadInfo{padding:9px}#roadInfo b{font-size:12px}#roadInfo span{font-size:11px}#roadInfo .route3d{padding:0 6px}}
 </style></head>
-<body data-mode="server" data-release="2.0"><noscript>请启用 JavaScript 以查看校园地图和课表。</noscript>
-<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong><small class="edition">2.0</small></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openOnlineManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
+<body data-mode="server" data-release="3.0"><noscript>请启用 JavaScript 以查看校园地图和课表。</noscript>
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11L16 6L26 11L16 16Z M6 15L16 20L26 15V19L16 24L6 19Z" fill="#dcf7be"/></svg><strong>空闲</strong><small class="edition">3.0</small></div><div class="campus"><span>上海师范大学 · </span>奉贤校区</div><em id="status"></em><button id="demo" onclick="changeDemo()" hidden>体验示例</button><button class="active" id="manage" onclick="openOnlineManager()" hidden><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg>管理登录</button><button id="logout" onclick="signOut()" hidden>退出</button></header>
 <main>
 <aside>
 <div id="warning" role="alert"></div><div id="notice" role="status"></div>
@@ -355,16 +509,32 @@ aside>details summary{padding:12px 0;font-size:13px}
 <div class="dateRow"><label><span class="sr">查询日期</span><input id="date" aria-label="查询日期" type="date" onchange="manualTime()"></label><label><span class="sr">查询时刻</span><input id="time" aria-label="查询时刻" type="time" onchange="manualTime()"></label><button id="today" onclick="setNow()">现在</button></div>
 <div class="durationTitle"><b>想自习多久？</b></div><nav aria-label="自习时长"></nav>
 </div>
-<div id="summaryBox"><div><h3 aria-live="polite" id="summary"></h3><div id="hint"></div><button hidden id="tryExample" onclick="changeDemo()">看看示例课表 <span>→</span></button></div>
+<div id="studyOptions">
+<div class="quickPrefs">
+<button type="button" class="preferenceToggle" id="prefsButton" aria-expanded="false" aria-controls="preferences" onclick="togglePrefs()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg><span id="prefText">出发地与偏好</span><span class="caret">⌄</span></button>
+<button id="favoritesOnly" type="button" aria-pressed="false" onclick="pickFavoriteMode()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4-4.7-4.6 6.5-.9Z"/></svg><span id="starCount">收藏</span></button>
+</div>
+<div id="preferences" hidden>
+<label>从哪里出发<select id="fromPlace" onchange="readPrefs()"></select></label>
+<label>推荐顺序<select id="sortBy" onchange="readPrefs()"><option value="smart">综合推荐</option><option value="near">步行较近</option><option value="long">空闲较久</option></select></label>
+<div class="prefChecks"><label><input type="checkbox" id="wantPower" onchange="readPrefs()">有插座</label><label><input type="checkbox" id="wantAC" onchange="readPrefs()">有空调</label></div>
+<p id="walkHint">设施只匹配已核实的教室。偏好和收藏保存在本浏览器。</p>
+<div class="prefFoot"><button type="button" onclick="resetPrefs()">重置筛选</button><button type="button" onclick="togglePrefs()" class="active">完成</button></div>
+</div>
+<div id="ruleNotice" role="status" hidden></div>
+<div id="favMatches" hidden></div>
+</div><div id="summaryBox"><div><h3 aria-live="polite" id="summary"></h3><div id="hint"></div><button hidden id="tryExample" onclick="changeDemo()">看看示例课表 <span>→</span></button></div>
 <svg class="emptyMark" width="86" height="78" viewBox="0 0 86 78" fill="none" aria-hidden="true"><circle cx="45" cy="42" r="34" fill="#dbede2"/><path d="M12 53 39 38 74 51 46 69Z" fill="#a4c7b7"/><path d="m12 46 28-15 35 12-29 17-34-12z" fill="#13735d"/><path d="m13 43 26-15 35 13-28 16-33-12z" fill="#fff" stroke="#33917a" stroke-width="1.3"/><path d="M12 39 39 23l35 13-28 16z" fill="#fafffa" stroke="#217760" stroke-width="1.4"/><path d="M29 29.5 61 43M36 27l31 12M20 38l20 7M25 35l20 7" stroke="#a1c5ae" stroke-width="1.5" stroke-linecap="round"/><path d="M58 36c0 0 13-12 13-20a13 13 0 0 0-26 0c0 8 13 20 13 20z" fill="#e89c36" stroke="#fff" stroke-width="2"/><circle cx="58" cy="16" r="5" fill="#fff"/></svg>
 </div><div class="syncbar"><span id="freshness" role="status">正在核对课表</span><a id="guideLink" href="https://admin.gotostudy.me/guide.pdf" target="_blank" rel="noopener noreferrer" aria-label="使用说明（PDF，新窗口打开）">使用说明</a><button id="syncNow" onclick="refreshStudy(true)">刷新</button></div>
 <div id="networkTip" hidden>如果连接较慢，可试试<a id="otherSite" href="https://gotostudy-campus-admin.pages.dev/" target="_blank" rel="noopener noreferrer">备用查询页</a>。</div>
 <div id="studyPicks"></div><div id="list"></div><p id="updated"></p>
-<details><summary>项目与地图来源</summary><p>「空闲」是独立开发的自习查询工具，与学校无隶属关系。校名仅用于说明所在校区。</p><p>参考<a href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">校区平面图</a>、<a href="https://jjghc.shnu.edu.cn/da/61/c33868a842337/page.htm" target="_blank" rel="noopener noreferrer">基建处竣工资料</a>和<a href="https://xxgk.shnu.edu.cn/25/d9/c18022a861657/page.htm" target="_blank" rel="noopener noreferrer">2026 年 11 月班车位置图</a>，并对照<a href="https://ditu.shnu.edu.cn/" target="_blank" rel="noopener noreferrer">校内地图</a>截图调整布局和视角。默认示意图由项目代码绘制。三维校园使用 SHNU camp 工程，部分楼高、外观和标记位置为估算，尤其是一至三教。请以校内路牌为准。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>。</p></details>
+<details><summary>项目、数据与地图来源</summary><p>查询时只汇总日期、楼栋与查询次数，不提交具体教室、出发地或个人偏好。启用浏览器「请勿跟踪」可退出查询统计。反馈只代表提交者看到的情况。步行路线依据 SHNU camp 道路整理，按约 72 米/分钟估算，入口及通行条件需现场核实。</p><p>「空闲」是独立开发的自习查询工具，与学校无隶属关系。校名仅用于说明所在校区。</p><p>参考<a href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">校区平面图</a>、<a href="https://jjghc.shnu.edu.cn/da/61/c33868a842337/page.htm" target="_blank" rel="noopener noreferrer">基建处竣工资料</a>和<a href="https://xxgk.shnu.edu.cn/25/d9/c18022a861657/page.htm" target="_blank" rel="noopener noreferrer">2026 年 11 月班车位置图</a>，并对照<a href="https://ditu.shnu.edu.cn/" target="_blank" rel="noopener noreferrer">校内地图</a>截图调整布局和视角。默认示意图由项目代码绘制。三维校园使用 SHNU camp 工程，部分楼高、外观和标记位置为估算，尤其是一至三教。请以校内路牌为准。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a>。</p></details>
 </aside>
 <section>
-<div id="surface"><svg xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" text-anchor="middle" fill="#49645f" aria-label="奉贤校区示意图"><g id="terrain"><g id="ground"><path d="M281 40L1017 24L1130 867L103 850L-7 440L282 449Z" fill="#adce89"/><path d="M1066 391L1328 395L1345 541L1287 541L1295 590L1355 594L1375 777L1234 772L1222 625L1094 625Z" fill="#c7dca6"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#90a981" stroke-width="17.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#81898d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#edda9a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 43L446 846" fill="none" stroke="#659ea6" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 43L446 846" fill="none" stroke="#5fb6dd" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M507 81L515 95L1020 65M582 92Q595 93 595 117L607 174" fill="none" stroke="#659ea6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M507 81L515 95L1020 65M582 92Q595 93 595 117L607 174" fill="none" stroke="#5fb6dd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M624 330L1054 357" fill="none" stroke="#659ea6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M624 330L1054 357" fill="none" stroke="#5fb6dd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M1093 500L1108 616" fill="none" stroke="#659ea6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M1093 500L1108 616" fill="none" stroke="#5fb6dd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M661 465Q639 514 667 543C699 572 757 564 750 612Q746 662 736 696" fill="none" stroke="#659ea6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M661 465Q639 514 667 543C699 572 757 564 750 612Q746 662 736 696" fill="none" stroke="#5fb6dd" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M729 661C725 693 663 708 670 764C674 819 714 831 778 822C829 813 846 772 802 760C768 751 741 749 749 714L751 667Z" fill="#5fb6dd"/><path d="M526 285Q527 250 550 259Q562 271 571 269Q600 246 614 275L612 304Q569 307 534 297Z" fill="#5fb6dd"/><path d="M91 602C82 644 103 680 129 656C153 633 135 616 168 614C188 612 178 590 190 587Q217 571 211 604L198 626L212 647Q249 592 212 561Q168 540 166 591L122 609Q98 590 91 602Z" fill="#5fb6dd"/><path d="M285 444L481 441L644 446Q659 453 682 454L1047 483L1080 483M477 637L639 637Q658 641 675 644L815 660M964 654L1091 656M894 743L866 855M1073 480L1108 806Q1110 830 1083 832L921 835L867 843M646 844L642 649L641 493Q641 467 659 455M644 828L491 822Q470 822 473 797L497 450" fill="none" stroke="#90a981" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 444L481 441L644 446Q659 453 682 454L1047 483L1080 483M477 637L639 637Q658 641 675 644L815 660M964 654L1091 656M894 743L866 855M1073 480L1108 806Q1110 830 1083 832L921 835L867 843M646 844L642 649L641 493Q641 467 659 455M644 828L491 822Q470 822 473 797L497 450" fill="none" stroke="#fcfaef" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M503 70L491 187L471 409M520 111L499 426M634 105L617 314L653 447M665 320L801 325L1042 341M818 108L815 337L822 466M931 102L930 340M980 116L973 316M812 153L1014 154M816 204L1029 207M819 263L1037 268M685 345L680 444M749 347L750 456M947 352L954 475M798 459L830 568M959 474L927 568M678 456Q671 540 706 554L792 571L820 632M794 463L810 578M1052 482L1069 651M813 660L760 669Q763 725 804 738L875 758M828 710L875 758M644 807Q735 872 814 820L861 790M632 691L485 691M513 502H628L636 637M586 503L597 633" fill="none" stroke="#90a981" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M503 70L491 187L471 409M520 111L499 426M634 105L617 314L653 447M665 320L801 325L1042 341M818 108L815 337L822 466M931 102L930 340M980 116L973 316M812 153L1014 154M816 204L1029 207M819 263L1037 268M685 345L680 444M749 347L750 456M947 352L954 475M798 459L830 568M959 474L927 568M678 456Q671 540 706 554L792 571L820 632M794 463L810 578M1052 482L1069 651M813 660L760 669Q763 725 804 738L875 758M828 710L875 758M644 807Q735 872 814 820L861 790M632 691L485 691M513 502H628L636 637M586 503L597 633" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M289 76L284 444M339 55L330 441M397 51L394 242L423 320L414 436M296 209L470 205M287 250L484 247M285 306H422M283 356H486M282 413L474 411M300 450L302 560L321 783M278 476L84 479L88 742L99 824L439 833M307 544L247 549L252 813M184 542L237 546L301 517M121 540L171 545L161 608L162 817M90 695L288 696L413 714M217 478L216 542M304 560L462 556M375 715L387 827M286 734L438 735M1080 483L1308 471M1101 562H1300M1166 414L1186 616M1240 484L1259 752M1300 622H1350" fill="none" stroke="#90a981" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M289 76L284 444M339 55L330 441M397 51L394 242L423 320L414 436M296 209L470 205M287 250L484 247M285 306H422M283 356H486M282 413L474 411M300 450L302 560L321 783M278 476L84 479L88 742L99 824L439 833M307 544L247 549L252 813M184 542L237 546L301 517M121 540L171 545L161 608L162 817M90 695L288 696L413 714M217 478L216 542M304 560L462 556M375 715L387 827M286 734L438 735M1080 483L1308 471M1101 562H1300M1166 414L1186 616M1240 484L1259 752M1300 622H1350" fill="none" stroke="#f8f4ea" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M557 173L565 235M518 233L616 237M596 107H621M633 208H725M719 108V307M631 278H706M872 106V151M816 222H848M1042 305H975M680 488H787M738 458V546M690 530H792M821 489H939M945 497H1053M931 598L1059 599M982 543L993 646M944 700L961 794L1052 790M680 564L701 622L694 646M861 790Q938 774 985 804T1108 806M925 833Q973 761 1001 776L1057 826M674 406H817M856 420L865 458M830 403L947 407M279 571L265 702M233 732H296M425 465L420 550" fill="none" stroke="#90a981" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M557 173L565 235M518 233L616 237M596 107H621M633 208H725M719 108V307M631 278H706M872 106V151M816 222H848M1042 305H975M680 488H787M738 458V546M690 530H792M821 489H939M945 497H1053M931 598L1059 599M982 543L993 646M944 700L961 794L1052 790M680 564L701 622L694 646M861 790Q938 774 985 804T1108 806M925 833Q973 761 1001 776L1057 826M674 406H817M856 420L865 458M830 403L947 407M279 571L265 702M233 732H296M425 465L420 550" fill="none" stroke="#f8f4ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="486" y="165" width="28" height="10" rx="0" fill="#a89a86"/><rect x="486" y="166" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="479" y="238" width="28" height="10" rx="0" fill="#a89a86"/><rect x="479" y="239" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="475" y="302" width="28" height="10" rx="0" fill="#a89a86"/><rect x="475" y="303" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="471" y="354" width="28" height="10" rx="0" fill="#a89a86"/><rect x="471" y="355" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="465" y="437" width="28" height="10" rx="0" fill="#a89a86"/><rect x="465" y="438" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="442" y="730" width="28" height="10" rx="0" fill="#a89a86"/><rect x="442" y="731" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="728" y="648" width="28" height="10" rx="0" fill="#a89a86"/><rect x="728" y="649" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="811" y="328" width="10" height="28" rx="0" fill="#a89a86"/><rect x="812" y="328" width="8" height="28" rx="0" fill="#fff8e6"/><rect x="942" y="337" width="10" height="28" rx="0" fill="#a89a86"/><rect x="943" y="337" width="8" height="28" rx="0" fill="#fff8e6"/><g transform="translate(884 653) matrix(1 0 0.32 1 0 0)"><ellipse cx="0" cy="0" rx="74" ry="97" fill="#97c676" stroke="#78925d" stroke-width="12"/><ellipse cx="0" cy="0" rx="74" ry="97" fill="#9bc978" stroke="#f8f4ea" stroke-width="10"/></g><ellipse cx="644" cy="637" rx="10" ry="10" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="1062" cy="483" rx="13" ry="13" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="876" cy="759" rx="9" ry="9" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="222" cy="547" rx="12" ry="12" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="166" cy="762" rx="8" ry="8" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><g transform="translate(865 540) matrix(1 0 0.1 1 0 0)"><rect x="-35" y="-52" width="70" height="57" rx="2" fill="#e6dec7"/><path d="M-19 1a19 19 0 1 1 38 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16 1a16 16 0 1 1 32 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 1a13 13 0 1 1 26 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-4" rx="7" ry="6" fill="#75a153" stroke="#fff" stroke-width="1.5"/></g><g transform="translate(776 181) matrix(1 0 0.015 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g><g transform="translate(548 593) matrix(1 0 0.085 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g><g transform="translate(1319 743) scale(.68 .42) translate(-1319 -743)"><g transform="translate(1319 743) matrix(1 0 0.12 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g></g><rect x="753" y="391" width="60" height="33" rx="2" fill="#ce7968"/><rect x="755" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M756 394h11v26h-11zM755 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M761.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="769" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M770 394h11v26h-11zM769 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M775.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="783" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M784 394h11v26h-11zM783 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M789.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="797" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M798 394h11v26h-11zM797 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M803.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="729" y="264" width="74" height="33" rx="2" fill="#ce7968"/><rect x="731" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M732 267h11v26h-11zM731 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="737.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="745" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M746 267h11v26h-11zM745 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="751.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="759" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M760 267h11v26h-11zM759 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="765.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="773" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M774 267h11v26h-11zM773 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="779.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="787" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M788 267h11v26h-11zM787 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="793.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="597" y="521" width="32" height="91" rx="2" fill="#ce7968"/><rect x="599" y="523" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 524h11v26h-11zM599 537h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="537" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="599" y="552" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 553h11v26h-11zM599 566h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="566" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="599" y="581" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 582h11v26h-11zM599 595h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="595" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="523" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 524h11v26h-11zM613 537h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="537" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="552" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 553h11v26h-11zM613 566h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="566" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="581" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 582h11v26h-11zM613 595h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="595" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="202" y="709" width="46" height="33" rx="2" fill="#ce7968"/><rect x="204" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M205 712h11v26h-11zM204 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M210.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="218" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M219 712h11v26h-11zM218 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M224.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M233 712h11v26h-11zM232 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M238.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="1272" y="650" width="46" height="33" rx="2" fill="#ce7968"/><rect x="1274" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1275 653h11v26h-11zM1274 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1280.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="1288" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1289 653h11v26h-11zM1288 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1294.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="1302" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1303 653h11v26h-11zM1302 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1308.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="354" y="565" width="91" height="140" rx="2" fill="#799f5f"/><path d="M363 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M372 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M381 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M399 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M408 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M417 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M426 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M435 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="500" y="761" width="47" height="41" rx="2" fill="#6abbdd"/><path d="M502 766h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 771h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 776h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 781h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 786h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 791h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 796h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="models"></g></svg></div>
-<div class="view"><button id="area" onclick="fit(false)">教学区</button><button id="all" onclick="overview()">全校</button></div>
+<div id="surface"><svg xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" text-anchor="middle" fill="#49645f" aria-label="奉贤校区示意图"><g id="terrain"><g id="ground"><path d="M281 40L1017 24L1130 867L103 850L-7 440L282 449Z" fill="#adce89"/><path d="M1066 391L1328 395L1345 541L1287 541L1295 590L1355 594L1375 777L1234 772L1222 625L1094 625Z" fill="#c7dca6"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#90a981" stroke-width="17.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#81898d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 438L96 862M267 37L1036 22M81 854L1145 871M1022 14L1138 873" fill="none" stroke="#edda9a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 43L446 846" fill="none" stroke="#659ea6" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 43L446 846" fill="none" stroke="#5fb6dd" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M507 81L515 95L1020 65M582 92Q595 93 595 117L607 174" fill="none" stroke="#659ea6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M507 81L515 95L1020 65M582 92Q595 93 595 117L607 174" fill="none" stroke="#5fb6dd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M624 330L1054 357" fill="none" stroke="#659ea6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M624 330L1054 357" fill="none" stroke="#5fb6dd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M1093 500L1108 616" fill="none" stroke="#659ea6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M1093 500L1108 616" fill="none" stroke="#5fb6dd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M661 465Q639 514 667 543C699 572 757 564 750 612Q746 662 736 696" fill="none" stroke="#659ea6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M661 465Q639 514 667 543C699 572 757 564 750 612Q746 662 736 696" fill="none" stroke="#5fb6dd" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M729 661C725 693 663 708 670 764C674 819 714 831 778 822C829 813 846 772 802 760C768 751 741 749 749 714L751 667Z" fill="#5fb6dd"/><path d="M526 285Q527 250 550 259Q562 271 571 269Q600 246 614 275L612 304Q569 307 534 297Z" fill="#5fb6dd"/><path d="M91 602C82 644 103 680 129 656C153 633 135 616 168 614C188 612 178 590 190 587Q217 571 211 604L198 626L212 647Q249 592 212 561Q168 540 166 591L122 609Q98 590 91 602Z" fill="#5fb6dd"/><path d="M285 444L481 441L644 446Q659 453 682 454L1047 483L1080 483M477 637L639 637Q658 641 675 644L815 660M964 654L1091 656M894 743L866 855M1073 480L1108 806Q1110 830 1083 832L921 835L867 843M646 844L642 649L641 493Q641 467 659 455M644 828L491 822Q470 822 473 797L497 450" fill="none" stroke="#90a981" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 444L481 441L644 446Q659 453 682 454L1047 483L1080 483M477 637L639 637Q658 641 675 644L815 660M964 654L1091 656M894 743L866 855M1073 480L1108 806Q1110 830 1083 832L921 835L867 843M646 844L642 649L641 493Q641 467 659 455M644 828L491 822Q470 822 473 797L497 450" fill="none" stroke="#fcfaef" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M503 70L491 187L471 409M520 111L499 426M634 105L617 314L653 447M665 320L801 325L1042 341M818 108L815 337L822 466M931 102L930 340M980 116L973 316M812 153L1014 154M816 204L1029 207M819 263L1037 268M685 345L680 444M749 347L750 456M947 352L954 475M798 459L830 568M959 474L927 568M678 456Q671 540 706 554L792 571L820 632M794 463L810 578M1052 482L1069 651M813 660L760 669Q763 725 804 738L875 758M828 710L875 758M644 807Q735 872 814 820L861 790M632 691L485 691M513 502H628L636 637M586 503L597 633" fill="none" stroke="#90a981" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M503 70L491 187L471 409M520 111L499 426M634 105L617 314L653 447M665 320L801 325L1042 341M818 108L815 337L822 466M931 102L930 340M980 116L973 316M812 153L1014 154M816 204L1029 207M819 263L1037 268M685 345L680 444M749 347L750 456M947 352L954 475M798 459L830 568M959 474L927 568M678 456Q671 540 706 554L792 571L820 632M794 463L810 578M1052 482L1069 651M813 660L760 669Q763 725 804 738L875 758M828 710L875 758M644 807Q735 872 814 820L861 790M632 691L485 691M513 502H628L636 637M586 503L597 633" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M289 76L284 444M339 55L330 441M397 51L394 242L423 320L414 436M296 209L470 205M287 250L484 247M285 306H422M283 356H486M282 413L474 411M300 450L302 560L321 783M278 476L84 479L88 742L99 824L439 833M307 544L247 549L252 813M184 542L237 546L301 517M121 540L171 545L161 608L162 817M90 695L288 696L413 714M217 478L216 542M304 560L462 556M375 715L387 827M286 734L438 735M1080 483L1308 471M1101 562H1300M1166 414L1186 616M1240 484L1259 752M1300 622H1350" fill="none" stroke="#90a981" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M289 76L284 444M339 55L330 441M397 51L394 242L423 320L414 436M296 209L470 205M287 250L484 247M285 306H422M283 356H486M282 413L474 411M300 450L302 560L321 783M278 476L84 479L88 742L99 824L439 833M307 544L247 549L252 813M184 542L237 546L301 517M121 540L171 545L161 608L162 817M90 695L288 696L413 714M217 478L216 542M304 560L462 556M375 715L387 827M286 734L438 735M1080 483L1308 471M1101 562H1300M1166 414L1186 616M1240 484L1259 752M1300 622H1350" fill="none" stroke="#f8f4ea" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M557 173L565 235M518 233L616 237M596 107H621M633 208H725M719 108V307M631 278H706M872 106V151M816 222H848M1042 305H975M680 488H787M738 458V546M690 530H792M821 489H939M945 497H1053M931 598L1059 599M982 543L993 646M944 700L961 794L1052 790M680 564L701 622L694 646M861 790Q938 774 985 804T1108 806M925 833Q973 761 1001 776L1057 826M674 406H817M856 420L865 458M830 403L947 407M279 571L265 702M233 732H296M425 465L420 550" fill="none" stroke="#90a981" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M557 173L565 235M518 233L616 237M596 107H621M633 208H725M719 108V307M631 278H706M872 106V151M816 222H848M1042 305H975M680 488H787M738 458V546M690 530H792M821 489H939M945 497H1053M931 598L1059 599M982 543L993 646M944 700L961 794L1052 790M680 564L701 622L694 646M861 790Q938 774 985 804T1108 806M925 833Q973 761 1001 776L1057 826M674 406H817M856 420L865 458M830 403L947 407M279 571L265 702M233 732H296M425 465L420 550" fill="none" stroke="#f8f4ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="486" y="165" width="28" height="10" rx="0" fill="#a89a86"/><rect x="486" y="166" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="479" y="238" width="28" height="10" rx="0" fill="#a89a86"/><rect x="479" y="239" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="475" y="302" width="28" height="10" rx="0" fill="#a89a86"/><rect x="475" y="303" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="471" y="354" width="28" height="10" rx="0" fill="#a89a86"/><rect x="471" y="355" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="465" y="437" width="28" height="10" rx="0" fill="#a89a86"/><rect x="465" y="438" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="442" y="730" width="28" height="10" rx="0" fill="#a89a86"/><rect x="442" y="731" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="728" y="648" width="28" height="10" rx="0" fill="#a89a86"/><rect x="728" y="649" width="28" height="8" rx="0" fill="#fff8e6"/><rect x="811" y="328" width="10" height="28" rx="0" fill="#a89a86"/><rect x="812" y="328" width="8" height="28" rx="0" fill="#fff8e6"/><rect x="942" y="337" width="10" height="28" rx="0" fill="#a89a86"/><rect x="943" y="337" width="8" height="28" rx="0" fill="#fff8e6"/><g transform="translate(884 653) matrix(1 0 0.32 1 0 0)"><ellipse cx="0" cy="0" rx="74" ry="97" fill="#97c676" stroke="#78925d" stroke-width="12"/><ellipse cx="0" cy="0" rx="74" ry="97" fill="#9bc978" stroke="#f8f4ea" stroke-width="10"/></g><ellipse cx="644" cy="637" rx="10" ry="10" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="1062" cy="483" rx="13" ry="13" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="876" cy="759" rx="9" ry="9" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="222" cy="547" rx="12" ry="12" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><ellipse cx="166" cy="762" rx="8" ry="8" fill="#8db972" stroke="#f8f4ea" stroke-width="5"/><g transform="translate(865 540) matrix(1 0 0.1 1 0 0)"><rect x="-35" y="-52" width="70" height="57" rx="2" fill="#e6dec7"/><path d="M-19 1a19 19 0 1 1 38 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16 1a16 16 0 1 1 32 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 1a13 13 0 1 1 26 0" fill="none" stroke="#fff9ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-4" rx="7" ry="6" fill="#75a153" stroke="#fff" stroke-width="1.5"/></g><g transform="translate(776 181) matrix(1 0 0.015 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g><g transform="translate(548 593) matrix(1 0 0.085 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g><g transform="translate(1319 743) scale(.68 .42) translate(-1319 -743)"><g transform="translate(1319 743) matrix(1 0 0.12 1 0 0)"><rect x="-37" y="-80" width="74" height="160" rx="37" fill="#dc786c"/><rect x="-35" y="-78" width="70" height="156" rx="35" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-33" y="-76" width="66" height="152" rx="33" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-31" y="-74" width="62" height="148" rx="31" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-29" y="-72" width="58" height="144" rx="29" stroke="#ffbfac" fill="none" stroke-width=".48"/><rect x="-26" y="-69" width="52" height="138" rx="26" fill="#7db868"/><rect x="-25" y="-50" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-40" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="-10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="0" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="10" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="20" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="30" width="50" height="5" rx="0" fill="#91c779"/><rect x="-25" y="40" width="50" height="5" rx="0" fill="#91c779"/><g stroke="#f3ffe7" stroke-width=".65" fill="none"><path d="M-24 -49H24V49H-24ZM-24 0H24M-12 -49V-36H12V-49M-12 49V36H12V49"/><circle r="8"/></g></g></g><rect x="753" y="391" width="60" height="33" rx="2" fill="#ce7968"/><rect x="755" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M756 394h11v26h-11zM755 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M761.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="769" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M770 394h11v26h-11zM769 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M775.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="783" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M784 394h11v26h-11zM783 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M789.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="797" y="393" width="13" height="28" rx="0" fill="#67b59b"/><path d="M798 394h11v26h-11zM797 407h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M803.5 399v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="729" y="264" width="74" height="33" rx="2" fill="#ce7968"/><rect x="731" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M732 267h11v26h-11zM731 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="737.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="745" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M746 267h11v26h-11zM745 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="751.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="759" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M760 267h11v26h-11zM759 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="765.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="773" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M774 267h11v26h-11zM773 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="779.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="787" y="266" width="13" height="28" rx="0" fill="#bf625b"/><path d="M788 267h11v26h-11zM787 280h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="793.5" cy="280" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="597" y="521" width="32" height="91" rx="2" fill="#ce7968"/><rect x="599" y="523" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 524h11v26h-11zM599 537h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="537" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="599" y="552" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 553h11v26h-11zM599 566h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="566" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="599" y="581" width="13" height="28" rx="0" fill="#bf625b"/><path d="M600 582h11v26h-11zM599 595h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="605.5" cy="595" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="523" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 524h11v26h-11zM613 537h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="537" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="552" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 553h11v26h-11zM613 566h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="566" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="613" y="581" width="13" height="28" rx="0" fill="#bf625b"/><path d="M614 582h11v26h-11zM613 595h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="619.5" cy="595" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="202" y="709" width="46" height="33" rx="2" fill="#ce7968"/><rect x="204" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M205 712h11v26h-11zM204 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M210.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="218" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M219 712h11v26h-11zM218 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M224.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="711" width="13" height="28" rx="0" fill="#67b59b"/><path d="M233 712h11v26h-11zM232 725h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M238.5 717v16" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><rect x="1272" y="650" width="46" height="33" rx="2" fill="#ce7968"/><rect x="1274" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1275 653h11v26h-11zM1274 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1280.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="1288" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1289 653h11v26h-11zM1288 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1294.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="1302" y="652" width="13" height="28" rx="0" fill="#bf625b"/><path d="M1303 653h11v26h-11zM1302 666h13" fill="none" stroke="#fee4c7" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="1308.5" cy="666" rx="2.7" ry="2.7" fill="none" stroke="#fee4c7" stroke-width="0.55"/><rect x="354" y="565" width="91" height="140" rx="2" fill="#799f5f"/><path d="M363 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M372 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M381 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M399 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M408 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M417 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M426 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M435 568v131" fill="none" stroke="#88af69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="500" y="761" width="47" height="41" rx="2" fill="#6abbdd"/><path d="M502 766h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 771h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 776h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 781h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 786h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 791h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M502 796h42" fill="none" stroke="#d9fbff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="models"></g><g id="routeLayer" pointer-events="none" aria-hidden="true"></g></svg></div>
+<div id="roadInfo" hidden><div><b id="roadName"></b><span id="roadTime"></span></div><button class="route3d" type="button" onclick="openCampus()">三维路线</button><button aria-label="关闭路线" onclick="dropRoute()">×</button><p id="roadSteps"></p><small>模型估算 · 楼旁参考点，请按现场标识通行</small></div>
+<div id="mapKey" hidden><span><i></i>可用较多</span><span><i></i>余量少</span><span><i></i>暂无</span></div>
+<button type="button" id="liteMode" aria-pressed="false" onclick="setLite(!lite)" title="精简地图，减少绘制和模型加载">轻量</button><div class="view"><button id="area" onclick="dropRoute()">教学区</button><button id="all" onclick="overview()">全校</button></div>
 <div class="tools"><button class="mode" id="toggle" onclick="toggleView()">立体</button><button aria-label="向左旋转" onclick="turn(-15)">↶</button><button id="north" aria-label="正北朝上" onclick="changeCamera(-scene.north,raised)"><span style="display:inline-block;font-size:15px;color:#ba4935">▲</span><small>北</small></button><button aria-label="向右旋转" onclick="turn(15)">↷</button></div>
 <footer><button onclick="zoom(1.3)" aria-label="放大">＋</button><button onclick="zoom(1/1.3)" aria-label="缩小">−</button></footer>
 <a class="maplink" href="https://lwh.shnu.edu.cn/a4/95/c17257a435349/page.htm" target="_blank" rel="noopener noreferrer">非官方示意图 · 校方原图 ↗</a>
@@ -374,19 +544,20 @@ aside>details summary{padding:12px 0;font-size:13px}
 <div id="mobileTabs" role="group" aria-label="切换主视图">
 <button id="goList" aria-pressed="true" onclick="mobileView(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7 14h3m4 0h3M7 17h3"/></svg>找教室</button>
 <button id="goMap" aria-pressed="false" onclick="mobileView(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>校园地图</button></div>
-<dialog id="signalDialog" aria-labelledby="signalTitle">
+<dialog id="walkPlan" aria-labelledby="walkTarget"><div class="bar"><h2 id="walkTarget">查看路线</h2><button aria-label="关闭起点选择" onclick="$('#walkPlan').close()">×</button></div>
+<div class="scroll"><label>从哪里出发<select id="walkFrom" onchange="$('#confirmOrigin').disabled=!this.value"></select></label><p>选择起点后也会按步行时间调整推荐。路线连接楼旁参考点，未核实每扇门和临时通行情况，请按校内路牌走。</p><button class="active" id="confirmOrigin" onclick="walkGo()">在地图中查看</button></div></dialog><dialog id="signalDialog" aria-labelledby="signalTitle">
 <div class="bar"><h2 id="signalTitle">反馈当前情况</h2><button aria-label="关闭反馈" onclick="$('#signalDialog').close()">×</button></div>
 <form id="signalForm" class="scroll">
 <p id="signalWhere"></p>
-<div class="choices"><label><input type="radio" name="kind" value="busy" required>临时占用</label><label><input type="radio" name="kind" value="locked" required>教室锁门</label></div>
-<p id="signalInfo">请只反馈现场看到的情况。每条反馈 30 分钟内有效，两个不同浏览器的反馈一致后，这间教室会暂时退出推荐。课程表不受影响。</p>
-<p id="signalPrivacy">无需登录。浏览器用随机标识防止重复提交，服务端只保存标识和网络地址的摘要，不公开个人信息。</p>
+<div class="choices"><label><input type="radio" name="kind" value="busy" required>临时占用</label><label><input type="radio" name="kind" value="locked" required>教室锁门</label><label><input type="radio" name="kind" value="clear" required>现场空闲</label></div>
+<p id="signalInfo">只反馈亲眼所见，最长有效 30 分钟，到下次上课或闭楼时提前失效。两个浏览器的反馈一致后标记为多人反馈。占用和锁门提示优先，反馈不会修改课表。</p>
+<p id="signalPrivacy">无需登录。浏览器用随机标识防止重复提交，服务端保存标识和网络地址的摘要以限制频率，不公开个人信息。</p>
 <div id="signalError" role="alert"></div>
 <button class="active" id="signalSubmit">确认反馈</button>
 </form></dialog><dialog id="login">
 <form id="loginForm">
 <div class="bar"><h2>管理员登录</h2><button type="button" aria-label="关闭登录" onclick="$('#login').close()">×</button></div>
-<div class="scroll"><label>共用管理密码<input type="password" id="password" autocomplete="current-password" maxlength="128" required></label>
+<div class="scroll"><label>共用管理密码<input type="password" id="password" autocomplete="current-password" maxlength="128" required></label><label class="aliasField">操作代号（选填）<input id="alias" autocomplete="off" maxlength="12" placeholder="如 四教值班，不填则自动分配"></label>
 <p>仅维护课表时需要登录。登录有效期为 30 分钟，使用后请退出。</p>
 <p id="loginError" role="alert"></p><button class="active" id="enter">登录并管理课表</button></div>
 </form></dialog>
@@ -394,14 +565,80 @@ aside>details summary{padding:12px 0;font-size:13px}
 <div class="bar"><h2 id="adminTitle">上传课表</h2><button aria-label="关闭" onclick="closeAdmin()">×</button></div>
 <div class="scroll">
 <div id="storage"></div>
-<div class="settings">
+<details id="configDetails"><summary>学期与每日开放时间</summary><div class="settings">
 <label>第一周周一<input type="date" id="monday" required></label>
 <label>教学周数<input id="count" type="number" min="1" max="30" value="18"></label>
 <label>查询开始<input type="time" id="openTime" value="08:00"></label>
 <label>查询结束<input type="time" id="closeTime" value="22:00"></label>
 </div>
-<p>以上时间为每日查询范围，请按校历和实际开放情况填写。修改设置会影响所有已录入教室。</p>
-<div class="switches"><button id="sheetTab" onclick="tab('sheet')">批量导入</button><button id="photoTab" onclick="tab('photo')">照片识别</button><button id="savedTab" onclick="tab('saved')">已存课表</button><button id="historyTab" onclick="tab('history')">备份恢复</button></div>
+<p>以上时间为每日查询范围，请按校历和实际开放情况填写。修改设置会影响所有已录入教室。</p></details>
+<div class="switches" id="managerNav" aria-label="管理功能">
+<button id="dashTab" onclick="tab('dash')">数据概览</button>
+<button id="sheetTab" onclick="tab('sheet')">批量导入</button>
+<button id="batchTab" onclick="tab('batch')">多图审核 <span id="remainingCount"></span></button>
+<button id="photoTab" onclick="tab('photo')">单张录入</button>
+<button id="rosterTab" onclick="tab('roster')">教室清单</button>
+<button id="calendarTab" onclick="tab('calendar')">调休与占用</button>
+<button id="savedTab" onclick="tab('saved')">已存课表</button>
+<button id="historyTab" onclick="tab('history')">备份恢复</button>
+</div>
+<div id="draftNote" hidden></div>
+<div id="dash" hidden>
+<div class="versionTitle"><h3>教学区概览</h3><button class="link" onclick="fetchDashboard()">刷新数据</button></div>
+<div id="quickData" class="metricGrid"></div>
+<div id="statsStatus" role="status"></div><div id="serverData"></div>
+<div class="versionTitle"><h3>采集进度</h3><button class="link" onclick="tab('roster')">编辑清单 ›</button></div>
+<div id="progressHalls"></div>
+<div id="qualityList"></div>
+<div class="versionTitle"><h3>近期修改</h3><button class="link" onclick="tab('history')">恢复版本 ›</button></div>
+<div id="changeLog"></div>
+<div class="manageCard"><div class="versionTitle"><h3>管理会话</h3><small id="sessionCount"></small></div>
+<p>共用密码持有人权限相同。操作代号为自行填写，不能验证身份。若发现异常，可在此退出其他设备的管理会话。</p>
+<details><summary>退出其他会话</summary><p>其他设备未提交的修改可能丢失。本机当前会话会保留。</p><button id="endSessions" onclick="endOthers()">确认退出其他会话</button></details></div>
+</div>
+<div id="roster" hidden>
+<h3>教室清单与设施</h3>
+<p>把计划采集的教室列进清单。没有课表的教室默认待采集，除非你明确核实整学期无课。设施留空即未核实。清单和已存时段分别维护。</p>
+<div class="manageCard">
+<div class="formGrid three"><label>教学楼<select id="rHall"></select></label><label>教室号<input id="rRoom" maxlength="20" placeholder="如 A102"></label><label>楼层<input id="rFloor" type="number" min="1" max="40" placeholder="可留空"></label>
+<label>插座<select id="rPower"></select></label><label>空调<select id="rAc"></select></label>
+<label>课表状态<select id="rState"><option value="auto">按已录入时段</option><option value="partial">资料不全，暂不推荐</option><option value="empty">已核实整学期无课</option><option value="closed">暂停开放</option></select></label></div>
+<div class="buttonRow"><button class="active" id="upsertRoom" onclick="putRoom()">加入或更新草稿</button><button onclick="seedRooms()">从已存课表补齐清单</button></div>
+<details class="subBox"><summary>批量粘贴教室或导入 CSV</summary>
+<p>可只粘贴本楼的教室号，每行一间。也可使用下面的清单模板。未填写的设施保持原值，输入「未知」可清除原值。清单导入只更新列出的房间。</p>
+<div class="buttonRow"><button onclick="rosterSample()">下载清单模板</button><label class="fileButton">选择清单 CSV<input id="inventoryUpload" type="file" accept=".csv,text/csv" onchange="readInventory(this)"></label></div>
+<textarea id="rosterText" rows="4" aria-label="教室清单内容" placeholder="A101&#10;A102&#10;A103"></textarea>
+<button onclick="stageInventory()">合入清单草稿</button></details>
+</div>
+<div class="versionTitle"><h3>清单草稿</h3><button class="link" onclick="exportInventory()">导出清单</button></div>
+<div class="buttonRow"><input id="findInventory" type="search" aria-label="搜索清单" placeholder="按楼栋、教室号筛选" oninput="renderRoster()"><label class="checkTag"><input id="missingOnly" type="checkbox" onchange="renderRoster()">只看待采集</label></div>
+<div id="rosterRows"></div>
+</div>
+<div id="calendar" hidden>
+<h3>特殊日期与临时占用</h3>
+<p>按学校通知核对日期。补课按所选来源日的原始课表计算，包含来源日的周次与单双周。来源日不自动停课。全校安排可以叠加临时占用。</p>
+<div class="manageCard">
+<div class="formGrid"><label>生效日期<input type="date" id="cDate"></label><label>截至日期（含）<input type="date" id="cEnd"></label>
+<label>安排方式<select id="cMode" onchange="calendarFields()"><option value="closed">全天暂停开放</option><option value="swap">改按另一天上课</option><option value="study">停课，自习开放</option><option value="block">指定时段占用</option></select></label>
+<label>事由<select id="cReason"></select></label>
+<label id="sourceField" hidden>课程来源日<input type="date" id="cSource"></label></div>
+<div class="formGrid" id="cBlock" hidden><label>范围<select id="cHall" onchange="calendarFields()"></select></label><label>教室号（留空为整栋）<input id="cRoom" maxlength="20"></label><label>开始<input type="time" id="cStart" value="08:00"></label><label>结束<input type="time" id="cFinish" value="09:30"></label></div>
+<p id="calendarHelp"></p><button class="active" onclick="putRule()">添加到安排草稿</button>
+</div><div id="calendarRows"></div>
+</div><div id="batch" hidden>
+<h3>多张课表集中审核</h3>
+<p>每张图对应一间教室，建议命名为“四教 A102.jpg”。原图和识别文字仅在当前浏览器处理。最多 30 张，合计 120 MB。首次识别逐行文字时需加载组件。</p>
+<div class="manageCard">
+<div class="formGrid"><label>默认教学楼<select id="batchHall"></select></label><label>新照片排版<select id="batchMode" onchange="batchFields()"><option value="lines">逐行文字</option><option value="grid">等宽等高网格表</option></select></label></div>
+<div id="batchGridFields" class="formGrid" hidden><label>星期列数<select id="batchCols"><option value="5">周一至周五</option><option value="7">周一至周日</option></select></label><label>时间行数<select id="batchLines"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div>
+<p id="batchHint">可从文件名或图中文字提取楼栋和教室号。楼栋缺失时请核对默认值。</p>
+<label class="fileButton" id="batchAdd">选择多张照片<input id="batchFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="选择多张课表照片" onchange="queuePhotos(this)"></label>
+<div class="buttonRow"><button id="runQueue" class="active" onclick="runQueue()" disabled>开始批量识别</button><button id="stopQueue" onclick="haltQueue()" hidden>停止识别</button><button id="removeQueue" onclick="clearQueue(true)" hidden>清空队列</button></div>
+<p id="batchStatus" role="status">尚未选择照片</p><progress id="queueProgress" max="100" hidden></progress>
+</div>
+<div id="queueSummary"></div><div id="reviewCards"></div>
+<div class="manageCard" id="batchOptions" hidden><label>已存教室的处理方式<select id="batchSaveMode"><option value="append">保留原有时段，合并新记录</option><option value="replace">替换所选教室的完整课表</option></select></label><p>只发布已核对的记录。请逐张确认或移除不需要的照片，再预览全部修改。</p></div>
+</div>
 <div id="sheet">
 <div class="drop"><b>选择 Excel 或 CSV 课表</b><p>使用 .xlsx 的第一张表或 UTF-8 CSV，文件不超过 5 MB。每行填写一段占用时间。</p>
 <input id="file" type="file" accept=".xlsx,.csv" onchange="readSheet(this)">
@@ -439,10 +676,10 @@ aside>details summary{padding:12px 0;font-size:13px}
 <p>下方填写这间教室的全部占用时段，保存后会替换该教室的旧记录。常用时段参考<a href="https://jwc.shnu.edu.cn/17016/list.htm" target="_blank" rel="noopener noreferrer">教务处作息安排</a>，其他时段可直接修改时间。</p>
 <div id="entries"></div><button onclick="addEntry()">＋ 添加占用时段</button>
 </div>
-<div id="saved" hidden></div><div id="history" hidden>
+<div id="saved" hidden></div><div id="history" hidden><p class="restoreTip">恢复会替换全部课表、教室清单和特殊日期。请先下载当前版本，并留意较早备份可能没有新字段。</p>
 <div class="backupCard">
 <h3>整份课表备份</h3>
-<p>包含教学周、查询时间和所有教室。备份文件没有登录信息、照片或现场反馈。</p>
+<p>包含教学周、查询时间、全部课表、教室清单和特殊日期。备份文件没有登录信息、照片或现场反馈。</p>
 <div class="backupTools"><button id="exportBackup" type="button" onclick="exportAll()">下载完整备份</button>
 <label class="fileButton">从文件恢复<input id="restoreInput" aria-label="选择 JSON 备份" type="file" accept=".json,application/json" onchange="readBackup(this)"></label></div>
 </div>
@@ -507,43 +744,182 @@ function scheduleEngine(){
   const start=minute(a.start),end=minute(a.end)
   check(end>start,'课程结束时间须晚于开始时间')
   const w=String(a.weeks).trim()
+  check(w.length<=180,'周次过长')
   weeks(w,count)
   return {hall:h,room:r,day:d,start:clock(start),end:clock(end),weeks:w.replace(/\s/g,'')}
  }
+ // Room records are explicit. A missing timetable must never become a free day.
+ function roomId(hall,room){
+  const r=normalize({hall,room,day:1,start:'00:00',end:'00:01',weeks:'1'},1)
+  return {hall:r.hall,room:r.room}
+ }
+ const roomKey=r=>r.hall+':'+r.room
+ const reasons={holiday:'节假日',exam:'考试',repair:'维修',event:'临时活动',change:'调课',other:'临时安排'}
+ function catalog(input){
+  check(Array.isArray(input)&&input.length<=3000,'教室清单须为 3000 间以内')
+  const keys=new Set()
+  return input.map((item,i)=>{
+   try{
+    const id=roomId(item.hall,item.room),k=roomKey(id)
+    check(!keys.has(k),'同一教室在清单中重复');keys.add(k)
+    const floor=item.floor??null, state=item.state??'auto'
+    check(floor===null||Number.isInteger(floor)&&floor>=1&&floor<=40,'楼层须为 1 至 40 或留空')
+    check(['auto','empty','partial','closed'].includes(state),'教室状态无效')
+    const r={...id,floor,state}
+    for(const f of ['power','ac']){
+     const v=item[f]??null
+     check(v===null||typeof v==='boolean','设施请选择有、无或未核实')
+     r[f]=v
+    }
+    return r
+   }catch(e){throw Error('清单第 '+(i+1)+' 间 · '+e.message)}
+  })
+ }
+ function calendar(input,cfg){
+  check(Array.isArray(input)&&input.length<=1000,'单学期最多 1000 条特殊安排')
+  const start=iso(cfg.monday),end=start+7*cfg.count,seen=new Set(),dayRules=new Set()
+  return input.map((r,i)=>{
+   try{
+    const {date,mode}=r,reason=r.reason??'other',d=iso(date)
+    check(typeof reason==='string','安排事由格式错误')
+    check(d>=start-7&&d<end+7,'日期须在本学期或前后 7 天内')
+    check(['closed','study','swap','block'].includes(mode)&&Object.hasOwn(reasons,reason),'未知安排或事由')
+    const item={date,mode,reason}
+    if(mode==='swap'){
+     const base=iso(r.source)
+     check(d!==base&&base>=start&&base<end,'调课来源须为学期内的另一天')
+     item.source=r.source
+    }
+    if(mode==='block'){
+     check(r.hall==null||typeof r.hall==='number'||typeof r.hall==='string'&&/^[0-5]$/.test(r.hall),'请选择有效的楼栋')
+     check(r.room==null||typeof r.room==='string'||Number.isInteger(r.room),'请填写有效教室号')
+     const hall=Number(r.hall??0)
+     check(Number.isInteger(hall)&&hall>=0&&hall<=5,'请选择有效的楼栋')
+     check(!r.room||hall,'请先选择教学楼')
+     item.hall=hall;item.room=r.room?roomId(hall,r.room).room:''
+     const a=minute(r.start),b=minute(r.end)
+     check(a<b,'占用结束时间须晚于开始时间')
+     item.start=clock(a);item.end=clock(b)
+    }else{
+     check(!dayRules.has(date),'同一天只能设置一条全校安排')
+     dayRules.add(date)
+    }
+    const key=JSON.stringify(item)
+    check(!seen.has(key),'重复安排');seen.add(key)
+    return item
+   }catch(e){throw Error('特殊安排第 '+(i+1)+' 条 · '+e.message)}
+  }).sort((a,b)=>a.date.localeCompare(b.date))
+ }
  function validate(data){
-  let cfg=config(data)
+  const cfg=config(data)
   check(Array.isArray(data.rows)&&data.rows.length<=10000,'每次最多保存 10000 条记录')
-  let seen=new Set(),rows=[]
+  const seen=new Set(),rows=[]
   data.rows.forEach((row,i)=>{
    try{
-    const clean=normalize(row,cfg.count),key=JSON.stringify(clean)
+    const clean=normalize(row,cfg.count),key=[roomKey(clean),clean.day,clean.start,clean.end,weeks(clean.weeks,cfg.count).join('.')].join('/')
     if(!seen.has(key)){seen.add(key);rows.push(clean)}
    }catch(e){throw Error('第 '+(i+1)+' 条记录 · '+e.message)}
   })
-  return {...cfg,rows}
+  const result={...cfg,rows}
+  const used=new Set(rows.map(roomKey))
+  if(data.rooms!==undefined){
+   result.rooms=catalog(data.rooms)
+   for(const r of result.rooms)check(r.state!=='empty'||!used.has(roomKey(r)),halls[r.hall-1]+' '+r.room+' 已有占用时段，请把清单状态改为「按已录入时段」')
+  }
+  if(data.calendar!==undefined){
+   result.calendar=calendar(data.calendar,cfg)
+   const known=new Set([...used,...(result.rooms||[]).map(roomKey)])
+   for(const r of result.calendar)if(r.mode==='block'&&r.room)check(known.has(roomKey(r)),r.date+' 的临时占用涉及未录入教室 '+r.room+'，请加入清单或移除该占用')
+  }
+  return result
+ }
+ function coverage(data){
+  const seen=new Set((data?.rows||[]).map(roomKey)),roster=data?.rooms||[],known=new Set(roster.map(roomKey))
+  const listed=roster.filter(r=>r.state!=='closed')
+  const missing=listed.filter(r=>r.state==='partial'||r.state!=='empty'&&!seen.has(roomKey(r)))
+  const unlisted=[...seen].filter(k=>!known.has(k))
+  return {total:listed.length,covered:listed.length-missing.length,missing,unlisted,closed:roster.length-listed.length,scheduled:seen.size}
+ }
+ function dayInfo(data,date){
+  const actual=iso(date)-iso(data.monday),rules=(data.calendar||[]).filter(a=>a.date===date)
+  const rule=rules.find(a=>a.mode!=='block')
+  const offset=rule?.mode==='swap'?iso(rule.source)-iso(data.monday):actual
+  const inTerm=offset>=0&&offset<data.count*7
+  const week=Math.floor(offset/7)+1,day=(offset%7+7)%7+1
+  const blocks=rules.filter(a=>a.mode==='block')
+  const mainLabel=rule?reasons[rule.reason]+' · '+(rule.mode==='closed'?'全天暂停开放':rule.mode==='study'?'停课，自习开放':'按 '+rule.source+'（第 '+week+' 周'+days[day-1]+'）上课'):''
+  const label=[mainLabel,rule?.mode!=='closed'&&blocks.length?'当天有 '+blocks.length+' 条临时占用':''].filter(Boolean).join(' · ')
+  return {week,day,rule,blocks,label,active:inTerm||rule?.mode==='study',closed:rule?.mode==='closed'}
  }
  function query(data,date,time,duration){
-  let groups=halls.map(()=>new Map())
-  if(!data)return {groups,week:0,message:'还没有课表'}
-  let offset=iso(date)-iso(data.monday),week=Math.floor(offset/7)+1
-  const now=minute(time),close=minute(data.close)
-  const message=week<1||week>data.count?'所选日期不在已录入学期内':now<minute(data.open)||now>=close?'超出查询范围 '+data.open+' – '+data.close:''
-  for(let r of data.rows){
-   const g=groups[r.hall-1]
-   if(!g.has(r.room))g.set(r.room,{room:r.room,end:close,busy:false,slots:[]})
-   if(message||offset%7+1!==r.day||!weeks(r.weeks,data.count).includes(week))continue
-   let item=g.get(r.room),a=minute(r.start),b=minute(r.end)
-   item.slots.push([a,b])
-   if(a<=now&&now<b)item.busy=true
-   if(a>now)item.end=Math.min(item.end,a)
+  const groups=halls.map(()=>new Map())
+  if(!data)return {groups,week:0,message:'还没有课表',active:false,label:''}
+  const info=dayInfo(data,date),{week,day,rule,blocks,active,closed}=info
+  const now=minute(time),open=minute(data.open),close=minute(data.close)
+  const message=closed?'当天暂停开放':!active?'所选日期不在已录入学期内':now<open||now>=close?'超出查询范围 '+data.open+' – '+data.close:''
+  function ensure(r){
+   const group=groups[r.hall-1]
+   if(!group.has(r.room))group.set(r.room,{room:r.room,hall:r.hall,end:close,busy:false,slots:[],special:[],hasRows:false})
+   return group.get(r.room)
   }
-  for(const group of groups)for(const room of group.values()){
-   room.available=!message&&!room.busy&&room.end-now>=duration
-   room.slots.sort((a,b)=>a[0]-b[0])
+  for(const meta of data.rooms||[])ensure(meta).meta=meta
+  const occurs=new Map(),study=closed||!active||rule?.mode==='study'
+  for(const r of data.rows){
+   const room=ensure(r);room.hasRows=true
+   if(study||day!==r.day)continue
+   if(!occurs.has(r.weeks))occurs.set(r.weeks,weeks(r.weeks,data.count).includes(week))
+   if(occurs.get(r.weeks))room.slots.push([minute(r.start),minute(r.end)])
   }
-  return {groups,week,message}
+  const byTarget=new Map()
+  for(const b of blocks){
+   const key=b.hall+'/'+(b.room||'')
+   if(!byTarget.has(key))byTarget.set(key,[])
+   byTarget.get(key).push([b,[minute(b.start),minute(b.end)]])
+  }
+  for(const group of groups)for(const r of group.values()){
+   const state=r.meta?.state||'auto'
+   r.unknown=state==='partial'||(!r.hasRows&&state!=='empty'&&state!=='closed')
+   r.closed=closed||state==='closed'
+   if(blocks.length)for(const key of ['0/',r.hall+'/',r.hall+'/'+r.room])for(const [b,slot] of byTarget.get(key)||[]){
+    r.special.push(b);r.slots.push(slot)
+   }
+   if(r.closed)r.slots=[[open,close]]
+   r.slots.sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+   for(const [a,b] of r.slots){
+    if(a<=now&&now<b)r.busy=true
+    if(a>now)r.end=Math.min(r.end,a)
+   }
+   r.available=!message&&!r.unknown&&!r.closed&&!r.busy&&r.end-now>=duration
+  }
+  return {groups,message,...info}
  }
- return {validate,normalize,query,halls,days,config,minute,clock,weeks,iso,check}
+ // Sweep each room/day through per-week end times. Overlaps on different weeks are legitimate.
+ function scanRows(raw,cfg){
+  const groups=new Map(),warnings=[],same=new Set()
+  let duplicates=0,overlaps=0,outside=0
+  const note=(kind,row,i,more='')=>{
+   if(warnings.length<25)warnings.push({kind,i,row,more})
+  }
+  raw.forEach((a,i)=>{
+   const r=normalize(a,cfg.count),w=weeks(r.weeks,cfg.count),key=roomKey(r)+'/'+r.day
+   const signature=[key,r.start,r.end,w.join('.')].join('/')
+   if(same.has(signature)){duplicates++;note('时段重复',r,i);return}
+   same.add(signature)
+   if(r.start<cfg.open||r.end>cfg.close){outside++;note('超出查询时段',r,i)}
+   if(!groups.has(key))groups.set(key,[])
+   groups.get(key).push({r,w,i})
+  })
+  for(const group of groups.values()){
+   const last=[]
+   for(const {r,w,i} of group.sort((a,b)=>a.r.start.localeCompare(b.r.start))){
+    const hit=w.find(n=>last[n]?.end>r.start)
+    if(hit){overlaps++;note('占用重叠',r,i,'第 '+hit+' 周，与第 '+(last[hit].i+1)+' 行重叠')}
+    for(const n of w)if(!last[n]||last[n].end<r.end)last[n]={end:r.end,i}
+   }
+  }
+  return {duplicates,overlaps,outside,warnings}
+ }
+ return {validate,normalize,query,halls,days,config,minute,clock,weeks,iso,check,roomId,roomKey,reasons,dayInfo,coverage,scanRows,catalog,calendar}
 }
 if(typeof module!=='undefined')module.exports=scheduleEngine()
 
@@ -718,7 +1094,7 @@ async function api(path,options={}){
    if(!$('#login').open)throw Error('已取消登录')
    if(fresh.rev<doc.rev)throw Error('课表正在同步，请稍后再试。')
    if(doc.rev!==fresh.rev)reports=[];doc=fresh;remember(doc)
-   if(fresh.data?.rows.length&&demo){demo=false;live=true;now();selected=-1}
+   if(fresh.data?.rows.length&&demo){userMode();demo=false;live=true;now();selected=-1}
    render();draw()
    $('#warning').textContent=''
   }finally{button.textContent=label;checkingAdmin=false}
@@ -732,6 +1108,7 @@ function openOnlineManager(){
  if(checkingAdmin||readonly||!window.isSecureContext)return
  openManager()
 }
+const clientVersion=3
 let reports=[], signalTarget=null, syncing=false, liveBase='', lastSync=0, skew=0, lastFlags=''
 const signalKey=(h,r)=>h+'/'+r
 const signalClock=()=>Date.now()+skew
@@ -739,57 +1116,401 @@ function atPresent(){
  const now=chinaNow()
  return $('#date').value===now.slice(0,10)&&$('#time').value===now.slice(11,16)
 }
-function currentFlags(){
- if(readonly||(!demo&&(!atPresent()||Date.now()-lastSync>150000)))return new Map()
- const a=demo?[{hall:1,room:'306',kind:'busy',count:1,expires:Infinity,until:Infinity}]:reports
- const active=new Map()
- for(const r of a){
-  if(r.expires<=signalClock())continue
-  const confirmed=r.count>=2&&r.until>signalClock()
-  const key=signalKey(r.hall,r.room)
-  if(!active.has(key)||confirmed)active.set(key,{...r,confirmed})
+// Connected centerlines from the user-supplied SHNU camp plan; first pair in metres, second in the custom SVG plan.
+// Endpoints are approach points, not surveyed doors. No GPS, external tiles, or routing service.
+function createWalkingPlan(){
+ const nodes={
+  library:[241,-69,829,539,'图书馆西侧'],libRoad:[241,-91,833,560],westLawn:[228,-94,813,565,'草坪西北角'],
+  westCurve:[214,-158,805,615],southWest:[215,-186,807,639],swbend:[230,-232,830,708],westGate:[267,-259,865,742],
+  south:[267,-405,871,835,'南门内侧'],southBend:[267,-350,872,795],
+  libGate:[286,-88,872,554],eastLawn:[344,-96,925,568,'草坪东北角'],southEast:[380,-130,953,607],eastCourt:[396,-197,965,655],
+  field:[0,-178,641,622,'南区操场东侧'],circle:[11,-185,653,636],lakeBridge:[146,-186,741,654,'行政楼北桥'],
+  fieldRd:[0,-48,641,506],round:[0,27,644,446,'操场东路口'],water:[-17,33,627,446],canal:[-181,34,479,442,'学海路桥'],
+  dorm:[-308,36,346,441,'西区宿舍路口'],west:[-243,36,416,441],service:[-243,112,419,356],
+  eat:[-202,141,463,354,'玉兰苑附近'],upper:[-108,150,551,354],moon:[-33,146,615,354],moonRd:[-17,129,630,370],
+  tennisW:[73,116,684,388],tennisE:[142,116,749,390],tennis:[232,117,816,393,'网球场东侧'],
+  fourN:[68,27,686,455],fourJ:[73,27,689,455],fourE:[162,27,786,462,'四教东路口'],
+  junction:[230,27,822,467,'学海路中段'],libN:[263,32,850,469],libN2:[282,35,868,471],libN3:[314,30,894,473],
+  libNE:[345,26,916,474],clinic:[403,25,954,475,'校医院东路口'],east:[508,22,1052,482],gate:[530,22,1067,483,'东门内侧'],
+  clinicS:[395,-2,945,492],fiveWest:[384,-23,938,510],fiveMid:[402,-21,952,511],fiveEast:[506,-22,1057,512],
+  bridgeA:[232,153,816,342,'北操场南桥'],bridgeB:[404,158,947,351,'校医院东桥'],
+  pitch:[233,181,815,326],eastPitch:[404,183,947,334],thirdS:[302,181,876,330],treeS:[368,181,930,337],
+  westLane:[233,261,818,263],treeMid:[368,262,930,266],clinicN:[403,262,975,267],track:[232,297,816,220,'北区操场东侧'],
+  court:[236,307,816,204],court2:[268,309,848,204],court3:[313,309,875,205],treeN:[368,309,930,205],
+  trees:[368,353,930,183],treeEnd:[356,383,930,157],walkN:[267,341,847,180],walkN2:[267,373,846,161],walkNE:[359,373,926,158],
+  '1':[309,373,891,180,'一教南侧'], '2':[313,317,877,222,'二教南侧'], '3':[302,200,873,315,'三教南侧'],
+  '4':[68,9,687,466,'四教北侧'], '5':[422,-20,971,515,'五教北侧']
  }
- return active
+ const links=[
+  'dorm west canal water round fourN fourJ fourE junction libN libN2 libN3 libNE clinic east gate',
+  'west service eat upper moon moonRd water','moonRd tennisW tennisE tennis','fourJ tennisW',
+  'fourN 4','fourE westLawn libRoad libGate eastLawn','library libRoad','westLawn westCurve southWest swbend westGate southBend south',
+  'round fieldRd field circle lakeBridge southWest','eastLawn southEast eastCourt','eastLawn fiveWest clinicS clinic',
+  'fiveWest fiveMid 5 fiveEast east','junction tennis bridgeA pitch westLane track court court2 court3 treeN',
+  'clinic bridgeB eastPitch clinicN','pitch thirdS treeS eastPitch','thirdS 3','westLane treeMid clinicN',
+  'treeS treeMid treeN trees treeEnd','court2 walkN walkN2 1','treeEnd walkNE 1','court3 2'
+ ]
+ // Couple each segment's measured length to its visual counterpart. Route selection is independent of map zoom.
+ const graph=new Map(Object.keys(nodes).map(k=>[k,[]]))
+ for(const chain of links){
+  const seq=chain.split(' ')
+  for(let i=1;i<seq.length;i++){
+   const a=seq[i-1],b=seq[i],p=nodes[a],q=nodes[b],len=Math.hypot(p[0]-q[0],p[1]-q[1])
+   graph.get(a).push([b,len]);graph.get(b).push([a,len])
+  }
+ }
+ const starts=['library','dorm','eat','gate','south','field','track','1','2','3','4','5']
+ const cache=new Map()
+ function route(start,dest){
+  start=String(start);dest=String(dest)
+  if(!starts.includes(start)||!['1','2','3','4','5'].includes(dest))return null
+  if(cache.has(start+':'+dest))return cache.get(start+':'+dest)
+  const left=new Set(graph.keys()),dist=new Map([[start,0]]),prev=new Map()
+  while(left.size){
+   let cur,closest=Infinity
+   for(const q of left)if(dist.get(q)<closest){cur=q;closest=dist.get(q)}
+   if(!cur||cur===dest)break
+   left.delete(cur)
+   for(const [id,w] of graph.get(cur)){
+    const d=closest+w
+    if(d<(dist.get(id)??Infinity)){dist.set(id,d);prev.set(id,cur)}
+   }
+  }
+  if(!dist.has(dest))return null
+  const ids=[dest]
+  while(ids[0]!==start)ids.unshift(prev.get(ids[0]))
+  const pts=ids.map(id=>nodes[id])
+  const meters=Math.round(dist.get(dest)/10)*10,minutes=Math.ceil(dist.get(dest)/72)
+  const result={start,dest,meters,minutes,via:pts.map(p=>p[4]).filter(Boolean),svg:pts.map(p=>p.slice(2,4)),world:pts.map(p=>p.slice(0,2))}
+  cache.set(start+':'+dest,result);return result
+ }
+ return {route,starts,nodes}
 }
-function flagText(row){
- const f=row.signal
- if(!f)return ''
- const kind=f.kind==='locked'?'锁门':'临时占用'
- const time=demo?'示例':new Date((f.confirmed?f.until:f.expires)+28800000).toISOString().slice(11,16)+' 前有效'
- return '<span class="flag'+(f.confirmed?' confirmed':'')+'">'+(f.confirmed?'多条反馈一致':'有反馈，待核实')+' · '+kind+' · '+time+'</span>'
+if(typeof module!=='undefined')module.exports=createWalkingPlan()
+function studyDecisions(){
+ function assess(input,now){
+  const groups=new Map(),out=new Map()
+  for(const r of input){
+   if(!['clear','busy','locked'].includes(r.kind)||r.expires<=now||!Number.isSafeInteger(r.hall)||typeof r.room!=='string')continue
+   const key=r.hall+'/'+r.room
+   if(!groups.has(key))groups.set(key,[])
+   groups.get(key).push({...r,consensus:r.count>=2&&r.until>now})
+  }
+  for(const [key,rows] of groups){
+   const bad=rows.filter(r=>r.kind!=='clear')
+   const good=rows.find(r=>r.kind==='clear')
+   const negative=bad.sort((a,b)=>Number(b.consensus)-Number(a.consensus)||(b.created||0)-(a.created||0))[0]
+   const winner=negative||good
+   out.set(key,{...winner,confirmed:!!negative?.consensus,clear:!negative&&!!good?.consensus,conflict:!!negative&&!!good})
+  }
+  return out
+ }
+ function level(r){
+  if(r.meta?.floor)return {label:r.meta.floor+' 层',value:String(r.meta.floor),inferred:false}
+  const m=String(r.room).match(/^[A-Z-]*(\d{1,2})\d{2}[A-Z]?$/)
+  if(m&&+m[1]>=1&&+m[1]<=20)return {label:+m[1]+' 层',value:String(+m[1]),inferred:true}
+  return {label:'楼层未知',value:'?',inferred:false}
+ }
+ function eligible(r,prefs,favs){
+  return (!prefs.power||r.meta?.power===true)&&(!prefs.ac||r.meta?.ac===true)&&(!prefs.star||favs.has(r.hall+'/'+r.room))
+ }
+ function rank(groups,prefs,favs,now,limit=3){
+  const available=[],picks=[],used=new Set()
+  for(const g of groups)for(const row of g.values()){
+   if(!row.available||row.unknown||row.closed||row.signal?.confirmed||!eligible(row,prefs,favs))continue
+   const travel=row.walk?.minutes||0
+   if(row.end<=now+travel)continue
+   let score=Math.min(row.end-now-travel,240)*.4+Math.max(0,row.end-now-travel-240)*.05
+   if(row.signal?.clear)score+=38
+   else if(row.signal&&row.signal.kind!=='clear')score-=150
+   if(favs.has(row.hall+'/'+row.room))score+=15
+   if(prefs.origin)score-=travel*(prefs.order==='near'?18:4.5)
+   if(prefs.order==='long')score+=row.end-now-travel
+   available.push({row,score})
+  }
+  available.sort((a,b)=>b.score-a.score||b.row.end-a.row.end||a.row.hall-b.row.hall||a.row.room.localeCompare(b.row.room,'zh',{numeric:true}))
+  for(const {row} of available){
+   if(picks.length>=limit)break
+   if((prefs.origin||prefs.order==='long'||!used.has(row.hall))&&(!row.signal||row.signal.kind==='clear')){
+    used.add(row.hall);picks.push(row)
+   }
+  }
+  for(const {row} of available)if(picks.length<limit&&!picks.includes(row)&&(!row.signal||row.signal.kind==='clear'))picks.push(row)
+  return picks
+ }
+ function identify(text){
+  const t=String(text).normalize('NFKC').toUpperCase().replace(/教\s*学\s*楼/g,'教学楼').replace(/教\s*室/g,'教室')
+  const source=t.split(/\r?\n/).filter(s=>!/周[一二三四五六日]|星期|[:：]\d\d/.test(s)).slice(0,8).join(' ')
+  const match=source.match(/(?:第)?\s*([一二三四五12345])\s*教(?:学楼)?(?!室)/)||source.match(/(?:^|[\s_])([1-5])\s*[-_]\s*(?=[A-Z]{0,2}[1-9]\d{2,3}(?!\d))/),hall=match?Number(match[1])||'一二三四五'.indexOf(match[1])+1:0
+  const section=source.replace(/第?[一二三四五12345]\s*教(?:学楼)?/,' ')
+  const room=section.match(/(?:教室号?|地点|房间)\s*[:：\-]?\s*([A-Z]{0,2}\s*[-]?\s*[1-9]\d{2,3}[A-Z]?)(?!\d)/)?.[1]||
+   section.match(/(?:^|[^A-Z\d])([A-Z]{1,2}\s*[-]?\s*[1-9]\d{2,3}[A-Z]?)(?![A-Z\d])/i)?.[1]||
+   (hall&&section.match(/(?:^|[^\d])([1-9]\d{2})(?!\d)/)?.[1])||''
+  return {hall,room:room.replace(/\s/g,'')}
+ }
+ return {assess,level,eligible,rank,identify}
+}
+if(typeof module!=='undefined')module.exports=studyDecisions()
+const routes=createWalkingPlan(),D=studyDecisions()
+const defaultPrefs=()=>({origin:'',order:'smart',power:false,ac:false,star:false})
+let prefs=defaultPrefs(),favSet=new Set(),exampleStars=new Set(),floorOnly='',activeRoute=null,lite=false
+let queryTimer,lastQueryAt=0,saveDuration=0,examplePrefs=null,activeView=null
+const favorites=()=>demo?exampleStars:favSet
+const readableTime=min=>min<=0?'已在楼旁':'约 '+min+' 分钟'
+const elapsedText=n=>n>=60?Math.floor(n/60)+' 小时'+(n%60?' '+n%60+' 分':''):n+' 分钟'
+function setUserNotice(s){
+ $('#notice').textContent=s
+ clearTimeout(setUserNotice.timer)
+ setUserNotice.timer=setTimeout(()=>{if($('#notice').textContent===s)$('#notice').textContent=''},5000)
+}
+function loadOptions(){
+ try{
+  const obj=JSON.parse(localStorage.getItem('study.preferences.v3')||'{}')
+  if(routes.starts.includes(obj.origin))prefs.origin=obj.origin
+  if(['near','long','smart'].includes(obj.order))prefs.order=obj.order
+  prefs.power=obj.power===true;prefs.ac=obj.ac===true
+  favSet=new Set((Array.isArray(obj.stars)?obj.stars:[]).filter(s=>typeof s==='string'&&/^[1-5]\/[A-Z0-9\u4e00-\u9fa5-]{1,20}$/.test(s)).slice(0,150))
+  if([0,30,60,120,180,-1].includes(obj.duration))saveDuration=duration=obj.duration
+  lite=obj.lite===true||obj.lite===undefined&&!!navigator.connection?.saveData
+ }catch{}
+ $('#fromPlace').innerHTML='<option value="">不选出发地</option>'+routes.starts.map(s=>'<option value="'+s+'">'+routes.nodes[s][4]+'</option>').join('')
+ if(lite){raised=false;angle=-scene.north;document.body.classList.add('lightMap')}
+ $('#liteMode').setAttribute('aria-pressed',String(lite))
+ $('#walk').hidden=readonly||lite
+ syncOptions()
+}
+function saveOptions(){
+ if(demo)return
+ try{localStorage.setItem('study.preferences.v3',JSON.stringify({origin:prefs.origin,order:prefs.order,power:prefs.power,ac:prefs.ac,duration:saveDuration,lite,stars:[...favSet]}))}
+ catch{setUserNotice('浏览器未允许保存偏好，本次打开期间仍可使用。')}
+}
+function syncOptions(){
+ const p=prefs
+ $('#fromPlace').value=p.origin;$('#sortBy').value=p.order
+ $('#wantPower').checked=p.power;$('#wantAC').checked=p.ac
+ const parts=[p.origin&&routes.nodes[p.origin][4],p.power&&'插座',p.ac&&'空调',p.order==='near'?'就近':p.order==='long'?'较久':''].filter(Boolean)
+ $('#prefText').textContent=parts.join(' · ')||'出发地与偏好'
+ $('#favoritesOnly').setAttribute('aria-pressed',String(p.star))
+ $('#starCount').textContent='收藏'+(favorites().size?' '+favorites().size:'')
+ $('#walkHint').textContent=(p.origin?'步行按约 72 米/分钟估算，推荐时扣除路程。':p.order==='near'?'选择出发地后可按远近推荐。':'')+'设施仅匹配已核实的教室。'+(demo?'示例偏好不影响正式查询。':'偏好和收藏只保存在当前浏览器。')
+}
+function togglePrefs(force){
+ const open=force===undefined?$('#preferences').hidden:force
+ $('#preferences').hidden=!open;$('#prefsButton').setAttribute('aria-expanded',String(open))
+ if(open)$('#preferences').scrollIntoView({block:'nearest'})
+}
+function readPrefs(){
+ prefs.origin=$('#fromPlace').value;prefs.order=$('#sortBy').value
+ prefs.power=$('#wantPower').checked;prefs.ac=$('#wantAC').checked
+ if(activeRoute)activeRoute=routes.route(prefs.origin,activeRoute.dest)
+ syncOptions();saveOptions();updateStudy();tally()
+ if(activeRoute)fitRoute()
+}
+function resetPrefs(){
+ prefs=defaultPrefs();floorOnly='';lastSearch='';activeRoute=null
+ syncOptions();saveOptions();updateStudy()
+}
+function pickFavoriteMode(){
+ prefs.star=!prefs.star;lastSearch='';floorOnly='';syncOptions()
+ if(selected>=0&&prefs.star)choose(-1);else updateStudy()
+ if(prefs.star)$('#favMatches').scrollIntoView({block:'nearest'})
+}
+function setFavorite(hall,room){
+ const key=signalKey(hall,room),s=favorites(),was=s.has(key)
+ if(was)s.delete(key)
+ else if(s.size<150)s.add(key)
+ else return setUserNotice('最多收藏 150 间，请先取消部分收藏。')
+ syncOptions();saveOptions();updateStudy()
+ if(!was&&demo)setUserNotice('示例收藏仅供本次体验。')
+}
+function printStars(groups){
+ const box=$('#favMatches')
+ box.hidden=!prefs.star||selected>=0
+ if(box.hidden)return
+ const entries=[...favorites()].map(k=>k.split('/')),cards=entries.map(([hall,room])=>{
+  const r=groups[+hall-1]?.get(room)
+  const state=!r?'暂未录入':activeView.message||roomLabel(r)
+  return '<div><button '+(!r||!activeView.active?'disabled':'')+' onclick="jumpRoom('+hall+',\''+room+'\')"><b>'+names[+hall-1][1]+'教 '+room+'</b><small>'+state+'</small></button><button aria-label="取消收藏 '+room+'" onclick="setFavorite('+hall+',\''+room+'\')">×</button></div>'
+ })
+ box.innerHTML='<div class="favTitle"><b>我的收藏</b><button onclick="pickFavoriteMode()">显示全部</button></div>'+(cards.join('')||'<p>展开任意教室，点「收藏教室」即可在这里查看。<br>再次点击「收藏」可退出筛选。</p>')
+}
+function setLength(n){duration=n;if(!demo){saveDuration=n;saveOptions()}updateStudy();tally()}
+function userMode(){
+ if(demo){prefs=examplePrefs||defaultPrefs();examplePrefs=null}
+ else{examplePrefs=prefs;prefs=defaultPrefs()}
+ floorOnly='';activeRoute=null
+}
+function tally(){
+ clearTimeout(queryTimer)
+ if(readonly||demo||!doc.data||!doc.rev||!liveBase||document.hidden||navigator.doNotTrack==='1')return
+ const rev=doc.rev,hall=selected+1
+ queryTimer=setTimeout(()=>{
+  if(Date.now()-lastQueryAt<2400||readonly||demo||document.hidden||rev!==doc.rev||!liveBase)return
+  lastQueryAt=Date.now()
+  requestAPI(liveBase,'/api/usage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev,hall})},5000).catch(()=>{})
+ },850)
+}
+function currentFlags(){
+ const onDemo=demo&&$('#time').value==='14:00'&&$('#date').value===chinaNow().slice(0,10)
+ if(readonly||demo&&!onDemo||!demo&&(!atPresent()||Date.now()-lastSync>150000))return new Map()
+ const n=signalClock()
+ const rows=demo?[
+  {hall:1,room:'306',kind:'busy',count:1,created:n-300000,expires:n+1500000,until:n+1500000},
+  {hall:4,room:'A102',kind:'clear',count:2,created:n-120000,expires:n+1680000,until:n+1500000},
+  {hall:5,room:'B206',kind:'locked',count:2,created:n-420000,expires:n+1380000,until:n+1200000}
+ ]:reports
+ return D.assess(rows,n)
 }
 function applyReports(groups){
- const flags=currentFlags()
+ const flags=currentFlags(),now=E.minute($('#time').value)
  groups.forEach((g,i)=>g.forEach(row=>{
-  row.hall=i+1
-  row.fromSchedule=row.available
-  row.signal=flags.get(signalKey(i+1,row.room))
-  if(row.signal?.confirmed)row.available=false
+  row.hall=i+1;row.fromSchedule=!activeView.message&&!row.busy&&!row.closed&&!row.unknown
+  row.signal=row.fromSchedule?flags.get(signalKey(i+1,row.room)):null
+  row.walk=routes.route(prefs.origin,i+1)
+  const left=row.end-now-(row.walk?.minutes||0)
+  row.remaining=left
+  if(row.signal?.confirmed||left<=0||duration>0&&left<duration)row.available=false
+  row.match=D.eligible(row,prefs,favorites())
  }))
 }
-function ranking(groups){
- const available=[], selectedRooms=[], halls=new Set()
- for(const g of groups)for(const row of g.values())if(row.available)available.push(row)
- available.sort((a,b)=>b.end-a.end||a.hall-b.hall||a.room.localeCompare(b.room,'zh',{numeric:true}))
- for(const r of available)if(!halls.has(r.hall)&&selectedRooms.length<3){halls.add(r.hall);selectedRooms.push(r)}
- for(const r of available)if(selectedRooms.length<3&&!selectedRooms.includes(r))selectedRooms.push(r)
- return selectedRooms
+function confidence(r){
+ const f=r.signal
+ if(r.closed)return ['off','暂停开放']
+ if(r.unknown)return ['unknown','资料不全']
+ if(r.outside)return ['info','全天课表']
+ if(r.busy)return ['off',r.special?.some(b=>$('#time').value>=b.start&&$('#time').value<b.end)?'临时占用':'课表占用']
+ if(f?.confirmed)return ['off',f.kind==='locked'?'多人反馈锁门':'多人反馈占用']
+ if(f?.conflict)return ['warn','现场反馈不一致']
+ if(f?.clear)return ['good','多人反馈空闲']
+ if(f?.kind==='clear')return ['info','有人反馈空闲']
+ if(f)return ['warn',f.kind==='locked'?'可能锁门':'可能被占用']
+ return ['info',r.outside?'课表推算':'预计空闲']
+}
+function flagText(r){
+ const [cls,label]=confidence(r),f=r.signal
+ const since=f?Math.max(0,Math.floor((signalClock()-f.created)/60000)):0
+ const stamp=f?(demo?'示例反馈':(since?since+' 分钟前':'刚刚')+' · 至 '+new Date(((f.confirmed||f.clear)?f.until:f.expires)+28800000).toISOString().slice(11,16)):''
+ return '<div class="trust '+cls+'"><b>'+label+'</b><small>'+stamp+'</small></div>'
+}
+function roomLabel(r){
+ if(r.closed||r.unknown)return confidence(r)[1]
+ if(r.outside)return '查看全天'
+ if(r.busy||r.signal?.confirmed)return confidence(r)[1]
+ if(r.signal&&r.signal.kind!=='clear')return confidence(r)[1]
+ if(r.available)return '空闲至 '+E.clock(r.end)
+ if(r.walk&&r.remaining<=0)return '到达前有课'
+ return '不足所选时长'
 }
 function studyPicks(groups,message){
- const picks=selected<0&&!message?ranking(groups):[]
- $('#studyPicks').innerHTML=picks.length?'<div class="pickhead"><b>推荐自习室</b><small>优先长时段 · 分散楼栋</small></div>'+picks.map((r,i)=>'<button class="pick" onclick="jumpRoom('+r.hall+',\''+r.room+'\')"><i>'+(i+1)+'</i><b>'+names[r.hall-1][1]+'教 '+r.room+(r.signal?' · 待核实':'')+'</b><span>预计至 '+E.clock(r.end)+'</span></button>').join(''):''
+ const picks=selected<0&&!message&&!prefs.star?D.rank(groups,prefs,favorites(),E.minute($('#time').value)):[]
+ const legend=prefs.origin?(prefs.order==='near'?'优先近处':'已扣步行时间'):prefs.order==='long'?'优先长时段':'综合推荐'
+ $('#studyPicks').innerHTML=picks.length?'<div class="pickhead"><b>推荐自习室</b><small>'+legend+'</small></div>'+picks.map((r,i)=>{
+  const reasons=[r.walk&&readableTime(r.walk.minutes),r.signal?.clear&&'多人确认',r.meta?.power&&'插座',r.meta?.ac&&'空调'].filter(Boolean)
+  return '<button class="pick" onclick="jumpRoom('+r.hall+',\''+r.room+'\')"><i>'+(i+1)+'</i><b>'+names[r.hall-1][1]+'教 '+r.room+(reasons.length?'<small>'+reasons.join(' · ')+'</small>':'')+'</b><span>至 '+E.clock(r.end)+'<small>可用 '+elapsedText(r.remaining)+'</small></span></button>'
+ }).join(''):''
+}
+function dayRoom(r){
+ const allow=!readonly&&(demo||atPresent())&&r.fromSchedule
+ const key=signalKey(r.hall,r.room),fav=favorites().has(key),args=r.hall+',\''+r.room+'\''
+ const level=D.level(r)
+ const amenities=['power','ac'].map((f,i)=>{const val=r.meta?.[f];return (i?'空调':'插座')+(val===true?' · 有':val===false?' · 无':'待核实')})
+ const extra=r.unknown?'缺少完整课表，暂不推荐。':r.closed?'已暂停开放。':r.walk&&r.available?'预计步行 '+r.walk.minutes+' 分钟，到达后可用 '+elapsedText(r.remaining)+'。':''
+ const note=r.special.map(s=>E.reasons[s.reason]+' '+s.start+'–'+s.end).join('、')
+ const warn=r.signal&&(r.signal.conflict||r.signal.kind!=='clear')?'<p class="roomWarn">现场和课表可能不同，下图仅表示排课安排。</p>':''
+ const tag=r.available&&(!r.signal||r.signal.kind==='clear')?'freeTag':'busyTag'
+ return '<details class="room" data-room="'+r.room+'" data-floor="'+level.value+'" data-match="'+(r.match?1:0)+'"><summary><b>'+r.room+' 教室</b><span class="'+tag+'">'+roomLabel(r)+'</span></summary>'+
+ flagText(r)+'<div class="facilities"><small>'+level.label+(level.inferred?'（推测）':'')+'</small>'+amenities.map(a=>'<small>'+a+'</small>').join('')+'</div>'+
+ (extra?'<p>'+extra+'</p>':'')+(note?'<p>'+note+'</p>':'')+warn+(!r.unknown&&!r.closed?roomTimeline(r):'')+
+ '<div class="roomActions"><button type="button" aria-pressed="'+fav+'" onclick="setFavorite('+args+')">'+(fav?'已收藏':'收藏教室')+'</button><button onclick="startWalk('+r.hall+')">看路线</button>'+
+ (allow?'<button type="button" onclick="showSignal('+args+')">'+(demo?'体验反馈':'反馈现场情况')+'</button>':'')+'</div></details>'
+}
+function setLite(value){
+ if(value&&!$('#campusLayer').hidden)closeCampus()
+ lite=!!value
+ if(lite&&campusFrame){campusFrame.remove();campusFrame=null;campusReady=false}
+ document.body.classList.toggle('lightMap',lite)
+ $('#liteMode').setAttribute('aria-pressed',String(lite))
+ $('#walk').hidden=readonly||lite
+ if(lite){angle=-scene.north;raised=false}else{angle=scene.angle;raised=true}
+ rebuild();if(activeRoute)fitRoute();else fit(full)
+ saveOptions()
+}
+function startWalk(hall){
+ if(!prefs.origin){
+  $('#walkFrom').innerHTML=$('#fromPlace').innerHTML
+  $('#walkFrom').value=''
+  $('#walkTarget').textContent='前往'+names[hall-1]
+  $('#walkPlan').dataset.hall=hall
+  $('#confirmOrigin').disabled=true
+  $('#walkPlan').showModal()
+  return
+ }
+ activeRoute=routes.route(prefs.origin,hall)
+ if(!activeRoute)return
+ if(selected!==hall-1)choose(hall-1)
+ if(mobileScreen.matches)mobileView(true)
+ if(!$('#campusLayer').hidden)closeCampus()
+ requestAnimationFrame(()=>{fitRoute();syncCampus()})
+}
+function walkGo(){
+ if(!routes.starts.includes($('#walkFrom').value))return
+ const target=+$('#walkPlan').dataset.hall
+ $('#walkPlan').close()
+ $('#fromPlace').value=$('#walkFrom').value;readPrefs()
+ startWalk(target)
+}
+function dropRoute(){
+ activeRoute=null;syncCampus();fit(false)
+}
+function fitRoute(){
+ if(!activeRoute)return
+ const coords=activeRoute.svg.map(a=>map.pt(...a))
+ const xs=coords.map(a=>a[0]),ys=coords.map(a=>a[1])
+ const cx=Math.min(...xs),cy=Math.min(...ys),dx=Math.max(...xs)-cx,dy=Math.max(...ys)-cy
+ full=false;moved=true
+ const H=surface.clientHeight,W=surface.clientWidth
+ const marginTop=85,marginBottom=H<440?106:205
+ k=clamp(Math.min((W-74)/Math.max(1,dx),Math.max(50,H-marginTop-marginBottom)/Math.max(1,dy)),.09,2.25)
+ x=cx+dx/2;y=cy+dy/2+(marginBottom-marginTop)/2/k
+ draw()
+}
+function paintRoute(){
+ const box=$('#roadInfo'),overlay=$('#routeLayer')
+ if(!overlay)return
+ const plan=activeRoute
+ box.hidden=!plan
+ box.querySelector('.route3d').hidden=lite||readonly
+ document.body.classList.toggle('routing',!!plan)
+ $('#mapKey').hidden=!!plan||!activeView||!activeView.groups.some(g=>g.size)||!!activeView.message
+ if(!plan){overlay.replaceChildren();return}
+ $('#roadName').textContent=plan.via[0]+' → '+plan.via.at(-1)
+ $('#roadTime').textContent=plan.meters?'约 '+plan.meters+' 米 · '+plan.minutes+' 分钟':'起点就在目标楼旁'
+ $('#roadSteps').textContent=plan.via.length>2?'途经 '+plan.via.slice(1,-1).join('、'):'从所选起点到楼旁参考点'
+ const points=plan.svg.map(q=>map.pt(...q,0))
+ const path='M'+points.join('L')
+ const mark=([a,b],color,letter)=>'<g transform="translate('+a+' '+b+') scale('+(1/k)+')"><circle r="12.5" fill="'+color+'" stroke="#fff" stroke-width="2.5"/><text fill="#fff" font-size="12" font-weight="700" y="4" text-anchor="middle">'+letter+'</text></g>'
+ const stroke=(width,color)=>'<path d="'+path+'" fill="none" stroke-width="'+width+'" stroke="'+color+'" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>'
+ overlay.innerHTML=stroke(8,'#ffffff')+stroke(4.5,'#155cdb')+(points.length>1?mark(points[0],'#084cb4','起'):'')+mark(points.at(-1),'#ad441a','到')
+}
+function shadeBuildings(groups,message){
+ const tones=[]
+ groups.forEach((g,i)=>{
+  const valid=[...g.values()].filter(r=>!r.unknown&&!r.closed)
+  const count=valid.filter(r=>r.available&&r.match).length
+  const tone=!g.size||message||!valid.length?'unknown':count===0?'none':count/valid.length>=.5?'many':'few'
+  tones.push(tone);pins[i].p.dataset.tone=tone
+  document.querySelectorAll('.model[data-hall="'+(i+1)+'"]').forEach(m=>m.dataset.tone=tone)
+ })
+ return tones
 }
 function jumpRoom(hall,room){
- lastSearch=''
+ lastSearch='';floorOnly=''
+ if(prefs.star&&!D.eligible(activeView.groups[hall-1].get(room),prefs,favorites())){prefs.power=prefs.ac=false;syncOptions()}
  choose(hall-1)
  const item=[...list.querySelectorAll('.room')].find(r=>r.dataset.room===room)
  if(item){item.open=true;item.scrollIntoView({block:'nearest'});item.querySelector('summary').focus({preventScroll:true})}
 }
-function roomDetails(r){
- const allow=!readonly&&(demo||atPresent())&&r.fromSchedule
- const button=allow?'<button type="button" onclick="showSignal('+r.hall+',\''+r.room+'\')">'+(demo?'体验反馈':'反馈现场情况')+'</button>':''
- return '<details class="room" data-room="'+r.room+'"><summary><b>'+r.room+' 教室</b><span>预计空闲至 '+E.clock(r.end)+'</span></summary>'+flagText(r)+'当天占用　'+slotText(r)+'<div class="signalLine"><small>依据课表推算</small>'+button+'</div></details>'
-}
+
 function showSignal(hall,room){
  signalTarget={hall,room,rev:doc.rev,demo}
  $('#signalForm').reset()
@@ -837,14 +1558,14 @@ async function submitSignal(e){
    if(!result.ok)throw Error(data.error||'反馈未成功，请稍后重试')
   }
   $('#signalDialog').close()
-  $('#notice').textContent=target.demo?'示例反馈已完成，未提交到服务器。':'已收到反馈，30 分钟后自动失效。'
+  $('#notice').textContent=target.demo?'示例反馈已完成，未提交到服务器。':'已收到反馈，最长 30 分钟内有效。'
   setTimeout(()=>{$('#notice').textContent=''},5000)
   if(!target.demo)await refreshStudy(true)
  }catch(e){$('#signalError').textContent=e.name==='AbortError'||e instanceof TypeError?'网络不稳定，请先刷新查看反馈状态。':e.message}
  finally{btn.disabled=false}
 }
 function reflectReports(){
- const key=JSON.stringify([...currentFlags()].map(([k,f])=>[k,f.kind,f.confirmed,f.until,f.expires]))
+ const key=demo?'demo':JSON.stringify([...currentFlags()].map(([k,f])=>[k,f.kind,f.confirmed,f.clear,f.conflict,f.created,f.until,f.expires]))
  if(lastFlags===key)return false
  lastFlags=key;return true
 }
@@ -853,7 +1574,7 @@ async function refreshStudy(force=false){
  syncing=true
  const button=$('#syncNow')
  button.disabled=true;button.textContent='核对中'
- const canApply=()=>!checkingAdmin&&!document.querySelector('dialog[open]')
+ const canApply=()=>!checkingAdmin&&!savingInProgress()&&!document.querySelector('dialog[open]')
  try{
   const requested=doc.rev
   const {base,value}=await raceRead('/api/live?rev='+requested,resp=>{
@@ -865,7 +1586,7 @@ async function refreshStudy(force=false){
   const changed=value.rev>doc.rev
   if(changed){
    doc=readPublished(value);remember(doc)
-   if(demo&&doc.data?.rows.length){demo=false;live=true;now();selected=-1}
+   if(demo&&doc.data?.rows.length){userMode();demo=false;live=true;now();selected=-1;duration=saveDuration}
   }
   lastSync=Date.now();skew=value.now-lastSync;liveBase=base;reports=value.signals
   setSync('已核对 · '+chinaNow().slice(11,16),'ok')
@@ -881,7 +1602,7 @@ async function refreshStudy(force=false){
     const fresh=readPublished(await result.json())
     if(fresh.rev>doc.rev&&canApply()){
      doc=fresh;remember(doc);reports=[]
-     if(demo&&doc.data?.rows.length){demo=false;live=true;now();selected=-1}
+     if(demo&&doc.data?.rows.length){userMode();demo=false;live=true;now();selected=-1;duration=saveDuration}
      updateStudy();setSync('已载入备用课表 · 可能有延迟','old')
     }
    }catch{}
@@ -890,12 +1611,13 @@ async function refreshStudy(force=false){
   button.disabled=false;button.textContent='刷新';syncing=false
  }
 }
+function savingInProgress(){return typeof saving!=='undefined'&&saving}
 function savedOnline(){
  remember(doc);reports=[];lastSync=Date.now();liveBase=authAPI
  setSync('已保存 · '+chinaNow().slice(11,16),'ok')
 }
 async function init(){
- now()
+ loadOptions();now()
  if(readonly){
   $('#walk').hidden=true;doc=readPublished(JSON.parse($('#snapshot').textContent))
   $('.syncbar').hidden=true
@@ -916,7 +1638,7 @@ async function init(){
   window.addEventListener('offline',()=>setSync('已离线 · 数据可能过期','old'))
  }
  rebuild();fit(false)
- new ResizeObserver(()=>fit(full)).observe(surface)
+ new ResizeObserver(()=>activeRoute?fitRoute():fit(full)).observe(surface)
  setInterval(()=>{
   if(document.hidden)return
   if(live&&chinaNow().slice(11,16)!==$('#time').value){now();updateStudy()}
@@ -936,7 +1658,7 @@ function sendCampus(message){
 }
 function syncCampus(focus=false){
  if(!campusReady||$('#campusLayer').hidden)return
- sendCampus({type:'sync',selected:selected+1,labels:pins.map(({p})=>p.querySelector('i')?.textContent||''),focus})
+ sendCampus({type:'sync',selected:selected+1,tones:activeView?.tones||[],route:activeRoute?.world||[],trail:activeRoute?activeRoute.via[0]+' → '+activeRoute.via.at(-1)+' · '+activeRoute.minutes+' 分钟':'',labels:pins.map(({p})=>p.querySelector('i')?.textContent||''),focus})
 }
 function closeCampus(){
  clearTimeout(frameTimer)
@@ -955,7 +1677,7 @@ function loadCampusSource(attempt){
  frame.id='campusFrame';frame.title='SHNU camp 三维校园'
  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox')
  frame.referrerPolicy='no-referrer'
- frame.src=base+'/campus/?v=4'
+ frame.src=base+'/campus/?v=5'
  $('#campusLayer').prepend(frame)
  clearTimeout(frameTimer)
  frameTimer=setTimeout(()=>{
@@ -990,7 +1712,7 @@ window.addEventListener('message',e=>{
  if(['connecting','ready','failed','network'].includes(type)){
   clearTimeout(frameTimer)
   $('.campusWait').hidden=true
-  if(type==='ready'){campusReady=true;syncCampus(selected>=0)}
+  if(type==='ready'){campusReady=true;syncCampus(selected>=0||!!activeRoute)}else if(type==='connecting'){frameTimer=setTimeout(()=>{if(campusReady||$('#campusLayer').hidden)return;if(!campusAttempt)retryCampus();else{$('.campusWait').hidden=false;$('.campusWait').textContent='校园模型加载较慢，请返回地图继续查询。'}},38000)}
   else campusReady=false
  }
  if(type==='select'&&Number.isInteger(value)&&value>=1&&value<=5&&!$('#campusLayer').hidden){
@@ -1021,14 +1743,17 @@ function makeDemo(){
  return {monday,open:'08:00',close:'22:00',count:20,rows}
 }
 const example=makeDemo()
+example.rooms=[...new Map(example.rows.map((r,i)=>[E.roomKey(r),{hall:r.hall,room:r.room,floor:Number(r.room.match(/\d/)[0]),power:(r.hall+r.room.length)%2===0,ac:r.hall!==3,state:'auto'}])).values()]
+example.rooms.find(r=>r.room==='A102').power=true
+example.rooms.push({hall:2,room:'405',floor:4,power:null,ac:null,state:'partial'})
 const primary=()=>demo?example:doc.data
 function changeDemo(){
- lastSearch="";demo=!demo;selected=-1;duration=0;live=!demo;now()
+ userMode();lastSearch="";demo=!demo;selected=-1;duration=demo?0:saveDuration;live=!demo;now()
  if(demo)$('#time').value='14:00'
  render();fit(false)
 }
-function manualTime(){if($('#date').value&&$('#time').value){live=false;render();draw()}}
-function setNow(){live=true;now();render();draw()}
+function manualTime(){tally();if($('#date').value&&$('#time').value){live=false;render();draw()}}
+function setNow(){live=true;now();updateStudy()}
 // Half-open timetable ranges, in campus-local minutes.
 function buildDay(slots,open,close){
  const occupied=slots.map(([a,b])=>[Math.max(open,a),Math.min(close,b)]).filter(([a,b])=>a<b).sort((a,b)=>a[0]-b[0])
@@ -1082,7 +1807,7 @@ function mobileView(next){
  $('#goMap').setAttribute('aria-pressed',String(next))
  $('#goList').setAttribute('aria-pressed',String(!next))
  if(campusReady)sendCampus({type:!mobileScreen.matches||next?'resume':'pause'})
- if(next)requestAnimationFrame(()=>{fit(full);if(campusReady)syncCampus(selected>=0)})
+ if(next)requestAnimationFrame(()=>{if(activeRoute)fitRoute();else fit(full);if(campusReady)syncCampus(selected>=0)})
 }
 mobileScreen.addEventListener('change',()=>mobileView(false))
 function pickDate(offset){
@@ -1091,98 +1816,121 @@ function pickDate(offset){
  manualTime()
 }
 function selectHour(value){
+ tally()
  $('#time').value=value;live=false;updateStudy()
 }
 function focusBuilding(i){
  choose(i)
  if(mobileScreen.matches&&mapMode)mobileView(false)
 }
-function findRooms(){
- const q=$('#roomFilter').value.trim().toUpperCase()
- let matches=0
- for(const row of list.querySelectorAll('details.room')){
-  row.hidden=!row.dataset.room.includes(q)
-  if(!row.hidden)matches++
- }
- $('#nothingFound').hidden=!!matches||!q
- lastSearch=q
-}
+
 function roomTimeline(r){
  const data=primary(),a=E.minute(data.open),b=E.minute(data.close)
  const t=E.minute($('#time').value),pos=v=>((v-a)*100/(b-a)).toFixed(3)+'%'
  const blocks=buildDay(r.slots,a,b)
  const parts=blocks.map(v=>'<i class="'+(v.free?'tFree':'tBusy')+'" style="left:'+pos(v.start)+';width:'+pos(a+v.end-v.start)+'"></i>').join('')
- const desc=blocks.map(v=>(v.free?'空闲 ':'上课 ')+E.clock(v.start)+' 至 '+E.clock(v.end)).join('，')
+ const desc=blocks.map(v=>(v.free?'空闲 ':'占用 ')+E.clock(v.start)+' 至 '+E.clock(v.end)).join('，')
  const free=blocks.filter(v=>v.free)
  const chosen=t>=a&&t<b
  const label=chosen?'<i class="nowLine" style="left:'+pos(t)+'"></i>':''
  const ticks=[a,Math.round(a+(b-a)/2),b].map(n=>'<span>'+E.clock(n)+'</span>').join('')
  const periods=free.map(v=>'<button type="button" title="查询此时段的开始时间" onclick="selectHour(\''+E.clock(v.start)+'\')">'+E.clock(v.start)+'–'+E.clock(v.end)+'</button>').join('')
- return '<div class="timeline"><div class="dayKey"><b>全天安排</b><span><i></i>空闲</span><span><i></i>上课</span></div><div class="dayBar" role="img" aria-label="'+desc+'">'+parts+label+'</div><div class="dayTicks">'+ticks+'</div><div class="dayFree">'+(periods||'查询范围内没有空闲时段')+'</div><p>上课时段　'+slotText(r)+'</p></div>'
+ return '<div class="timeline"><div class="dayKey"><b>全天安排</b><span><i></i>空闲</span><span><i></i>占用</span></div><div class="dayBar" role="img" aria-label="'+desc+'">'+parts+label+'</div><div class="dayTicks">'+ticks+'</div><div class="dayFree">'+(periods||'查询范围内没有空闲时段')+'</div><p>占用时段　'+slotText(r)+'</p></div>'
 }
-function dayRoom(r){
- const allow=!readonly&&(demo||atPresent())&&r.fromSchedule&&!r.signal?.confirmed
- const button=allow?'<button type="button" onclick="showSignal('+r.hall+',\''+r.room+'\')">'+(demo?'体验反馈':'反馈现场情况')+'</button>':''
- const summary=r.outside?'查看全天':r.signal?.confirmed?'现场反馈占用':r.busy?'正在上课':r.available?'空闲至 '+E.clock(r.end):'不足所选时长'
- return '<details class="room" data-room="'+r.room+'"><summary><b>'+r.room+' 教室</b><span class="'+(r.available?'freeTag':'busyTag')+'">'+summary+'</span></summary>'+flagText(r)+roomTimeline(r)+'<div class="signalLine"><small>点击空闲时段可切换查询时间</small>'+button+'</div></details>'
+function floorSet(floor){
+ floorOnly=floor;showMatches()
+}
+function showMatches(){
+ const input=$('#roomFilter')
+ if(!input)return
+ const q=input.value.trim().toUpperCase()
+ let count=0
+ for(const row of list.querySelectorAll('details.room')){
+  row.hidden=!row.dataset.room.includes(q)||!!floorOnly&&row.dataset.floor!==floorOnly||row.dataset.match==='0'
+  if(!row.hidden)count++
+ }
+ lastSearch=q
+ $('#nothingFound').hidden=!!count
+ for(const el of list.querySelectorAll('[data-level]'))el.setAttribute('aria-pressed',String(el.dataset.level===floorOnly))
+}
+function floorTabs(all){
+ const counts=new Map()
+ for(const r of all){
+  const {value,label,inferred}=D.level(r)
+  const c=counts.get(value)||{label,any:false,n:0}
+  if(inferred)c.any=true
+  if(r.match&&r.available)c.n++
+  counts.set(value,c)
+ }
+ if(!counts.has(floorOnly))floorOnly=''
+ const sorted=[...counts].sort(([a],[b])=>(Number(a)||100)-(Number(b)||100))
+ return '<div class="levelBar" role="group" aria-label="按楼层筛选"><button data-level="" onclick="floorSet(\'\')">全部</button>'+sorted.map(([k,c])=>'<button data-level="'+k+'" onclick="floorSet(\''+k+'\')">'+c.label+' <b>'+c.n+'</b></button>').join('')+'</div><small class="levelHint">数字为符合条件的教室数'+(sorted.some(([,c])=>c.any)?' · 部分楼层按教室号推测':'')+'</small>'
 }
 function render(){
  const date=$('#date').value,time=$('#time').value
  if(!date||!time)return
  const data=primary()
- const {groups,week,message}=E.query(data,date,time,duration===-1&&data?Math.max(0,E.minute(data.close)-E.minute(time)):duration)
+ const view=activeView=E.query(data,date,time,duration===-1&&data?Math.max(0,E.minute(data.close)-E.minute(time)):duration)
+ const {groups,week,message}=view
  applyReports(groups)
+ syncOptions()
  const total=groups.reduce((n,g)=>n+g.size,0)
+ const known=groups.reduce((n,g)=>n+[...g.values()].filter(r=>!r.unknown&&r.meta?.state!=='closed').length,0)
  const today=chinaNow().slice(0,10),diff=E.iso(date)-E.iso(today)
- $('#status').textContent=demo?'示例课表':!total?'等待录入':readonly?'课表快照':'已录入 '+total+' 间'
+ $('#status').textContent=demo?'示例课表':!total?'等待录入':readonly?'课表快照':'已覆盖 '+known+' 间'
  $('#status').className=demo?'example':''
  $('#demo').textContent=demo?'退出示例':'体验示例'
- $('#demo').hidden=readonly||!!doc.data?.rows.length
+ $('#demo').hidden=readonly||!!doc.data?.rows.length&& !demo
  $('#today').className=live?'active':''
  $('#today').setAttribute('aria-pressed',String(live))
  $('#tomorrow').setAttribute('aria-pressed',String(diff===1))
  $('#thisday').setAttribute('aria-pressed',String(!diff&&!live))
- $('#week').textContent=E.days[(E.iso(date)+3)%7]+(data&&week>=1&&week<=data.count?' · 第 '+week+' 周':'')
- nav.innerHTML=[0,30,60,120,180,-1].map(d=>'<button aria-pressed="'+(duration===d)+'" class="'+(duration===d?'active':'')+'" onclick="duration='+d+';render();draw()">'+(d===-1?'到闭楼':!d?'不限':d===30?'30分':d/60+'小时')+'</button>').join('')
- let rows='',count=0,selectedLabel='',filter=false
- const inTerm=data&&week>=1&&week<=data.count
+ $('#week').textContent=E.days[(E.iso(date)+3)%7]+(data&&week>=1&&week<=data.count&&!view.rule?' · 第 '+week+' 周':'')
+ $('#ruleNotice').hidden=!view.label
+ $('#ruleNotice').textContent=view.label||''
+ nav.innerHTML=[0,30,60,120,180,-1].map(d=>'<button aria-pressed="'+(duration===d)+'" class="'+(duration===d?'active':'')+'" onclick="setLength('+d+')">'+(d===-1?'到闭楼':!d?'不限':d===30?'30分':d/60+'小时')+'</button>').join('')
+ let rows='',count=0,selectedLabel='',filter=false,uncertain=0
  pins.forEach(({p},i)=>{
   const all=[...groups[i].values()]
-  const available=all.filter(r=>r.available).sort((a,b)=>b.end-a.end||a.room.localeCompare(b.room,'zh',{numeric:true}))
-  const n=available.length
+  const available=all.filter(r=>r.available&&r.match).sort((a,b)=>Number(!!b.signal?.clear)-Number(!!a.signal?.clear)||b.end-a.end||a.room.localeCompare(b.room,'zh',{numeric:true}))
+  const n=available.length,hasKnown=all.some(r=>!r.unknown)
+  const risky=available.filter(r=>r.signal&&r.signal.kind!=='clear').length
+  if(selected===i||selected<0)uncertain+=risky
   count+=n
-  const label=!all.length?'未录入':message?'—':n+' 间'
+  const label=!all.length?'未录入':!hasKnown?'待采集':all.every(r=>r.closed)?'暂停开放':message?'—':n+' 间'
   p.innerHTML=names[i][1]+'教<i>'+label+'</i>';p.className='pin'+(n?'':' zero')+(selected===i?' sel':'')
   p.setAttribute('aria-label',names[i]+' '+label)
+  const walk=routes.route(prefs.origin,i+1)
   if(selected<0){
-   rows+='<button class="line" onclick="choose('+i+')"><i class="hallNo">0'+(i+1)+'</i><b>'+names[i]+'</b><span class="'+(n?'availableNum':'noneNum')+'">'+label+'</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>'
+   rows+='<button class="line" onclick="choose('+i+')"><i class="hallNo">0'+(i+1)+'</i><b>'+names[i]+(walk?'<small>'+readableTime(walk.minutes)+'</small>':'')+'</b><span class="'+(n?'availableNum':'noneNum')+'">'+label+'</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 15 10 7 16"/></svg></button>'
   }else if(selected===i){
    selectedLabel=names[i]+' · '+label
    rows='<div class="hallHeading"><button class="back" onclick="choose(-1)">‹ 全部教学楼</button><h3>'+names[i]+'</h3></div>'
+   rows+='<button class="walkLine" onclick="startWalk('+(i+1)+')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8Z"/></svg>'+(walk?routes.nodes[prefs.origin][4]+' · '+readableTime(walk.minutes):'选择出发地，查看步行路线')+'<span>›</span></button>'
    if(!all.length)rows+='<p>这栋楼还没有录入课表。</p>'
-   else if(inTerm){
+   else if(view.active||view.closed){
     filter=true
-    const ordered=available.concat(all.filter(r=>!r.available).sort((a,b)=>a.room.localeCompare(b.room,'zh',{numeric:true})))
-    rows+='<div class="roomSearch"><input type="search" id="roomFilter" placeholder="搜索本楼教室号" aria-label="搜索本楼教室号" oninput="findRooms()" maxlength="20"></div><div id="nothingFound" hidden>本楼没有匹配的教室。</div>'
-    if(!available.length&&!message)rows+='<p>暂无满足时长的教室，可展开查看其他时段。</p>'
-    if(message){
-     const day=E.query(data,date,data.open,0).groups[i]
-     for(const r of ordered){r.slots=day.get(r.room).slots;r.outside=true}
-    }
+    const ordered=available.concat(all.filter(r=>!r.available||!r.match).sort((a,b)=>a.room.localeCompare(b.room,'zh',{numeric:true})))
+    rows+=floorTabs(all)
+    rows+='<div class="roomSearch"><input type="search" id="roomFilter" placeholder="搜索本楼教室号" aria-label="搜索本楼教室号" oninput="showMatches()" maxlength="20"></div><div id="nothingFound" hidden>没有匹配的教室。请更换楼层、教室号或筛选条件。<button class="link" onclick="resetPrefs()">重置筛选</button></div>'
+    if(!available.length&&!message)rows+='<p>暂无可推荐的教室，可调整时长或查看全天安排。</p>'
+    if(message)for(const r of ordered)r.outside=true
     rows+=ordered.map(dayRoom).join('')
-   }
+   }else rows+='<p>请切换到已录入学期内的日期。</p>'
   }
  })
- $('#summary').textContent=!total?'尚未录入课程表':message||(selected<0?'预计可用 '+count+' 间':selectedLabel.replace(' · ',' · 可用 '))
- $('#hint').textContent=!total?'课表发布后，这里将显示可用教室。':demo?'示例仅供体验，不代表实际空闲情况。':message?'可更改日期或时刻，查看其他时段。':'按课表推算，临时占用和开放情况以现场为准。'
+ $('#summary').textContent=!total?'尚未录入课程表':message||(!known?'暂无完整开放课表':selected<0?'预计可用 '+count+' 间':selectedLabel.replace(/ · (?=\d)/,' · 可用 '))
+ $('#hint').textContent=(!total?'课表发布后，这里将显示可用教室。':demo?'示例仅供体验，不代表实际空闲情况。':view.closed?'请查看学校通知，选择其他日期。':message?'可更改日期或时刻，查看其他时段。':!known?'等待管理员补充教室信息。':(prefs.power||prefs.ac)&&!count?'没有已核实且符合条件的教室，可取消设施筛选。':'按课表推算，开放情况以现场为准。')+(uncertain?' 其中 '+uncertain+' 间现场情况待核实。':'')
  $('#tryExample').hidden=!!total||readonly||demo
  $('#summaryBox').classList.toggle('empty',!total)
  $('#mapInfo').textContent=(selected<0?(total&&!message?'全校 · 可用 '+count+' 间':'查看教室列表'):selectedLabel)+'　›'
  $('#mapInfo').hidden=selected<0
  $('#updated').textContent=demo||!doc.updated?'':'课表更新于 '+new Date(doc.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
  studyPicks(groups,message)
+ printStars(groups)
  list.innerHTML=rows
- if(filter&&lastSearch){$('#roomFilter').value=lastSearch;findRooms()}
+ if(filter){$('#roomFilter').value=lastSearch;showMatches()}
+ view.tones=shadeBuildings(groups,message)
  syncCampus()
  document.querySelectorAll('.model').forEach(g=>g.classList.toggle('selected',+g.dataset.hall===selected+1))
 }
@@ -1200,7 +1948,7 @@ const pins=names.map((name,i)=>{
  p.onclick=()=>choose(i);return {p,lead}
 })
 function choose(i){
- if(selected!==i)lastSearch="";selected=i;render();if(!fromModel&&i>=0)syncCampus(true)
+ if(selected!==i){lastSearch='';floorOnly='';if(activeRoute&&String(i+1)!==activeRoute.dest)activeRoute=null}selected=i;render();tally();if(!fromModel&&i>=0)syncCampus(true)
  if(i>=0){
   const [a,b]=map.anchors[i]
   if(full||Math.abs(a-x)*k>surface.clientWidth*.42||Math.abs(b-y)*k>surface.clientHeight*.36){
@@ -1210,7 +1958,7 @@ function choose(i){
  draw();$('aside').scrollTop=0
 }
 function rebuild(){
- map=project(scene,angle,raised)
+ map=project(lite?{...scene,trees:[]}:scene,angle,raised)
  $('#terrain').setAttribute('transform',map.matrix)
  $('#models').innerHTML=map.art
  const heading=Math.atan2(Math.sin((angle+scene.north)*Math.PI/180),Math.cos((angle+scene.north)*Math.PI/180)*(raised?scene.tilt:1))
@@ -1219,8 +1967,8 @@ function rebuild(){
  render()
 }
 function overview(){
- moved=false
- if(angle!==scene.angle||!raised){angle=scene.angle;raised=true;rebuild()}
+ activeRoute=null;syncCampus();moved=false
+ if(!lite&&(angle!==scene.angle||!raised)){angle=scene.angle;raised=true;rebuild()}
  fit(true)
 }
 function fit(all){
@@ -1230,723 +1978,4 @@ function fit(all){
  const l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys)
  const W=surface.clientWidth,H=surface.clientHeight
  k=Math.max(.1,Math.min((W-(all?32:70))/(r-l),(H-(all?80:105))/(b-u)))
- x=(l+r)/2;y=(u+b)/2-20/k
- draw()
-}
-const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
-function draw(){
- const W=surface.clientWidth,H=surface.clientHeight,w=W/k,h=H/k
- svg.setAttribute('viewBox',[x-w/2,y-h/2,w,h].join(' '))
- $('#area').classList.toggle('active',!full);$('#all').classList.toggle('active',full)
- $('#landmarks').style.display=k<.56?'none':''
- clusters.forEach((p,i)=>{
-  p.hidden=!full
-  if(full){
-   const [u,v]=i?map.pt(859,593):map.pt(922,193)
-   p.style.left=clamp(W/2+(u-x)*k-p.offsetWidth/2,3,W-p.offsetWidth-3)+'px'
-   p.style.top=clamp(H/2+(v-y)*k-p.offsetHeight/2,54,H-p.offsetHeight-26)+'px'
-  }
- })
- svg.style.setProperty('--mapFont',clamp(13/k,1,11)+'px')
- svg.style.setProperty('--outline',clamp(3/k,.35,2.6)+'px')
- const used=[]
- pins.forEach(({p,lead},i)=>{
-  const [a,b]=map.anchors[i],u=(a-x)*k+W/2,v=(b-y)*k+H/2
-  p.hidden=lead.hidden=full||u<0||v<0||u>W||v>H
-  if(p.hidden)return
-  const w=p.offsetWidth,h=p.offsetHeight
-  let dx=i<3?((angle<0?-1:1)*(w/2+Math.min(76,k*38))):0
-  const gap=i<3?(i-1)*Math.max(0,h+6-22*k):0
-  let X=clamp(u+dx,w/2+6,W-w/2-6),Y=clamp(v-(i<3?4:30)+gap,h/2+55,H-h/2-10)
-  for(let j=0;j<8;j++){
-    if(!used.some(([a,b])=>Math.abs(X-a)<w+5&&Math.abs(Y-b)<h+4))break
-    if(Y+h*1.5<H-6)Y=Math.max(...used.filter(([a,b])=>Math.abs(X-a)<w+5&&Math.abs(Y-b)<h+4).map(([a,b])=>b+h+5))
-    else{X=clamp(X-w-6,w/2+3,W-w/2-3);Y=H-h/2-10}
-  }
-  used.push([X,Y])
-  p.style.left=X-w/2+'px';p.style.top=Y-h/2+'px'
-  lead.style.left=u+'px';lead.style.top=v+'px';lead.style.width=Math.hypot(X-u,Y-v)+'px'
-  lead.style.transform='rotate('+Math.atan2(Y-v,X-u)+'rad)'
- })
-}
-function changeCamera(next,mode){
- const [c,s]=[Math.cos(angle*Math.PI/180),Math.sin(angle*Math.PI/180)]
- const Y=y/(raised?scene.tilt:1),focus=[x*c+Y*s,Y*c-x*s]
- angle=next;raised=mode;rebuild()
- if(full||!moved)fit(full)
- else{[x,y]=map.pt(...focus);draw()}
-}
-function turn(delta){changeCamera(clamp(angle+delta,-45,45),raised)}
-function toggleView(){changeCamera(raised?-scene.north:scene.angle,!raised)}
-let moved=false
-function zoom(f,u=0,v=0){
- const next=clamp(k*f,.12,9)
- x+=u*(1/k-1/next);y+=v*(1/k-1/next);k=next
- if(f>1)full=false
- moved=true;draw()
-}
-let drag,points=new Map(),span=0
-function distance(){const [a,b]=points.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
-surface.onpointerdown=e=>{
- if(e.target.closest('button'))return
- points.set(e.pointerId,[e.clientX,e.clientY])
- surface.setPointerCapture(e.pointerId)
- if(points.size===2){drag=null;span=distance();return}
- drag={u:e.clientX,v:e.clientY,x,y,hall:e.target.closest('.model')?.dataset.hall}
-}
-surface.onpointermove=e=>{
- if(!points.has(e.pointerId))return
- points.set(e.pointerId,[e.clientX,e.clientY])
- if(points.size===2){const d=distance();if(span>1&&d>1)zoom(d/span);span=d;return}
- if(!drag)return
- let dx=e.clientX-drag.u,dy=e.clientY-drag.v
- if(Math.hypot(dx,dy)<4)return
- drag.hall=null;moved=true
- x=drag.x-dx/k;y=drag.y-dy/k;draw()
-}
-surface.onpointerup=surface.onpointercancel=e=>{
- points.delete(e.pointerId)
- if(e.type==='pointerup'&&drag?.hall)choose(+drag.hall-1)
- drag=null
-}
-surface.onwheel=e=>{
- e.preventDefault();let b=surface.getBoundingClientRect()
- zoom(e.deltaY>0?.88:1/.88,e.clientX-b.x-b.width/2,e.clientY-b.y-b.height/2)
-}
-$('.view').addEventListener('click',()=>{moved=false})
-init()
-</script>
-<script id="editor">let session='',sessionTimer
-function openManager(){
- if(mode!=='server'||!window.isSecureContext||$('#manage').disabled)return
- if(session)return showAdmin()
- $('#loginError').textContent=''
- $('#login').showModal()
- $('#password').focus()
-}
-$('#login').onclose=()=>$('#loginForm').reset()
-$('#loginForm').onsubmit=async e=>{
- e.preventDefault()
- $('#enter').disabled=true
- try{
-  const res=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#password').value})})
-  const result=await res.json()
-  if(!$('#login').open)return
-  if(!res.ok)throw Error(result.error)
-  session=result.token
-  $('#login').close()
-  $('#manage').textContent='上传课表'
-  $('#logout').hidden=false
-  sessionTimer=setTimeout(()=>signOut('登录已过期，请重新登录'),1800000)
-  showAdmin()
- }catch(e){$('#loginError').textContent=e instanceof TypeError?'服务连接失败，请检查网络后重试。':e.message;$('#password').select()}
- finally{$('#enter').disabled=false}
-}
-function signOut(message){
- const token=session
- session='';clearTimeout(sessionTimer)
- if($('#admin').open)$('#admin').close()
- $('#manage').textContent='管理登录'
- $('#logout').hidden=true
- if(token)api('/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token},keepalive:true}).catch(()=>{})
- $('#notice').textContent=message||'已退出管理'
-}
-window.addEventListener('pagehide',()=>{if(session)signOut()})
-// Parse only worksheet values. No formula evaluation, embedded media or external links.
-async function excel(file){
- E.check(typeof DecompressionStream!=='undefined','浏览器不支持解压，请另存为 CSV')
- const bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer)
- const u16=i=>v.getUint16(i,true),u32=i=>v.getUint32(i,true)
- let end=bytes.length-22
- while(end>=0&&u32(end)!==0x06054b50)end--
- E.check(end>=0&&u16(end+10)<500,'无法识别工作簿，请用未加密的 xlsx 或 CSV')
- const decoder=new TextDecoder(),files=new Map()
- let pos=u32(end+16)
- for(let i=0;i<u16(end+10);i++){
-  E.check(u32(pos)===0x02014b50,'工作簿损坏')
-  const name=decoder.decode(bytes.slice(pos+46,pos+46+u16(pos+28)))
-  files.set(name,{method:u16(pos+10),size:u32(pos+20),offset:u32(pos+42),raw:u32(pos+24)})
-  pos+=46+u16(pos+28)+u16(pos+30)+u16(pos+32)
- }
- async function xml(name){
-  E.check(files.has(name),'找不到工作表，请另存为 CSV')
-  const {method,size,offset,raw}=files.get(name)
-  E.check([0,8].includes(method)&&raw<=12000000&&u32(offset)===0x04034b50,'工作表过大或压缩格式不支持')
-  const start=offset+30+u16(offset+26)+u16(offset+28)
-  const buf=bytes.subarray(start,start+size)
-  let result=buf
-  if(method===8){
-   const reader=new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
-   result=new Uint8Array(raw)
-   let n=0
-   while(true){
-    const {value,done}=await reader.read()
-    if(done)break
-    if(n+value.length>raw){await reader.cancel();throw Error('解压长度超限')}
-    result.set(value,n);n+=value.length
-   }
-   E.check(n===raw,'工作簿不完整')
-  }
-  const text=decoder.decode(result)
-  E.check(!/<!DOCTYPE/i.test(text),'不支持该工作簿格式')
-  let sheet=new DOMParser().parseFromString(text,'application/xml')
-  E.check(!sheet.querySelector('parsererror'),'工作表格式错误')
-  return sheet
- }
- const book=await xml('xl/workbook.xml'),rel=await xml('xl/_rels/workbook.xml.rels')
- const id=book.getElementsByTagNameNS('*','sheet')[0]?.getAttribute('r:id')
- const target=[...rel.getElementsByTagNameNS('*','Relationship')].find(r=>r.getAttribute('Id')===id)?.getAttribute('Target')
- E.check(target,'未找到第一张工作表')
- const sheet=await xml(target.startsWith('/')?target.slice(1):'xl/'+target)
- const strings=files.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).getElementsByTagNameNS('*','si')].map(r=>r.textContent):[]
- const table=[]
- for(let r of sheet.getElementsByTagNameNS('*','row')){
-  let row=[]
-  for(let c of r.getElementsByTagNameNS('*','c')){
-   const ref=c.getAttribute('r')
-   const col=ref.match(/^[A-Z]+/)[0].split('').reduce((a,k)=>a*26+k.charCodeAt(0)-64,0)-1
-   if(col>30)continue
-   const t=c.getAttribute('t'),val=c.getElementsByTagNameNS('*','v')[0]?.textContent||''
-   E.check(!c.getElementsByTagNameNS('*','f').length,'请将公式转为值后再导入')
-   row[col]=t==='inlineStr'?c.textContent:t==='s'?strings[Number(val)]:val
-  }
-  if(row.some(a=>a))table.push(row)
- }
- return table
-}
-const columns=['教学楼','教室','星期','开始时间','结束时间','周次']
-function parseText(s){
- s=s.replace(/^\uFEFF/,'').trim()
- const delim=s.split(/\r?\n/)[0].includes('\t')?'\t':','
- const table=[]
- let quote=false,val='',row=[]
- for(let i=0;i<s.length;i++){
-  const c=s[i]
-  if(c==='"'){
-   if(quote&&s[i+1]==='"'){val+='"';i++}else quote=!quote
-  }else if(!quote&&(c===delim||c==='\n'||c==='\r')){
-   row.push(val);val=''
-   if(c!==delim){
-    if(row.some(a=>a.trim()))table.push(row)
-    row=[]
-    if(c==='\r'&&s[i+1]==='\n')i++
-   }
-  }else val+=c
- }
- E.check(!quote,'CSV 引号未闭合')
- row.push(val);if(row.some(a=>a.trim()))table.push(row)
- return table
-}
-function csv(rows){
- return rows.map(r=>r.map(a=>'"'+String(a??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
-}
-function parseRows(table){
- E.check(table.length>1&&table.length<=10001,'请填写表头及 1 至 10000 条占用记录')
- const header=table[0].map(s=>s.trim())
- const idx=columns.map(n=>header.indexOf(n))
- E.check(!idx.includes(-1),'缺少表头，请使用模板中的六列')
- function fmt(t){
-  if(/^0(?:\.\d+)?$/.test(t))return E.clock(Math.round(Number(t)*1440))
-  return t
- }
- return table.slice(1).map((row,i)=>{
-  E.check(row.length<=header.length,'第 '+(i+1)+' 条记录列数过多，多个周次需用引号包裹')
-  const [hall,room,day,start,end,weeks]=idx.map(k=>String(row[k]??'').trim())
-  return {hall,room,day,start:fmt(start),end:fmt(end),weeks}
- })
-}
-function download(filename,value,type='text/csv;charset=utf-8'){
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([value],{type}))
- a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
-}
-function downloadTemplate(){
- download('空闲-课表模板.csv','\uFEFF'+csv([columns,['四教','A102','周一','08:00','09:30','1-16'],['四教','A102','周三','13:00','14:30','1-15单']]))
-}
-function backup(){
- download('空闲-占用时段.csv','\uFEFF'+csv([columns,...doc.data.rows.map(r=>[names[r.hall-1],r.room,E.days[r.day-1],r.start,r.end,r.weeks])]))
-}
-function publish(){
- const parsed=new DOMParser().parseFromString(rawPage,'text/html')
- parsed.body.dataset.mode='student'
- for(const el of parsed.querySelectorAll('#admin,#manage,#editor,#login,#logout,#publicData'))el.remove()
- parsed.querySelector('#snapshot').textContent=JSON.stringify(doc).replaceAll('<','\\u003c')
- download('空闲-学生版.html','<!doctype html>'+parsed.documentElement.outerHTML,'text/html;charset=utf-8')
-}
-let tabName='sheet',pending=null,photoURL=null,uploadSeq=0,saving=false
-function showAdmin(){
- if(!session||mode!=="server")return
- const cfg=doc.data
- $('#monday').value=cfg?.monday||''
- $('#count').value=cfg?.count||18
- $('#openTime').value=cfg?.open||'08:00'
- $('#closeTime').value=cfg?.close||'22:00'
- $('#storage').textContent=mode==='server'?'保存后访客可刷新查看。只填写教室与占用时段，不要录入个人信息。':'保存到当前浏览器 · 建议定期导出备份'
- $('#admin').showModal();$('#admin .scroll').scrollTop=0;$('#hall').value=selected<0?'4':String(selected+1)
- tab('sheet')
-}
-function closeAdmin(){
- if(saving)return
- $('#admin').close()
-}
-$('#admin').onclose=()=>{
- historyTicket++;clearPhoto();invalidate();$('#versions').replaceChildren()
- uploadSeq++
- if(photoURL)URL.revokeObjectURL(photoURL)
- photoURL=null;$('#photoPreview').removeAttribute('src');$('#picture').hidden=true
- for(const key of ['file','imageFile','paste','room'])$('#'+key).value=''
- $('#entries').innerHTML='';$('#replace').checked=false
-}
-$('#admin').oncancel=e=>{if(saving)e.preventDefault()}
-$('#admin').oninput=()=>invalidate()
-function invalidate(msg=''){
- resetRestore()
- pending=null;$('#save').disabled=true;$('#review').hidden=true;$('#feedback').textContent=msg
-}
-function tab(name){
- if(saving)return
- historyTicket++;stopRecognition('');uploadSeq++;tabName=name
- invalidate()
- for(let id of ['photo','sheet','saved','history']){
-  $('#'+id).hidden=id!==name
-  $('#'+id+'Tab').classList.toggle('active',name===id)
- }
- $('#preview').hidden=name==='history'
- if(name==='history')listHistory()
- if(name==='saved')showSaved()
- if(name==='photo'&&!$('#entries').children.length){addEntry();$('#entries').firstElementChild.dataset.empty='1'}
- $('#preview').textContent=name==='saved'?'预览设置':'预览修改'
- $('#preview').disabled=name==='saved'&&!doc.data
-}
-function showSaved(){
- const data=doc.data
- if(!data?.rows.length){$('#saved').innerHTML='<p>没有已存记录。请先导入课表。</p>';return}
- const rooms=groupRows(data.rows)
- $('#saved').innerHTML='<div class="exports"><button onclick="backup()">导出 CSV 备份</button><button class="active" onclick="publish()">导出学生版网页</button></div><p>学生版仅包含已保存的查询数据和地图，离线可用。更新课表后需要重新导出。</p>'+[...rooms.values()].map(rows=>{
-  const r=rows[0],args=r.hall+",'"+r.room+"'"
-  return '<div class="record"><b>'+names[r.hall-1]+' · '+r.room+'</b>　'+rows.length+' 条<button onclick="editRoom('+args+')">编辑</button><button onclick="removeRoom('+args+')">移除</button></div>'
- }).join('')
-}
-const keyOf=r=>r.hall+':'+r.room
-function groupRows(rows){
- let map=new Map()
- for(let r of rows){
-  let key=keyOf(r)
-  if(!map.has(key))map.set(key,[])
-  map.get(key).push(r)
- }
- return map
-}
-function configInputs(){
- if(!$('#monday').value){$('#monday').focus();throw Error('请先选择第一教学周的周一')}
- return E.config({monday:$('#monday').value,count:Number($('#count').value),open:$('#openTime').value,close:$('#closeTime').value})
-}
-async function readSheet(input){
- const seq=++uploadSeq,file=input.files[0]
- if(!file)return
- $('#paste').value=''
- invalidate('正在读取文件…');$('#preview').disabled=true
- try{
-  E.check(file.size<5242880,'文件不能超过 5 MB')
-  E.check(/\.(csv|xlsx)$/i.test(file.name),'只支持 .xlsx 或 .csv')
-  const rows=/\.xlsx$/i.test(file.name)?await excel(file):parseText(await file.text())
-  if(seq!==uploadSeq)return
-  parseRows(rows);$('#paste').value=csv(rows)
-  invalidate('已读取 '+(rows.length-1)+' 条，请核对后预览')
- }catch(e){if(seq===uploadSeq)invalidate(e.message)}
- finally{if(seq===uploadSeq)$('#preview').disabled=false;input.value=''}
-}
-// Density is evaluated inside the cell away from its border. It is a suggestion, never an automatic save.
-function findMarkedCells({data,width,height},bounds,columns,rows){
- const [x0,y0,x1,y1]=bounds
- const hits=[]
- for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
-  const gray=[],stepX=(x1-x0)*width/columns,stepY=(y1-y0)*height/rows
-  const left=Math.floor(x0*width+(x+.09)*stepX),top=Math.floor(y0*height+(y+.1)*stepY)
-  const right=Math.floor(x0*width+(x+.91)*stepX),bottom=Math.floor(y0*height+(y+.90)*stepY)
-  const stride=Math.max(1,Math.floor(Math.min(stepX,stepY)/170))
-  for(let j=top;j<bottom;j+=stride)for(let i=left;i<right;i+=stride){
-   const k=4*(j*width+i)
-   gray.push((data[k]*30+data[k+1]*59+data[k+2]*11)/100)
-  }
-  if(!gray.length)continue
-  const mean=gray.reduce((a,b)=>a+b,0)/gray.length
-  const density=gray.filter(v=>v<mean-47).length/gray.length
-  if(density>=.006&&density<.57)hits.push({row:y,day:x+1,density})
- }
- return hits
-}
-if(typeof module!=='undefined')module.exports=findMarkedCells
-let historyTicket=0,restoreRev=null
-function exportAll(){
- if(!session||!doc.data)return
- const file={format:'gotostudy.backup',schema:1,exported:new Date().toISOString(),rev:doc.rev,data:doc.data}
- download('空闲-完整课表-v'+doc.rev+'-'+chinaNow().slice(0,10)+'.json',JSON.stringify(file),'application/json;charset=utf-8')
-}
-function resetRestore(){
- restoreRev=null
- $('#save').textContent='确认保存'
-}
-function backupData(text){
- const value=JSON.parse(text.replace(/^\uFEFF/,''))
- E.check(value?.format==='gotostudy.backup'&&value.schema===1&&Number.isSafeInteger(value.rev)&&value.rev>0,'请选用本站导出的完整 JSON 备份。CSV 文件请到批量导入中处理。')
- return E.validate(value.data)
-}
-function restorePreview(data,label){
- const before=doc.data, rows=before?.rows||[]
- const a=new Set(rows.map(r=>JSON.stringify(r))), b=new Set(data.rows.map(r=>JSON.stringify(r)))
- const added=[...b].filter(s=>!a.has(s)).length,removed=[...a].filter(s=>!b.has(s)).length
- const settings=d=>d?d.monday+' 起 · '+d.count+' 周 · '+d.open+'–'+d.close:'暂无课表'
- if(!added&&!removed&&before&&settings(data)===settings(before))return invalidate('这份备份与当前课表相同，无需恢复。')
- review(data,data.rows.slice(0,100),label+' · 全量恢复')
- restoreRev=doc.rev
- const el=$('#review')
- const summary=document.createElement('p')
- summary.textContent='当前版本 v'+restoreRev+'　'+settings(before)+'。恢复后　'+settings(data)+'。新增 '+added+' 条，移除 '+removed+' 条。'+(data.rows.length>100?'预览仅列出前 100 条。':'')+(data.rows.length===0?'注意，这将清空当前所有时段。':'')
- el.prepend(summary)
- const check=document.createElement('label')
- check.className='replace'
- check.innerHTML='<input type="checkbox" id="allowRestore">我已核对，确认替换当前学期设置和所有课表'
- check.querySelector('input').oninput=e=>{e.stopPropagation();$('#save').disabled=!e.target.checked}
- el.append(check)
- $('#save').disabled=true
- $('#save').textContent='确认恢复'
- $('#feedback').textContent='恢复前请备份并核对差异'
- el.scrollIntoView({block:'nearest'})
-}
-async function readBackup(input){
- const file=input.files[0]
- if(!file||!session)return
- const seq=++historyTicket
- input.value=''
- invalidate('正在核验备份…')
- try{
-  E.check(file.size>0&&file.size<=2500000,'请上传小于 2.5 MB 的本站 JSON 备份')
-  const data=backupData(await file.text())
-  if(seq===historyTicket&&session&&tabName==='history')restorePreview(data,'本地备份')
- }catch(e){if(seq===historyTicket)invalidate(e instanceof SyntaxError?'无法识别此文件，请选择完整 JSON 备份':e.message)}
-}
-async function listHistory(rev){
- if(!session||tabName!=='history')return
- const seq=++historyTicket,box=$('#versions')
- invalidate()
- $('#exportBackup').disabled=!doc.data
- if(!rev)box.textContent='正在读取历史版本…'
- else $('#feedback').textContent='正在生成恢复预览…'
- try{
-  const res=await api('/api/history'+(rev?'?rev='+rev:''),{headers:{Authorization:'Bearer '+session}})
-  const data=await res.json()
-  if(seq!==historyTicket||!session||tabName!=='history')return
-  if(res.status===401)return signOut('登录已过期，请重新登录')
-  E.check(res.ok,data.error||'暂时无法读取历史版本')
-  if(rev){E.check(data.rev===rev,'版本不一致，请刷新列表');return restorePreview(E.validate(data.data),'历史版本 v'+rev)}
-  box.replaceChildren()
-  if(!data.versions.length)box.textContent='还没有旧版本。下一次更新课表时，会自动备份当前版本。'
-  for(const item of data.versions){
-   const line=document.createElement('div'),info=document.createElement('div'),title=document.createElement('b'),note=document.createElement('small'),btn=document.createElement('button')
-   line.className='versionRow'
-   title.textContent='v'+item.rev+'　'+item.count+' 条占用'
-   note.textContent=new Date(item.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+' 保存'
-   info.append(title,note)
-   btn.type='button';btn.textContent='预览恢复'
-   btn.onclick=()=>listHistory(item.rev)
-   line.append(info,btn);box.append(line)
-  }
- }catch(e){if(seq===historyTicket){invalidate('历史读取失败，请稍后重试。');if(!rev)box.textContent='可先从本地完整备份恢复。'}}
-}
-let scanEpoch=0,photoAngle=0,scanWorker=null,crop=[0,0,1,1],photoCanvas=null,scanAbort=null
-function stopRecognition(message='识别已取消。'){
- scanEpoch++
- if(scanWorker){scanWorker.terminate();scanWorker=null}
- if(scanAbort){scanAbort();scanAbort=null}
- $('#ocrProgress').hidden=true;$('#stopScan').hidden=true;$('#readPhotoBtn').disabled=false
- $('#ocrStatus').textContent=message
-}
-function clearDraft(){
- $('#ocrText').value=''
- $('#ocrEdit').hidden=$('#ocrCandidates').hidden=true
- $('#candidateRows').replaceChildren()
-}
-function clearPhoto(){
- stopRecognition('');clearDraft()
- if(photoURL)URL.revokeObjectURL(photoURL)
- photoURL=null;photoAngle=0;photoCanvas=null
- $('#imageFile').value=''
- $('#photoPreview').removeAttribute('src')
- $('#photoPreview').classList.remove('large')
- $('#picture').hidden=true
- $('#gridCrop').width=1;$('#gridCrop').height=1
-}
-function readPhoto(input){
- const file=input.files[0]
- if(!file||!session)return
- clearPhoto()
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20000000)return invalidate('请选择 20 MB 以内的 JPG、PNG 或 WebP')
- const source=photoURL=URL.createObjectURL(file),img=new Image()
- img.onerror=()=>{if(photoURL===source){clearPhoto();invalidate('无法打开此图，请另存为 JPG 或 PNG。')}}
- img.onload=()=>{
-  if(photoURL!==source||!session)return
-  if(!img.naturalWidth||img.naturalWidth*img.naturalHeight>65000000)return img.onerror()
-  const c=document.createElement('canvas'),s=Math.min(1,2350/Math.max(img.naturalWidth,img.naturalHeight))
-  c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s))
-  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
-  photoCanvas=c
-  $('#photoPreview').src=source;$('#picture').hidden=false;switchPhotoMode()
- }
- img.src=source
-}
-function rotatePhoto(){
- if(!photoCanvas)return
- stopRecognition('');clearDraft()
- const c=document.createElement('canvas')
- c.width=photoCanvas.height;c.height=photoCanvas.width
- const ctx=c.getContext('2d',{willReadFrequently:true});ctx.translate(c.width,0);ctx.rotate(Math.PI/2);ctx.drawImage(photoCanvas,0,0)
- photoCanvas=c;$('#photoPreview').src=c.toDataURL('image/jpeg',.92);resetGrid()
-}
-function switchPhotoMode(){
- stopRecognition('');clearDraft()
- const grid=$('#photoMode').value==='grid'
- $('.imageBox').hidden=grid;$('#gridOptions').hidden=!grid
- $('#ocrHint').hidden=grid
- $('#readPhotoBtn').textContent=grid?'检测网格占用':'识别照片'
- if(grid)resetGrid()
-}
-function resetGrid(){
- crop=[0,0,1,1]
- $('#gridEdges').innerHTML=['左边','上边','右边','下边'].map((label,i)=>'<label>'+label+' %<input type="number" min="0" max="100" step="0.1" value="'+crop[i]*100+'" onchange="edgeValue('+i+',this)"></label>').join('')
- paintGrid()
-}
-function edgeValue(i,input){
- const v=Math.max(0,Math.min(1,Number(input.value)/100))
- if(i<2?v<crop[i+2]-.05:v>crop[i-2]+.05)crop[i]=v
- paintGrid()
-}
-function paintGrid(){
- if(!photoCanvas)return
- clearDraft();$('#ocrStatus').textContent=''
- const c=$('#gridCrop'),w=c.width=Math.max(1,Math.min(940,Math.round(1700*photoCanvas.width/photoCanvas.height))),h=c.height=Math.max(1,Math.min(1700,Math.round(w*photoCanvas.height/photoCanvas.width))),ctx=c.getContext('2d')
- const cols=+$('#gridDays').value,rows=+$('#gridRows').value
- ctx.drawImage(photoCanvas,0,0,w,h);ctx.fillStyle='rgba(14,46,38,.41)';ctx.fillRect(0,0,w,h)
- const [x,y,r,b]=crop,left=x*w,top=y*h,width=(r-x)*w,height=(b-y)*h
- ctx.drawImage(photoCanvas,x*photoCanvas.width,y*photoCanvas.height,(r-x)*photoCanvas.width,(b-y)*photoCanvas.height,left,top,width,height)
- ctx.strokeStyle='#009578';ctx.lineWidth=2.6;ctx.beginPath()
- for(let i=0;i<=cols;i++){const a=left+width*i/cols;ctx.moveTo(a,top);ctx.lineTo(a,top+height)}
- for(let i=0;i<=rows;i++){const a=top+height*i/rows;ctx.moveTo(left,a);ctx.lineTo(left+width,a)}
- ctx.stroke()
- $('#gridEdges').querySelectorAll('input').forEach((n,i)=>n.value=Math.round(crop[i]*1000)/10)
- const table=$('#rowTimes')
- if(table.childElementCount!==rows)table.innerHTML=periods.slice(0,rows).map(([n,a,b],i)=>'<div><b>第 '+(i+1)+' 行</b><input aria-label="第 '+(i+1)+' 行开始" type="time" value="'+a+'"><span>至</span><input aria-label="第 '+(i+1)+' 行结束" type="time" value="'+b+'"></div>').join('')
-}
-let startCrop=null
-function cropPoint(e){
- const a=$('#gridCrop').getBoundingClientRect()
- return [Math.min(1,Math.max(0,(e.clientX-a.x)/a.width)),Math.min(1,Math.max(0,(e.clientY-a.y)/a.height))]
-}
-$('#gridCrop').onpointerdown=e=>{startCrop=cropPoint(e);e.currentTarget.setPointerCapture(e.pointerId)}
-$('#gridCrop').onpointermove=e=>{
- if(!startCrop)return
- const [x,y]=startCrop,[r,b]=cropPoint(e)
- if(Math.abs(x-r)>.05&&Math.abs(y-b)>.05){crop=[Math.min(x,r),Math.min(y,b),Math.max(x,r),Math.max(y,b)];paintGrid()}
-}
-$('#gridCrop').onpointerup=$('#gridCrop').onpointercancel=()=>{startCrop=null}
-$('#rowTimes').oninput=()=>{clearDraft();$('#ocrStatus').textContent='行时间已改，请重新检测。'}
-function progressScan(message,progress){
- $('#ocrStatus').textContent=message
- $('#ocrProgress').hidden=false;$('#ocrProgress').value=progress
-}
-function loadRecognizer(base){
- if(window.Tesseract)return Promise.resolve()
- return new Promise((resolve,reject)=>{
-  const script=document.createElement('script')
-  let timer
-  const end=ok=>{clearTimeout(timer);script.remove();ok?resolve():reject(Error('识别组件未加载'))}
-  script.src=base+'/ocr/tesseract.min.js'
-  script.crossOrigin='anonymous';script.integrity='sha384-r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED'
-  script.onload=()=>end(!!window.Tesseract)
-  script.onerror=()=>end(false)
-  timer=setTimeout(()=>end(false),15000);document.head.append(script)
- })
-}
-async function runTextOCR(base,epoch){
- await loadRecognizer(base)
- if(scanEpoch!==epoch)throw Error('已取消')
- const dir=base+'/ocr'
- let rejectJob,timer,worker,stopped=false
- const failed=new Promise((resolve,reject)=>{rejectJob=reject})
- const stop=scanAbort=()=>{stopped=true;rejectJob(Error('已取消'))}
- const task=(async()=>{
-  worker=await window.Tesseract.createWorker(['chi_sim','eng'],1,{
-   workerPath:dir+'/worker.min.js',langPath:dir,corePath:dir,workerBlobURL:true,gzip:true,
-   errorHandler:()=>rejectJob(Error('识别组件加载失败')),
-   logger:info=>{
-    if(epoch!==scanEpoch||stopped)return
-    const p=Math.round(info.progress*100)||0
-    if(info.status==='recognizing text')progressScan('正在识别文字 · '+p+'%',40+.59*p)
-    else progressScan('正在准备本地识别组件…',Math.min(38,5+p*.3))
-   }
-  })
-  if(stopped||epoch!==scanEpoch){worker.terminate();return ''}
-  scanWorker=worker
-  await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})
-  const result=await worker.recognize(photoCanvas)
-  return result.data.text
- })()
- try{
-  timer=setTimeout(()=>rejectJob(Error('识别超时')),85000)
-  return await Promise.race([task,failed])
- }finally{
-  stopped=true;clearTimeout(timer)
-  if(scanAbort===stop)scanAbort=null
-  if(worker){if(scanWorker===worker)scanWorker=null;worker.terminate()}
- }
-}
-async function scanPhoto(){
- if(!session||!photoCanvas||$('#readPhotoBtn').disabled)return
- const epoch=++scanEpoch
- clearDraft();invalidate()
- $('#readPhotoBtn').disabled=true;$('#stopScan').hidden=false
- try{
-  if($('#photoMode').value==='grid'){
-   const times=[...$('#rowTimes').children].map(line=>[...line.querySelectorAll('input')].map(n=>n.value))
-   if(times.some(([a,b])=>!a||!b||a>=b))return $('#ocrStatus').textContent='请检查每行的开始和结束时间。'
-   const data=photoCanvas.getContext('2d').getImageData(0,0,photoCanvas.width,photoCanvas.height)
-   const hits=findMarkedCells(data,crop,+$('#gridDays').value,times.length)
-   return candidates(hits.map(({row,day})=>({day,start:times[row][0],end:times[row][1],weeks:'',source:'第 '+(row+1)+' 行 · 第 '+day+' 列'})),0,true)
-  }
-  const primary=authAPI||cloudURL
-  let text
-  try{progressScan('首次加载识别组件，请稍候…',2);text=await runTextOCR(primary,epoch)}
-  catch(e){
-   if(epoch!==scanEpoch)return
-   progressScan('正在尝试备用识别线路…',3)
-   text=await runTextOCR(primary===cloudURL?alternateURL:cloudURL,epoch)
-  }
-  if(epoch!==scanEpoch||!session)return
-  $('#ocrText').value=text.slice(0,15000);$('#ocrEdit').hidden=false
-  parsePhoto()
- }catch{
-  if(epoch===scanEpoch){
-   $('#ocrStatus').textContent='识别组件暂时不可用。可重试、改用网格检测或粘贴手机识别的文字。'
-   $('#ocrEdit').hidden=false;$('#ocrEdit').open=true
-  }
- }finally{
-  if(epoch===scanEpoch){$('#ocrProgress').hidden=true;$('#stopScan').hidden=true;$('#readPhotoBtn').disabled=false}
- }
-}
-function parsePhoto(){
- const {results,skipped}=parseTimetableLines($('#ocrText').value,Number($('#count').value),periods)
- candidates(results,skipped.length,false)
- $('#ocrEdit').open=!results.length||skipped.length>0
-}
-function candidates(rows,skip,grid){
- const box=$('#candidateRows')
- box.replaceChildren();$('#ocrCandidates').hidden=!rows.length
- $('#ocrStatus').textContent=rows.length?'找到 '+rows.length+' 个候选时段。'+(grid?'网格检测只判断是否有字，请补全周次。':skip?'另有 '+skip+' 行未匹配，请检查原文。':'请对照图片核实。'):'未找到明确时段，请检查图片、排版和文字，或直接手动填写。'
- for(const row of rows){
-  const el=document.createElement('div')
-  el.className='candidate'
-  el.innerHTML='<label><input type="checkbox"> <span></span></label><div><select aria-label="候选星期">'+E.days.map((name,i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('')+'</select><input aria-label="候选开始" type="time"><input aria-label="候选结束" type="time"><input aria-label="候选周次" maxlength="100" placeholder="必填周次"></div>'
-  el.querySelector('span').textContent=row.source
-  const [day,start,end,weeks]=el.querySelectorAll('select,input:not([type=checkbox])')
-  day.value=row.day;start.value=row.start;end.value=row.end;weeks.value=row.weeks
-  box.append(el)
- }
-}
-function toggleCandidates(){
- const checks=[...$('#candidateRows').querySelectorAll('input[type=checkbox]')],next=checks.some(c=>!c.checked)
- checks.forEach(c=>c.checked=next)
- invalidate()
-}
-function applyCandidates(){
- try{
-  const chosen=[...$('#candidateRows').children].filter(el=>el.querySelector('input').checked)
-  E.check(chosen.length,'请先勾选已核对的候选时段')
-  const rows=chosen.map(el=>{
-   const [day,start,end,weeks]=el.querySelectorAll('select,input:not([type=checkbox])')
-   E.check(weeks.value.trim(),'请补全已勾选时段的周次')
-   return E.normalize({day:day.value,start:start.value,end:end.value,weeks:weeks.value,hall:$('#hall').value,room:$('#room').value||'待定'},Number($('#count').value))
-  })
-  const first=$('#entries').firstElementChild
-  if(first?.dataset.empty==='1')first.remove()
-  rows.forEach(r=>addEntry(r));chosen.forEach(el=>el.remove())
-  if(!$('#candidateRows').children.length)$('#ocrCandidates').hidden=true
-  $('#ocrStatus').textContent='已添加 '+rows.length+' 条到草稿。请核对教室、时段和周次，再预览保存。'
-  $('#room').focus()
- }catch(e){invalidate(e.message);$('#ocrStatus').textContent=e.message}
-}
-function enlarge(){$('#photoPreview').classList.toggle('large')}
-$('#hall').innerHTML=names.map((n,i)=>'<option value="'+(i+1)+'">'+n+'</option>').join('')
-const periods=[['1–2','08:00','09:30'],['3–4','09:45','11:15'],['6–7','13:00','14:30'],['8–9','14:45','16:15'],['11–12','18:00','19:30'],['13–14','19:40','21:10']]
-function addEntry(r={}){
- invalidate()
- const el=document.createElement('div')
- el.className='slot'
- el.innerHTML='<label>星期<select>'+E.days.map((a,i)=>'<option value="'+(i+1)+'">'+a+'</option>').join('')+'</select></label><label>快捷节次<select><option value="">自定</option>'+periods.map(([n],i)=>'<option value="'+i+'">'+n+' 节</option>').join('')+'</select></label><label>开始<input type="time"></label><label>结束<input type="time"></label><label>周次<input type="text" maxlength="100"></label><button aria-label="删除时段">×</button>'
- const [day,period,start,end,weeks]=el.querySelectorAll('select,input')
- day.value=r.day||1;start.value=r.start||'08:00';end.value=r.end||'09:30';weeks.value=r.weeks||'1-'+($('#count').value||18)
- const sync=()=>{const i=periods.findIndex(p=>p[1]===start.value&&p[2]===end.value);period.value=i<0?'':String(i)}
- sync();start.oninput=end.oninput=sync
- period.onchange=()=>{if(period.value!==''){start.value=periods[period.value][1];end.value=periods[period.value][2]}}
- el.querySelector('button').onclick=()=>{el.remove();invalidate()}
- el.addEventListener('input',()=>delete el.dataset.empty)
- $('#entries').append(el)
-}
-function editRoom(h,r){
- tab('photo');$('#hall').value=h;$('#room').value=r;loadRoom()
-}
-function loadRoom(){
- const rows=doc.data?.rows.filter(r=>r.hall===+$('#hall').value&&r.room===$('#room').value.trim().toUpperCase())
- if(!rows?.length)return invalidate('没有找到该教室的记录')
- invalidate();$('#entries').innerHTML='';rows.forEach(addEntry)
-}
-function removeRoom(h,r){
- try{
-  const cfg=configInputs()
-  const data=E.validate({...cfg,rows:doc.data.rows.filter(a=>a.hall!==h||a.room!==r)})
-  review(data,[], '将移除'+names[h-1]+' '+r+' 的所有记录')
- }catch(e){invalidate(e.message)}
-}
-function preview(){
- try{
-  const cfg=configInputs()
-  const old=doc.data?.rows||[]
-  if(tabName==='saved')return review(E.validate({...cfg,rows:old}),[],'仅更新学期和查询时间设置')
-  if(tabName==='photo'&&photoURL){E.check(!$('#readPhotoBtn').disabled,'请等待识别结束，或先取消识别');E.check(!$('#candidateRows input:checked'),'所选候选尚未加入草稿，请先添加或取消勾选');E.check(!$('#entries [data-empty]')||$('#entries').children.length>1,'请先加入识别结果或手动修改默认时段')}
-  const input=tabName==='sheet'?parseRows(parseText($('#paste').value)):[...document.querySelectorAll('.slot')].filter(el=>!photoURL||!el.dataset.empty).map(el=>{
-   const [day,period,start,end,weeks]=el.querySelectorAll('select,input')
-   return {hall:$('#hall').value,room:$('#room').value,day:day.value,start:start.value,end:end.value,weeks:weeks.value}
-  })
-  E.check(input.length,'请至少录入一个占用时段')
-  const rows=E.validate({...cfg,rows:input}).rows
-  const rooms=groupRows(rows),all=tabName==='sheet'&&$('#replace').checked
-  const keep=all?[]:old.filter(r=>!rooms.has(keyOf(r)))
-  const data=E.validate({...cfg,rows:keep.concat(rows)})
-  review(data,rows,(all?'替换全部课表':'更新 '+rooms.size+' 间教室')+'，移除旧记录 '+(old.length-keep.length)+' 条，写入 '+rows.length+' 条')
- }catch(e){invalidate(e.message)}
-}
-function review(data,rows,msg){
- const el=$('#review')
- const changed=doc.data&&doc.data.monday!==data.monday&&data.rows.length&&doc.data.rows.length
- el.innerHTML='<b>'+msg+'</b><p>'+(changed?'注意，第一周日期已变更，所有保留记录也会按新日期计算。':'')+'保存后共 '+groupRows(data.rows).size+' 间，'+data.rows.length+' 条记录。</p><div>'+rows.map(r=>'<div>'+names[r.hall-1]+'　'+r.room+'　'+E.days[r.day-1]+'　'+r.start+'–'+r.end+'　第 '+r.weeks+' 周</div>').join('')+'</div>'
- el.hidden=false;pending=data;$('#save').disabled=false;$('#feedback').textContent='请核对后保存';el.scrollIntoView({block:'nearest'})
-}
-async function commit(){
- if(!pending||saving)return
- if(tabName==='history'&&(restoreRev!==doc.rev||!$('#allowRestore')?.checked))return invalidate('请重新预览并确认要恢复的版本')
- saving=true;$('#save').disabled=true;$('#admin .scroll').inert=true;$('#preview').disabled=true
- try{
-  if(!session||mode!=='server')throw Error('请先登录管理员')
-  const res=await api('/api/timetable',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session},body:JSON.stringify({rev:doc.rev,data:pending})})
-  if(res.status===401)return signOut('登录失效，请重新登录')
-  const result=await res.json()
-  E.check(res.ok,result.error||'服务保存失败')
-  doc=result;savedOnline();demo=false;live=true;now();selected=-1;duration=0
-  $('#admin').close();render();fit(false);$('aside').scrollTop=0
-  $('#notice').textContent='已发布 '+doc.data.rows.length+' 条占用记录';setTimeout(()=>$('#notice').textContent='',4200)
- }catch(e){invalidate(e.message)}
- finally{saving=false;$('#admin .scroll').inert=false;$('#preview').disabled=false}
-}
-</script></body></html>
-
-
-
+ x=(l+r)/2;y=(u+b)/2-[Truncated]
